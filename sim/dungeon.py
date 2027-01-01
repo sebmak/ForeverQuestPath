@@ -32,8 +32,11 @@ class DungeonReadiness:
 
 
 # Rules: Evaluates WoW Forever dungeons for any character's faction, race, and class, prioritizes unlock chains
-# before the optimal level window, defers quests above state.max_level_offset (default +2), and schedules runs cleanly.
+# before the optimal level window, avoids opposing-faction territory/capitals on speed/balanced profiles,
+# defers quests above state.max_level_offset (default +2), and schedules runs cleanly.
 class DungeonOptimizer:
+    CAPITAL_ZONES: set[int] = {1497, 1637, 1638, 1519, 1537, 1657}
+
     dataset: Dataset
     dag: QuestDAG
     xp_model: XPModel
@@ -151,6 +154,10 @@ class DungeonOptimizer:
             readiness_ratio=readiness_ratio,
         )
 
+    def _is_opposing_zone(self, zone_id: int, faction: str) -> bool:
+        node = self.dataset.zones.get(self.travel_model.resolve_zone_id(zone_id))
+        return bool(node and node.faction in ("Alliance", "Horde") and node.faction != faction)
+
     def candidate_dungeons(
         self,
         state: CharacterState,
@@ -171,8 +178,14 @@ class DungeonOptimizer:
                 continue
             if state.level < dungeon.min_level or state.level > dungeon.max_level + 1:
                 continue
-            ent_node = self.dataset.zones.get(self.travel_model.resolve_zone_id(dungeon.entrance_zone_id))
+            ent_zid = self.travel_model.resolve_zone_id(dungeon.entrance_zone_id)
+            ent_node = self.dataset.zones.get(ent_zid)
             same_region = cur_region is not None and ent_node is not None and ent_node.region == cur_region
+            is_opposing = self._is_opposing_zone(ent_zid, state.faction)
+            if is_opposing and dungeon_weight < 15:
+                continue
+            if is_opposing and ent_zid in self.CAPITAL_ZONES and dungeon_weight < 35:
+                continue
             if not same_region and dungeon_weight < 35 and state.level < dungeon.recommended_level:
                 continue
             info = self.evaluate_dungeon(dungeon, state, max_level_offset=max_level_offset)
@@ -190,11 +203,12 @@ class DungeonOptimizer:
             return False
         if state.level < info.dungeon.min_level or state.level > info.dungeon.max_level + 1:
             return False
-        # Filter actionable quests to those whose starter/turn-in are reasonably accessible
         ent_c = self.travel_model.dungeon_entrance_coord(info.dungeon)
+        ent_zid = self.travel_model.resolve_zone_id(ent_c.zone_id)
         cur_node = self.dataset.zones.get(self.travel_model.resolve_zone_id(state.zone_id))
-        ent_node = self.dataset.zones.get(self.travel_model.resolve_zone_id(ent_c.zone_id))
+        ent_node = self.dataset.zones.get(ent_zid)
         same_region = cur_node is not None and ent_node is not None and cur_node.region == ent_node.region
+        is_opposing = self._is_opposing_zone(ent_zid, state.faction)
 
         actionable_count = len(info.ready_quests) + len(info.active_dungeon_quests)
         if actionable_count == 0:
@@ -205,10 +219,16 @@ class DungeonOptimizer:
         if dungeon_weight >= 35:
             return actionable_count >= 2 or (actionable_count >= 1 and (same_region or closing_window))
         if dungeon_weight >= 15:
+            if is_opposing:
+                if ent_zid in self.CAPITAL_ZONES:
+                    return False
+                return same_region and actionable_count >= 4 and (info.optimal_window or closing_window)
             if same_region:
                 return actionable_count >= 2 and (info.optimal_window or closing_window)
             return actionable_count >= 4 and info.readiness_ratio >= 0.6 and info.optimal_window
-        # fast_xp: run high-density local dungeons when stacked quests + optimal window yield top XP/hr
+        # fast_xp: never detour into opposing territory; run high-density local dungeons only
+        if is_opposing:
+            return False
         return same_region and actionable_count >= 3 and info.optimal_window
 
     def dungeon_prep_urgency(self, quest_id: int, state: CharacterState) -> Tuple[float, Optional[Dungeon]]:

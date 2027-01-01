@@ -1,7 +1,8 @@
 --------------------------------------------------------------------------------
 -- Scorer.lua
 -- Rules:
---   1. Multi-objective dynamic quest re-scorer (XP, Travel, Dungeon Unlocks,
+--   1. Multi-objective dynamic quest re-scorer (time-normalized XP/min blended
+--      with level-chunk XP, Travel, Dungeon Unlocks,
 --      Gold/Bags/Class BiS Gear, and all 12 Selected Professions / Synergy via
 --      ns.Professions) prioritizing
 --      in-window dungeons, local-zone momentum (including boosted same-hub /
@@ -541,13 +542,18 @@ local function ComputeCandidateMetrics(q, action, vState, weights, toggles, data
     end
     local estMins = travelMins + (action == "COMPLETE" and (q.isGroup and 10 or 5) or 0.5)
 
-    -- XP component (0..100)
+    -- XP component (0..100): blend level-chunk XP (0.70) with marginal XP/min (0.30) without double-counting full travelMins
     local xpToLvl = Scorer.XpToLevel(level, data)
     if xpToLvl <= 0 then xpToLvl = DEFAULT_XP_PER_LEVEL end
     local mult = Scorer.XpDecayMultiplier(level, q.questLevel or level)
     local effXp = math.floor((tonumber(q.xp) or 0) * mult)
     local xpPct = (effXp / xpToLvl) * 100.0
-    local xpNorm = math.min(100, xpPct * 4.2)
+    local xpChunkNorm = math.min(100, xpPct * 4.2)
+    local xpRateBaseline = xpToLvl / 90.0
+    local workMins = (action == "COMPLETE" and (q.isGroup and 10 or 5) or 0.5)
+    local xpPerMin = effXp / math.max(1.5, workMins)
+    local xpRateNorm = math.min(100, (xpPerMin / math.max(1.0, xpRateBaseline)) * 45.0)
+    local xpNorm = math.min(100, xpChunkNorm * 0.70 + xpRateNorm * 0.30)
     if (q.questLevel or level) > level + 3 then
         xpNorm = xpNorm * 0.65
     end
@@ -1550,8 +1556,8 @@ function Scorer.GetDynamicSteps(player, weights, toggles, count)
     local skipDungeonsNow = (ns.State and ns.State.ShouldSkipDungeonsNow) and ns.State.ShouldSkipDungeonsNow(toggles) or (toggles.skipDungeons ~= false)
 
     local commitStateSig = string.format(
-        "%d:%d:%d:%d:%s:%s:%s:%s:%.1f:%.1f:%.1f:%.1f:%.1f:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%d:%d:%d:%d:%d",
-        gen, sGen,
+        "%d:%d:%d:%s:%s:%s:%s:%.1f:%.1f:%.1f:%.1f:%.1f:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%d:%d:%d:%d:%d",
+        sGen,
         tonumber(player and player.level) or 24,
         maxOffset,
         tostring(player and player.inInstance == true),
@@ -1583,7 +1589,8 @@ function Scorer.GetDynamicSteps(player, weights, toggles, count)
     ) .. "|" .. readySig
 
     local locPart = string.format(
-        "%d:%s:%s:%s",
+        "%d:%d:%s:%s:%s",
+        gen,
         tonumber(player and player.xpPct) or 0,
         tostring(player and player.zoneId or 0),
         tostring(player and player.x or -1),

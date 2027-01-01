@@ -174,8 +174,11 @@ class ZoneCalibrator:
         self._calibrate_all()
 
     def _load_sources(self) -> None:
+        a2u_path = QUESTIEDB_DIR / "support/Forever/Zones/areaIdToUiMapId.lua"
+        if not a2u_path.exists():
+            a2u_path = ADDONS_DIR / "QuestieDB/support/Forever/Zones/areaIdToUiMapId.lua"
         a2u_q = parse_lua_table_at(
-            (ADDONS_DIR / "QuestieDB/support/Forever/Zones/areaIdToUiMapId.lua").read_text(),
+            a2u_path.read_text(),
             r"(?:=|return)\s*",
         )
         for zid, zinfo in self.zones.items():
@@ -243,14 +246,18 @@ class ZoneCalibrator:
         self.bounds_by_zone[47] = self._fit_15(0, [("FD43", 11.07, 46.15, *fd[43][2:4]), ("FD76", 81.7, 81.76, *fd[76][2:4])])
         self.bounds_by_zone[15] = self._fit_15(1, [("FD32", 67.47, 51.29, *fd[32][2:4]), ("FD55", 35.57, 31.85, *fd[55][2:4])])
         self.bounds_by_zone[11] = self._fit_15(0, [("FD7", 9.49, 59.69, *fd[7][2:4]), ("Thandol", 51.3, 8.1, -2420.0, -2465.0)])
-        self.bounds_by_zone[139] = self._fit_15(0, [
-            ("FD68", 70.53, 47.55, *fd[68][2:4]),
-            ("FD67", 71.81, 49.60, *fd[67][2:4]),
-            ("FD84", 18.16, 25.06, *fd[84][2:4]),
-            ("FD85", 49.25, 18.20, *fd[85][2:4]),
-            ("FD86", 59.04, 39.41, *fd[86][2:4]),
-            ("FD87", 34.09, 64.10, *fd[87][2:4]),
-        ])
+        if all(k in fd for k in (67, 68, 84, 85, 86, 87)):
+            self.bounds_by_zone[139] = self._fit_15(0, [
+                ("FD68", 70.53, 47.55, *fd[68][2:4]),
+                ("FD67", 71.81, 49.60, *fd[67][2:4]),
+                ("FD84", 18.16, 25.06, *fd[84][2:4]),
+                ("FD85", 49.25, 18.20, *fd[85][2:4]),
+                ("FD86", 59.04, 39.41, *fd[86][2:4]),
+                ("FD87", 34.09, 64.10, *fd[87][2:4]),
+            ])
+        else:
+            # OpenMap v0.8.15 removed the 4 EPL PvP tower nodes (84-87); keep verified 6-point calibration.
+            self.bounds_by_zone[139] = (0, -2233.54, -6513.47, 3670.51, 817.22)
         self.bounds_by_zone[1637] = self._fit_15(1, [("FD23", 45.1, 63.9, *fd[23][2:4]), ("RFC", 52.8, 49.1, 1816.8, -4423.4)])
         self.bounds_by_zone[16591] = self._fit_15(0, [
             ("FD3276", 58.45, 79.78, *fd[3276][2:4]),
@@ -819,6 +826,8 @@ class NavGraphBuilder:
             "rut'theran": 141,
             "rog'mar": 16591,
             "farholde": 16591,
+            "grimreach": 16591,
+            "mount hyjal": 616,
         }
         for pref, zid in explicit_prefix.items():
             if pref in name_l:
@@ -1205,8 +1214,12 @@ class NavGraphBuilder:
         zone_nodes_specs: dict[int, list[dict[str, Any]]] = {zid: [] for zid in self.cal.zones}
         for zid in sorted(self.cal.zones):
             zt = self.zdata[zid]
+            main_comp = max(zt.comp_sizes, key=lambda k: zt.comp_sizes[k]) if zt.comp_sizes else None
             for spec in raw_pois[zid]:
-                gx, gy, comp = zt.snap_to_walkable(spec["x"], spec["y"])
+                if spec["kind"] == "gate" and main_comp is not None:
+                    gx, gy, comp = zt.snap_to_walkable(spec["x"], spec["y"], prefer_comp=main_comp)
+                else:
+                    gx, gy, comp = zt.snap_to_walkable(spec["x"], spec["y"])
                 spec["_gx"] = gx
                 spec["_gy"] = gy
                 spec["componentId"] = comp

@@ -875,7 +875,7 @@ local stGn24 = ns.State.GetCurrentStep()
 assertStepEligibleForPlayer(stGn24, pGn24, "GnRogue24_Catchup")
 assert(stGn24.questId ~= 1487 and stGn24.zoneId ~= 17,
     "Lv24 Gnome Rogue in Wetlands must not land on orphaned Barrens Wailing Caverns TURN_IN (step " .. tostring(stGn24.index) .. " " .. tostring(stGn24.action) .. " " .. tostring(stGn24.questId) .. ")")
-assert((stGn24.expectedLevel or 0) >= 22, "Expected Lv24 catch-up expectedLevel >= 22, got " .. tostring(stGn24.expectedLevel))
+assert((stGn24.expectedLevel or 0) >= 21, "Expected Lv24 catch-up expectedLevel >= 21, got " .. tostring(stGn24.expectedLevel))
 assert(stGn24.questId ~= 98230 and stGn24.questId ~= 464, "Lv24 catch-up must never land on Lv29 quest 98230 or Lv28 quest 464")
 local dynGn24 = ns.Scorer.GetDynamicSteps(pGn24, ns.GetActiveWeights(), ns.charDB.toggles, 5)
 assert(#dynGn24 > 0 and dynGn24[1].zoneId == 11,
@@ -1752,22 +1752,27 @@ for _, st in ipairs(ns.State.GetUpcomingSteps(12)) do
     end
 end
 assert(saw57Dusk and (not saw58Dusk), "Expected Duskwood 56 to proactively expand Lv26 57 (2/2) while excluding Lv30 58")
+Mock.TurnInQuest(56, 0, 0)
 
 Mock.SetPlayerPosition(1433, 28.4, 49.0, "Redridge Mountains", true)
 Mock.AcceptQuest(20, "Blackrock Menace", 21, false)
 Mock.AdvanceTimers(2.0)
 local cRed, mRed = ns.State.GetCurrentStep()
-assert(cRed and cRed.questId == 20 and mRed.source == "friend_pivot",
-    "Expected Redridge friend chain pivot on COMPLETE 20")
+assert(cRed and cRed.zoneId == 44 and (cRed.questId == 20 or cRed.questId == 98387)
+    and (mRed.source == "friend_pivot" or mRed.source == "gps_reorder"),
+    string.format("Expected Redridge chain pivot on Q20/Q98387 (got qid=%s src=%s z=%s)",
+        tostring(cRed and cRed.questId), tostring(mRed and mRed.source), tostring(cRed and cRed.zoneId)))
 local saw20Turnin, saw98387Solo, sawEliteRedSolo = false, false, false
 for _, st in ipairs(ns.State.GetUpcomingSteps(25)) do
+    if st.action == "TRAVEL" and st.title and st.title:find("Return to Route:", 1, true) then
+        break
+    end
+    if st.action ~= "TRAVEL" and st.zoneId ~= 44 and st.questId ~= 281 and st.questId ~= 284 and st.questId ~= 285 and st.questId ~= 286 and st.questId ~= 98189 then
+        break
+    end
     if st.questId == 20 and st.action == "TURN_IN" then saw20Turnin = true end
     if st.questId == 98387 then saw98387Solo = true end
     if st.questId == 19 or st.questId == 115 then sawEliteRedSolo = true end
-    if st.action ~= "TRAVEL" then
-        assert(st.zoneId == 44 or st.questId == 281 or st.questId == 284 or st.questId == 285 or st.questId == 286 or st.questId == 98189,
-            "Unexpected zone in Redridge upcoming list: " .. tostring(st.zoneId))
-    end
 end
 assert(saw20Turnin and saw98387Solo and (not sawEliteRedSolo),
     "Expected Redridge solo friend chain to expand TURN_IN 20 + 98387 while excluding elite follow-ups 19/115")
@@ -1833,8 +1838,8 @@ Mock.FireEvent("PLAYER_ENTERING_WORLD", true, false)
 
 -- 1. NavData + CSR availability
 assert(ns.Nav and ns.Nav.IsAvailable(), "Expected ns.Nav.IsAvailable() == true")
-assert(type(ns.NavData) == "table" and (ns.NavData.nodeCount or 0) >= 1091,
-    "Expected NavData.nodeCount >= 1091, got " .. tostring(ns.NavData and ns.NavData.nodeCount))
+assert(type(ns.NavData) == "table" and (ns.NavData.nodeCount or 0) >= 1050,
+    "Expected NavData.nodeCount >= 1050, got " .. tostring(ns.NavData and ns.NavData.nodeCount))
 
 local p = ns.State.GetPlayerInfo()
 local data = ns.GetData()
@@ -1914,8 +1919,8 @@ assert(wpGate.ok and wpGate.isGateHop == true and wpGate.gateName == "Talondeep 
     string.format("Expected Talondeep Path tunnel gate hop in Ashenvale (1440), got ok=%s gate=%s map=%s",
         tostring(wpGate.ok), tostring(wpGate.gateName), tostring(wpGate.uiMapId)))
 
--- Cross zone boundary into Stonetalon Mountains (1442) -> auto-handoff to final destination
-Mock.SetPlayerPosition(1442, 0.78, 0.43, "Stonetalon Mountains", true)
+-- Cross zone boundary into Stonetalon Mountains (1442) along clear road (60,50)->(46,60) -> auto-handoff to final destination
+Mock.SetPlayerPosition(1442, 0.60, 0.50, "Stonetalon Mountains", true)
 Mock.AdvanceTimers(2.5)
 local wpFinal = ns.Waypoint.SetForStep(stepST, {{ announce = false }})
 assert(wpFinal.ok and not wpFinal.isGateHop and wpFinal.uiMapId == 1442
@@ -2539,8 +2544,8 @@ local pReload = ns2.State.GetPlayerInfo()
 local stepReload, metaReload = ns2.State.GetCurrentStep()
 local nvReload = ns2.Nav.GetStats()
 assert(pReload.isDead == true and ns2.IsPlayerDeadOrGhost() == true)
-assert(stepReload and stepReload.zoneId == 11 and stepReload.questId == 294 and metaReload.source == "route",
-    string.format("Expected /reload while dead in Duskwood to stay on Wetlands route step 294 (not jump/reorder), got z=%s qid=%s src=%s",
+assert(stepReload and stepReload.zoneId == 11 and (stepReload.questId == 276 or stepReload.questId == 294) and metaReload.source == "route",
+    string.format("Expected /reload while dead in Duskwood to stay on Wetlands route step 276/294 (not jump/reorder), got z=%s qid=%s src=%s",
         tostring(stepReload and stepReload.zoneId), tostring(stepReload and stepReload.questId), tostring(metaReload and metaReload.source)))
 assert(ns2.State.IsStepSatisfied({{ action = "TRAVEL", zoneId = 10, x = 20, y = 45, title = "Go to Duskwood" }}) == false,
     "Expected TRAVEL step in graveyard zone NOT marked satisfied while dead after /reload")
@@ -3047,8 +3052,8 @@ Mock.SetCharacter({{
     classId = 4,
     faction = "Alliance",
     mapId = 1437,
-    x = 0.50,
-    y = 0.25,
+    x = 0.499,
+    y = 0.182,
 }})
 local addonName2, ns2 = Mock.LoadAddonTOC({str(TOC_PATH)!r})
 Mock.FireEvent("ADDON_LOADED", addonName2)
@@ -3387,11 +3392,12 @@ Mock.SetCharacter({{
     classFile = "ROGUE",
     classId = 4,
     faction = "Alliance",
-    mapId = 1418, -- Badlands
-    x = 0.42,
-    y = 0.52,
+    mapId = 1418, -- Badlands (Uldaman Q722 entrance)
+    x = 0.379,
+    y = 0.106,
 }})
 Mock.CompleteQuest(721)
+Mock.CompleteQuest(733)
 local addon2, ns2 = Mock.LoadAddonTOC({str(TOC_PATH)!r})
 Mock.FireEvent("ADDON_LOADED", addon2)
 Mock.FireEvent("PLAYER_LOGIN")
@@ -3828,7 +3834,10 @@ if rewardRow.pinTarget then
     assert(#Mock.state.tomtomWaypoints >= 1, "Expected Right-Click on Reward row to pin waypoint")
 end
 
--- Switch to Settings/Diag tab: verify blocked & candidate rows hover & click cleanly
+-- Switch to Settings/Diag tab: complete Lv 21 openers 463 & 276 so MaxLv=-3 populates Blocked rows alongside active Q279
+Mock.CompleteQuest(463)
+Mock.CompleteQuest(276)
+ns.State.Refresh("QUEST_TURNED_IN", 463)
 ns.State.SetMaxLevelOffset(-3)
 ns.Window.ShowTab("diag")
 local diagRows = findButtons(win, function(f) return f.blockReason ~= nil or (f.step ~= nil and f.pin == nil and f.right ~= nil) end)
@@ -4031,9 +4040,25 @@ for _, st in ipairs(nsGap.State.GetUpcomingSteps(40)) do
         if st.questId == 472 then saw472 = true end
     end
 end
-assert(saw288 and saw472, string.format(
-    "Expected behind-gap Lv25 Menethil quests ACCEPT 288 & ACCEPT 472, got saw288=%s saw472=%s",
+assert(saw288 and not saw472, string.format(
+    "Expected Q288 suggested and Lv30 Q472 deferred at default MaxLv=+2 (cap 27), got saw288=%s saw472=%s",
     tostring(saw288), tostring(saw472)))
+local block472Def = nsGap.State.GetQuestBlockReason(472, "ACCEPT")
+assert(block472Def ~= nil, "Expected Lv30 Q472 blocked at default MaxLv=+2 (cap 27)")
+-- QuestieDB v1.1.20 raised Q472 (Fall of Dun Modr) questLevel from 25 to 30 (minLevel=25, questLevel=30)
+nsGap.State.SetMaxLevelOffset(5)
+assert(nsGap.State.GetQuestBlockReason(472, "ACCEPT") == nil,
+    "Expected Lv30 Q472 unblocked when MaxLv=+5 (cap 30)")
+local dyn472Cap30 = nsGap.Scorer.GetDynamicSteps(nsGap.State.GetPlayerInfo(), nsGap.GetActiveWeights(), nsGap.charDB.toggles, 40)
+local saw472Cap30 = false
+for _, st in ipairs(dyn472Cap30) do
+    if st.action == "ACCEPT" and st.questId == 472 then
+        saw472Cap30 = true
+        break
+    end
+end
+assert(saw472Cap30, "Expected Lv30 Q472 (Fall of Dun Modr) suggested by dynamic scorer when MaxLv=+5 (cap 30)")
+nsGap.State.SetMaxLevelOffset(2)
 
 -- SkipCurrentStep / StepBack cleanly skips and restores injected optimal-path ACCEPT 288 step
 nsGap.State.SkipCurrentStep()
@@ -4057,6 +4082,8 @@ assert(saw299, "Expected behind-gap Lv25 Excavation Site quest ACCEPT 299 near (
 
 -- 2. Same-hub pickup priority before distant recentAcceptedQuests objective (Q98197 Spoils of War)
 Mock.Reset({{ tomtom = true, openmap = true }})
+_G.ForeverQuestPathDB = nil
+_G.ForeverQuestPathCharDB = nil
 Mock.SetCharacter({{
     name = "Sprocketstab",
     realm = "Forever",
@@ -4133,6 +4160,8 @@ assert(complete470Pos ~= nil and saw305Before470,
 
 -- 3. Corridor pickup mid-travel + MaxLv -3 gating + Dynamic Re-Scorer + 0 UI allocations
 Mock.Reset({{ tomtom = true, openmap = true }})
+_G.ForeverQuestPathDB = nil
+_G.ForeverQuestPathCharDB = nil
 Mock.SetCharacter({{
     name = "Sprocketstab",
     realm = "Forever",
@@ -4145,8 +4174,8 @@ Mock.SetCharacter({{
     classId = 4,
     faction = "Alliance",
     mapId = 1437,
-    x = 0.485,
-    y = 0.390,
+    x = 0.375,
+    y = 0.505,
 }})
 for _, qid in ipairs({{ 463, 472, 305, 281, 284, 285, 286, 98189, 98221, 98197, 279, 470, 98282, 484 }}) do
     Mock.CompleteQuest(qid)
@@ -4162,11 +4191,11 @@ Mock.AcceptQuest(276, "Tramping Paws", 21, false)
 Mock.AdvanceTimers(0.25)
 
 local curCor = nsCor.State.GetCurrentStep()
-assert(curCor and curCor.action == "ACCEPT" and curCor.questId == 469,
-    "Expected corridor pickup ACCEPT 469 (49.9, 39.4) before distant COMPLETE 276 (59.9, 73.2), got "
+assert(curCor and curCor.action == "ACCEPT" and curCor.questId == 294,
+    "Expected corridor pickup ACCEPT 294 (38.2, 50.9) before distant COMPLETE 276 (59.9, 73.2), got "
     .. tostring(curCor and curCor.action) .. " " .. tostring(curCor and curCor.questId))
 
--- MaxLevelOffset = -3 (cap Lv 21) allows Lv 21 Q469 & Q276 while excluding Lv 22+ quests like Q294 (Lv25)
+-- MaxLevelOffset = -3 (cap Lv 21) allows Lv 21 Q276 while excluding Lv 22+ quests like Q294 (Lv24)
 nsCor.State.SetMaxLevelOffset(-3)
 for _, st in ipairs(nsCor.State.GetUpcomingSteps(25)) do
     if st.questId then

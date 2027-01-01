@@ -131,10 +131,12 @@ class QuestieDBData:
     dungeon_entrances: dict[int, tuple[str, int, list[tuple[int, float, float]]]]
     sort_names: dict[int, str]
     alliance_fixes: dict[int, dict[Any, Any]]
+    horde_fixes: dict[int, dict[Any, Any]]
 
 
 # Rules for QuestieDBReader: strictly read-only against AddOns/QuestieDB; decodes
-# QuestieDB_Forever.toc using exact baked.lua rules (zlib on -IDS only, plain CBOR on entity rows).
+# QuestieDB_Forever.toc using exact baked.lua rules (zlib on -IDS only, plain CBOR on entity rows)
+# and extracts both Alliance and Horde dynamic quest corrections from foreverQuestFixes.lua.
 class QuestieDBReader:
     """Decodes QuestieDB_Forever.toc and Forever Lua support tables into Python structures."""
 
@@ -242,7 +244,7 @@ class QuestieDBReader:
 
         return subzone_to_parent, area_to_ui, entrances
 
-    def _load_enums_and_fixes(self) -> tuple[dict[int, str], dict[int, dict[Any, Any]]]:
+    def _load_enums_and_fixes(self) -> tuple[dict[int, str], dict[int, dict[Any, Any]], dict[int, dict[Any, Any]]]:
         q_enum_txt = (self.questiedb_dir / "src/corrections/enum/quests.lua").read_text(encoding="utf-8")
         sort_tbl = parse_lua_table_at(q_enum_txt, r"constants\.sortKeys\s*=")
         sort_names = {int(v): str(k).replace("_", " ").title() for k, v in sort_tbl.items() if isinstance(v, (int, float))}
@@ -254,9 +256,12 @@ class QuestieDBReader:
         qkey_consts = {k: int(v) for k, v in re.findall(r"(\w+)\s*=\s*(\d+)", quest_keys_txt)}
 
         fixes_txt = (self.questiedb_dir / "src/corrections/Forever/foreverQuestFixes.lua").read_text(encoding="utf-8")
-        alliance_fixes: dict[int, dict[Any, Any]] = {}
-        if "local questFixesAlliance =" in fixes_txt:
-            raw_fix = parse_lua_table_at(fixes_txt, r"local\s+questFixesAlliance\s*=")
+
+        def _parse_fix_table(marker: str, pattern: str) -> dict[int, dict[Any, Any]]:
+            parsed: dict[int, dict[Any, Any]] = {}
+            if marker not in fixes_txt:
+                return parsed
+            raw_fix = parse_lua_table_at(fixes_txt, pattern)
             for qid, fields in raw_fix.items():
                 if not isinstance(fields, dict):
                     continue
@@ -265,8 +270,12 @@ class QuestieDBReader:
                     rk = qkey_consts.get(k.split(".", 1)[-1], k) if isinstance(k, str) else k
                     rv = zone_consts.get(v.split(".", 1)[-1], v) if isinstance(v, str) and v.startswith("zoneIDs.") else v
                     resolved[rk] = rv
-                alliance_fixes[int(qid)] = resolved
-        return sort_names, alliance_fixes
+                parsed[int(qid)] = resolved
+            return parsed
+
+        alliance_fixes = _parse_fix_table("local questFixesAlliance =", r"local\s+questFixesAlliance\s*=")
+        horde_fixes = _parse_fix_table("local questFixesHorde =", r"local\s+questFixesHorde\s*=")
+        return sort_names, alliance_fixes, horde_fixes
 
     def load(self) -> QuestieDBData:
         """Loads all QuestieDB entities and Forever lookup tables."""
@@ -277,7 +286,7 @@ class QuestieDBReader:
         items = {iid: row for iid in self._read_ids("Item") if (row := self._read_entity("Item", iid)) is not None}
         xp_db = self._load_xp_db()
         subzone_to_parent, area_to_uimap, dungeon_entrances = self._load_zone_maps()
-        sort_names, alliance_fixes = self._load_enums_and_fixes()
+        sort_names, alliance_fixes, horde_fixes = self._load_enums_and_fixes()
 
         return QuestieDBData(
             quests=quests,
@@ -290,4 +299,5 @@ class QuestieDBReader:
             dungeon_entrances=dungeon_entrances,
             sort_names=sort_names,
             alliance_fixes=alliance_fixes,
+            horde_fixes=horde_fixes,
         )

@@ -117,9 +117,14 @@ class TravelPlan:
 
 
 # Rules: Models WoW Forever travel connectivity across both Alliance and Horde (in-zone terrain/nav-grid run,
-# faction-filtered flight paths, boats, zeppelins, Deeprun Tram, and Hearthstone), sub-zone clustering,
-# and local crafting fallback for profession quests whose only objective coordinate is an out-of-zone trade-good vendor.
+# faction-filtered flight paths, boats, zeppelins, Deeprun Tram, and Hearthstone), fixed physical-time
+# sub-zone hub clustering with delivery separation, end-anchored 2-opt TSP ordering, and local crafting
+# fallback for profession quests whose only objective coordinate is an out-of-zone trade-good vendor.
 class TravelModel:
+    HUB_STARTER_RADIUS_SEC: float = 58.0
+    HUB_MAX_PAIRWISE_SEC: float = 95.0
+    LOCAL_TURNIN_MAX_SEC: float = 105.0
+
     dataset: Dataset
     nav: Optional[NavGraph]
     adj: Dict[int, List[TravelEdge]]
@@ -275,6 +280,50 @@ class TravelModel:
         s_reg = self.zone_region(sz)
         is_same_region = s_reg is not None and self.zone_region(oz) == s_reg and self.zone_region(tz) == s_reg
         return sz, oz, tz, is_pure_local, is_same_region
+
+    def is_quest_turnin_local(self, quest: Quest, player_level: int = 24) -> bool:
+        """True iff quest turn-in is in the same zone/terrain component and <= LOCAL_TURNIN_MAX_SEC from starter."""
+        sc = self.quest_starter_coord(quest)
+        tc = self.quest_turnin_coord(quest)
+        sz = self.resolve_zone_id(sc.zone_id)
+        tz = self.resolve_zone_id(tc.zone_id)
+        if sz != tz:
+            return False
+        if self.nav is not None and sz in self.nav.zone_cells:
+            _, s_comp, _, _ = self.nav.coord_anchors(sz, sc.x, sc.y)
+            _, t_comp, _, _ = self.nav.coord_anchors(tz, tc.x, tc.y)
+            if s_comp > 0 and t_comp > 0 and s_comp != t_comp:
+                return False
+        return self.in_zone_run_seconds(sz, sc.x, sc.y, tc.x, tc.y, player_level=player_level) <= self.LOCAL_TURNIN_MAX_SEC
+
+    def is_quest_objective_local(self, quest: Quest, player_level: int = 24) -> bool:
+        """True iff quest has no non-local objective (talk/breadcrumb or same zone & terrain component)."""
+        if quest.is_breadcrumb or not quest.objective_coords:
+            return True
+        sc = self.quest_starter_coord(quest)
+        oc = self.quest_objective_centroid(quest)
+        sz = self.resolve_zone_id(sc.zone_id)
+        oz = self.resolve_zone_id(oc.zone_id)
+        if sz != oz:
+            return False
+        if self.nav is not None and sz in self.nav.zone_cells:
+            _, s_comp, _, _ = self.nav.coord_anchors(sz, sc.x, sc.y)
+            _, o_comp, _, _ = self.nav.coord_anchors(oz, oc.x, oc.y)
+            if s_comp > 0 and o_comp > 0 and s_comp != o_comp:
+                return False
+        return True
+
+    def is_delivery_only_cluster(self, quests: Sequence[Quest], is_talk_fn=None, player_level: int = 24) -> bool:
+        """True when every quest in a cluster is a talk/breadcrumb delivery whose turn-in is remote from its starter."""
+        if not quests:
+            return False
+        for q in quests:
+            is_talk = is_talk_fn(q) if is_talk_fn is not None else (q.is_breadcrumb or (q.quest_kind in ("talk", "delivery", "breadcrumb") and not q.objective_coords))
+            if not is_talk:
+                return False
+            if self.is_quest_turnin_local(q, player_level=player_level):
+                return False
+        return True
 
     def shortest_zone_path(
         self,
@@ -464,14 +513,14 @@ class TravelModel:
         player_level: int,
         discovered_flights: Optional[set[int]] = None,
         faction: str = "Alliance",
+        defer_remote_turnins: bool = True,
     ) -> Tuple[float, bool, bool]:
-        """Estimate objective sweep + turn-in travel inside a cluster, including any zone transitions."""
+        """Estimate objective sweep + turn-in travel inside a cluster, pricing remote turn-ins as amortized deliveries when deferred."""
         if not cluster_quests:
             return 0.0, True, True
         anchor = self.quest_starter_coord(cluster_quests[0])
         sz = self.resolve_zone_id(anchor.zone_id)
         s_reg = self.zone_region(sz)
-        s_hub = self.hub_coord(sz)
 
         # Representative non-breadcrumb objective zone & turn-in zone for this cluster
         obj_zones = {
@@ -481,7 +530,8 @@ class TravelModel:
         }
         turnin_zones = {self.resolve_zone_id(self.quest_turnin_coord(q).zone_id) for q in cluster_quests}
 
-        pure_local = all(z == sz for z in obj_zones) and all(z == sz for z in turnin_zones)
+        obj_local = all(z == sz for z in obj_zones)
+        pure_local = obj_local and all(self.is_quest_turnin_local(q, player_level=player_level) for q in cluster_quests)
         all_same_region = (
             s_reg is not None
             and all(self.zone_region(z) == s_reg for z in obj_zones)
@@ -521,6 +571,23 @@ class TravelModel:
                 cur_zone = z
                 cur_c = oc
 
+        if defer_remote_turnins:
+            local_turnin_qs = [q for q in cluster_quests if self.is_quest_turnin_local(q, player_level=player_level)]
+            remote_turnin_qs = [q for q in cluster_quests if not self.is_quest_turnin_local(q, player_level=player_level)]
+            if local_turnin_qs:
+                # Single return sweep to the local hub covers all local turn-ins
+                tc = self.quest_turnin_coord(local_turnin_qs[0])
+                tz = self.resolve_zone_id(tc.zone_id)
+                if tz == cur_zone:
+                    internal_sec += self.in_zone_run_seconds(cur_zone, cur_c.x, cur_c.y, tc.x, tc.y, player_level) * 0.78
+                cur_zone = tz
+                cur_c = tc
+            for rq in remote_turnin_qs:
+                rtz = self.resolve_zone_id(self.quest_turnin_coord(rq).zone_id)
+                r_reg = self.zone_region(rtz)
+                internal_sec += 25.0 if (s_reg is not None and r_reg == s_reg) else 60.0
+            return internal_sec, obj_local, all_same_region
+
         for tz in sorted(turnin_zones):
             t_qs = [q for q in cluster_quests if self.resolve_zone_id(self.quest_turnin_coord(q).zone_id) == tz]
             tc = self.quest_turnin_coord(t_qs[0])
@@ -547,16 +614,24 @@ class TravelModel:
         return internal_sec, pure_local, all_same_region
 
     def cluster_quests_by_subzone(self, quests: Sequence[Quest]) -> Dict[str, List[Quest]]:
-        """Group quests by terrain-component & starter hub, isolating ridges and cross-zone deliveries."""
-        # Bucket by (starter_zone, starter_component, obj_zone_if_xzone, turnin_zone_if_xzone)
+        """Group quests by terrain-component & fixed physical-time starter hub, isolating remote objectives and deliveries."""
+        # Bucket by (starter_zone, starter_component, obj_zone_if_remote, delivery_tz_if_pure_remote_delivery)
         buckets: Dict[Tuple[int, int, int, int], List[Quest]] = {}
         for q in quests:
-            sz, oz, tz, is_local, _ = self.quest_hop_zones(q)
+            sz, oz, tz, _, _ = self.quest_hop_zones(q)
             s_comp = 0
             if self.nav is not None:
                 sc = self.quest_starter_coord(q)
                 _, s_comp, _, _ = self.nav.coord_anchors(sz, sc.x, sc.y)
-            key = (sz, s_comp, 0, 0) if is_local else (sz, s_comp, oz, tz)
+            obj_local = self.is_quest_objective_local(q, player_level=24)
+            turnin_local = self.is_quest_turnin_local(q, player_level=24)
+            is_talk = q.is_breadcrumb or (q.quest_kind in ("talk", "delivery", "breadcrumb") and not q.objective_coords)
+            if is_talk and not turnin_local:
+                key = (sz, s_comp, -1, tz)
+            elif obj_local:
+                key = (sz, s_comp, 0, 0)
+            else:
+                key = (sz, s_comp, oz, tz)
             buckets.setdefault(key, []).append(q)
 
         clusters: Dict[str, List[Quest]] = {}
@@ -564,11 +639,8 @@ class TravelModel:
         for (sz, s_comp, oz, tz), b_quests in sorted(buckets.items()):
             sorted_q = sorted(b_quests, key=lambda q: (q.min_level, q.quest_level, q.quest_id))
             use_nav = self.nav is not None and sz in self.nav.zone_cells
-            sec_limit = (
-                self.nav.chord_seconds(sz, 50.0, 50.0, 50.0 + self.cluster_radius_pct, 50.0, player_level=24, factor=1.18)
-                if use_nav
-                else 0.0
-            )
+            sec_limit = self.HUB_STARTER_RADIUS_SEC
+            pair_limit = self.HUB_MAX_PAIRWISE_SEC
             # Track (rep_x, rep_y, sum_x, sum_y, items)
             hub_groups: List[Tuple[float, float, float, float, List[Quest]]] = []
             for q in sorted_q:
@@ -576,17 +648,23 @@ class TravelModel:
                 best_idx = -1
                 best_dist = float("inf")
                 for idx, (rx, ry, sx_sum, sy_sum, items) in enumerate(hub_groups):
+                    n = len(items)
+                    hx, hy = sx_sum / n, sy_sum / n
                     if use_nav:
-                        d = self.in_zone_run_seconds(sz, sc.x, sc.y, rx, ry, player_level=24)
-                        if d <= sec_limit and d < best_dist:
-                            best_dist = d
+                        d_seed = self.in_zone_run_seconds(sz, sc.x, sc.y, rx, ry, player_level=24)
+                        if d_seed > sec_limit:
+                            continue
+                        d_cent = self.in_zone_run_seconds(sz, sc.x, sc.y, hx, hy, player_level=24)
+                        if d_cent > pair_limit:
+                            continue
+                        if d_seed < best_dist:
+                            best_dist = d_seed
                             best_idx = idx
                     else:
-                        n = len(items)
-                        hx, hy = sx_sum / n, sy_sum / n
-                        d = math.hypot(sc.x - hx, sc.y - hy)
-                        if d <= self.cluster_radius_pct and d < best_dist:
-                            best_dist = d
+                        d_cent = self.in_zone_run_seconds(sz, sc.x, sc.y, hx, hy, player_level=24)
+                        d_seed = self.in_zone_run_seconds(sz, sc.x, sc.y, rx, ry, player_level=24)
+                        if d_seed <= sec_limit and d_cent <= pair_limit and d_seed < best_dist:
+                            best_dist = d_seed
                             best_idx = idx
                 if best_idx >= 0:
                     rx, ry, sx_sum, sy_sum, items = hub_groups[best_idx]
@@ -595,7 +673,12 @@ class TravelModel:
                 else:
                     hub_groups.append((sc.x, sc.y, sc.x, sc.y, [q]))
 
-            prefix = f"z{sz}" if (oz == 0 and tz == 0) else f"z{sz}_x{oz}_{tz}"
+            if oz == -1:
+                prefix = f"z{sz}_d{tz}"
+            elif oz == 0 and tz == 0:
+                prefix = f"z{sz}"
+            else:
+                prefix = f"z{sz}_x{oz}_{tz}"
             sub_idx = comp_seq.get((sz, oz, tz), 0)
             for _, _, sx_sum, sy_sum, h_items in hub_groups:
                 hx = sx_sum / len(h_items)
@@ -637,8 +720,9 @@ class TravelModel:
         coords: Sequence[Tuple[int, Coord]],
         zone_id: int,
         player_level: int,
+        end_anchor: Optional[Coord] = None,
     ) -> List[int]:
-        """Nearest-neighbor + 2-opt tour over objective coordinates inside a cluster."""
+        """Nearest-neighbor + 2-opt tour over coordinates inside a cluster, optionally closing toward end_anchor."""
         if len(coords) <= 1:
             return [qid for qid, _ in coords]
 
@@ -654,26 +738,31 @@ class TravelModel:
             ordered.append(nxt)
             cur = nxt[1]
 
+        def _tour_cost(seq: Sequence[Tuple[int, Coord]]) -> float:
+            total = self.in_zone_run_seconds(zone_id, start_coord.x, start_coord.y, seq[0][1].x, seq[0][1].y, player_level)
+            for idx in range(len(seq) - 1):
+                a, b = seq[idx][1], seq[idx + 1][1]
+                total += self.in_zone_run_seconds(zone_id, a.x, a.y, b.x, b.y, player_level)
+            if end_anchor is not None:
+                last_c = seq[-1][1]
+                total += self.in_zone_run_seconds(zone_id, last_c.x, last_c.y, end_anchor.x, end_anchor.y, player_level)
+            return total
+
         # 2-opt local refinement
-        if len(ordered) >= 4:
+        if len(ordered) >= 3:
             improved = True
+            best_cost = _tour_cost(ordered)
             while improved:
                 improved = False
-                for i in range(len(ordered) - 1):
-                    for j in range(i + 2, len(ordered)):
-                        a = start_coord if i == 0 else ordered[i - 1][1]
-                        b = ordered[i][1]
-                        c = ordered[j - 1][1]
-                        d = ordered[j][1]
-                        cur_cost = (
-                            self.in_zone_run_seconds(zone_id, a.x, a.y, b.x, b.y, player_level)
-                            + self.in_zone_run_seconds(zone_id, c.x, c.y, d.x, d.y, player_level)
-                        )
-                        new_cost = (
-                            self.in_zone_run_seconds(zone_id, a.x, a.y, c.x, c.y, player_level)
-                            + self.in_zone_run_seconds(zone_id, b.x, b.y, d.x, d.y, player_level)
-                        )
-                        if new_cost + 0.5 < cur_cost:
-                            ordered[i:j] = reversed(ordered[i:j])
+                n = len(ordered)
+                for i in range(n - 1):
+                    for j in range(i + 2, n + 1):
+                        if i == 0 and j == n and end_anchor is None:
+                            continue
+                        cand = ordered[:i] + list(reversed(ordered[i:j])) + ordered[j:]
+                        c_cost = _tour_cost(cand)
+                        if c_cost + 0.5 < best_cost:
+                            ordered = cand
+                            best_cost = c_cost
                             improved = True
         return [qid for qid, _ in ordered]

@@ -62,7 +62,16 @@ def _run_benchmark_and_profiles(
 ) -> Tuple[List[SimulationMetrics], Dict[str, Tuple[ProfileConfig, List[RouteStep], SimulationMetrics]]]:
     naive = NaiveGreedyStrategy(dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator)
     lookahead = HubClusterLookaheadStrategy(dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator)
-    beam = BeamAnnealingOptimizer(dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator)
+    if initial_state.level == 1:
+        beam = BeamAnnealingOptimizer(
+            dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator,
+            beam_width=3, branch_factor=4, sa_iterations=10,
+        )
+    else:
+        beam = BeamAnnealingOptimizer(
+            dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator,
+            beam_width=2, branch_factor=3, sa_iterations=6,
+        )
 
     balanced_cfg = PROFILES["balanced"]
     _, _, m_naive = naive.build_route(initial_state, balanced_cfg, target_level=target_level)
@@ -94,7 +103,7 @@ def _build_starter_routes(
 ) -> Dict[str, Tuple[str, str, int, str, str, List[RouteStep], SimulationMetrics]]:
     beam = BeamAnnealingOptimizer(
         dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator,
-        beam_width=2, branch_factor=2, sa_iterations=4,
+        beam_width=2, branch_factor=3, sa_iterations=6,
     )
     balanced_cfg = PROFILES["balanced"]
     by_zone_faction: Dict[Tuple[int, str], List[str]] = {}
@@ -160,7 +169,10 @@ def _build_horde_routes(
     if not any(q.faction_mask in (0, 2, 3) and q.min_level >= 18 and q.min_level <= 24 for q in dataset.quests.values()):
         return {}
 
-    beam = BeamAnnealingOptimizer(dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator)
+    beam = BeamAnnealingOptimizer(
+        dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator,
+        beam_width=2, branch_factor=3, sa_iterations=6,
+    )
     horde_routes: Dict[str, Tuple[ProfileConfig, List[RouteStep], SimulationMetrics]] = {}
     for pkey, cfg in PROFILES.items():
         _, steps, metrics = beam.build_route(st, cfg, target_level=MAX_LEVEL)
@@ -206,7 +218,7 @@ def _run_archetype_matrix(
 
     beam = BeamAnnealingOptimizer(
         dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator,
-        beam_width=2, branch_factor=2, sa_iterations=4,
+        beam_width=2, branch_factor=3, sa_iterations=6,
     )
     balanced_cfg = PROFILES["balanced"]
 

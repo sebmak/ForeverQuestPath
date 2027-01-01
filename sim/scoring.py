@@ -69,8 +69,9 @@ PROFILES: Dict[str, ProfileConfig] = {
 }
 
 
-# Rules: Computes normalized per-quest features and multi-objective cluster/dungeon scores (XP, travel, dungeon, gear/bags, Skinning/LW profession priority)
-# and scores candidate quests, sub-zone clusters, and dungeon runs under any ProfileConfig and CharacterState class/race/faction.
+# Rules: Computes normalized per-quest features and multi-objective cluster, deferred turn-in hub, and dungeon scores
+# (XP with chain depth bonus, travel, same-zone chain-preserving cohesion, dungeon, gear/bags, and Skinning/LW
+# profession priority/separation) under any ProfileConfig and CharacterState class/race/faction.
 class MultiObjectiveScorer:
     dataset: Dataset
     dag: QuestDAG
@@ -235,13 +236,19 @@ class MultiObjectiveScorer:
         has_lw = state.leatherworking
         skin_weight = profile.weights.get("skinning", 0)
         max_dungeon_urgency = 0.0
+        max_chain_depth = 0
+        max_unlocked = 0
         unlock_dungeon_name: Optional[str] = None
 
         for idx, q in enumerate(cluster_quests):
             adj_xp = self.xp_model.adjusted_quest_xp(q.xp, q.quest_level, state.level)
             _, mob_xp = self.xp_model.estimate_quest_mob_kills_and_xp(q, state.level)
             ds = self.dag.downstream(q.quest_id, state)
-            chain_bonus_xp = min(max(600.0, adj_xp * 0.9), 0.18 * ds.discounted_xp)
+            if ds.chain_depth > max_chain_depth:
+                max_chain_depth = ds.chain_depth
+            if len(ds.unlocked_quest_ids) > max_unlocked:
+                max_unlocked = len(ds.unlocked_quest_ids)
+            chain_bonus_xp = min(max(950.0, adj_xp * 1.15), 0.24 * ds.discounted_xp)
             total_adj_xp += adj_xp + mob_xp + chain_bonus_xp
             total_work += self.estimate_quest_duration_seconds(q)
 
@@ -301,6 +308,7 @@ class MultiObjectiveScorer:
             state.level,
             state.discovered_flights,
             faction=state.faction,
+            defer_remote_turnins=True,
         )
         cluster_zone = self.travel_model.resolve_zone_id(anchor.zone_id)
         cur_zone = self.travel_model.resolve_zone_id(state.zone_id)
@@ -309,32 +317,52 @@ class MultiObjectiveScorer:
         total_sec = max(45.0, total_travel + total_work)
         xp_per_hour = (total_adj_xp / total_sec) * 3600.0
 
-        # Strong zone-continuity bonus avoids zig-zagging across Azeroth before finishing a hub
+        # Strong zone-commitment & continent cohesion to avoid zig-zagging across Azeroth
         cur_region = self.travel_model.zone_region(cur_zone)
         dst_region = self.travel_model.zone_region(cluster_zone)
         same_region = cur_region is not None and dst_region == cur_region and all_same_region
+        same_continent = cur_region is not None and dst_region == cur_region
 
         if cluster_zone == cur_zone and pure_local:
-            immediate_hub = 2.4 if (travel_to_cluster <= 45.0 and len(cluster_quests) >= 4) else (0.9 if travel_to_cluster <= 90.0 else 0.0)
-            zone_bonus = (2.8 + immediate_hub) * (0.85 + 0.15 * profile.travel_penalty_scale)
+            immediate_hub = 1.2 if travel_to_cluster <= 75.0 else 0.0
+            zone_bonus = (3.2 + immediate_hub) * (0.85 + 0.15 * profile.travel_penalty_scale)
         elif cluster_zone == cur_zone:
-            zone_bonus = (-0.25 if same_region else -1.8) * profile.travel_penalty_scale
-        elif same_region and pure_local:
-            zone_bonus = 0.85
-        elif same_region:
-            zone_bonus = -0.85 * profile.travel_penalty_scale
+            zone_bonus = (0.4 if same_continent else -1.8) * profile.travel_penalty_scale
+        elif same_continent and pure_local:
+            zone_bonus = -1.8 * profile.travel_penalty_scale
+        elif same_continent:
+            zone_bonus = -2.4 * profile.travel_penalty_scale
         else:
-            zone_bonus = -2.6 * profile.travel_penalty_scale
+            zone_bonus = -3.8 * profile.travel_penalty_scale
         if state.level <= 6 and cluster_zone != cur_zone:
             zone_bonus -= 3.5
 
+        # Carried deferred turn-in synergy: reward rotating to a zone where ready turn-ins await
+        carried_ready_in_zone = 0
+        for aqid in state.active_quests:
+            aq = self.dataset.quests.get(aqid)
+            if not aq:
+                continue
+            if aqid in state.cleared_objectives or self.xp_model.is_talk_or_breadcrumb(aq):
+                atz = self.travel_model.resolve_zone_id(self.travel_model.quest_turnin_coord(aq).zone_id)
+                if atz == cluster_zone:
+                    carried_ready_in_zone += 1
+        carried_turnin_bonus = 0.75 * min(5, carried_ready_in_zone)
+
         # Penalize isolated 1-2 quest hops with heavy travel unless carrying urgent dungeon/bag/BiS value
+        # or opening a multi-step same-zone chain hub (e.g. Greenwarden's Grove).
         solo_xzone_penalty = 0.0
+        same_zone_chain_hub = (
+            cluster_zone == cur_zone
+            and (max_chain_depth >= 2 or max_unlocked >= 2 or max_dungeon_urgency >= 0.3)
+        )
         if (
-            len(cluster_quests) <= 2
+            not same_zone_chain_hub
+            and len(cluster_quests) <= 2
             and total_travel >= 220.0
             and max_dungeon_urgency < 0.5
             and total_reward < 0.9
+            and carried_ready_in_zone == 0
             and (skin_weight < 20 or (total_skinning < 0.65 and prof_quest_bonus < 0.55))
         ):
             base_pen = 1.15 if (not pure_local or len(cluster_quests) == 1) else 0.65
@@ -360,15 +388,15 @@ class MultiObjectiveScorer:
             * profile.travel_penalty_scale
             * 0.85
         )
-        prof_focus_scale = 4.5 if skin_weight >= 20 else 0.0
+        prof_focus_scale = 5.4 if skin_weight >= 20 else 0.0
         # Non-profession profiles deprioritize pure crafting/skinning skill-req detours (leather prep/trainer stops)
         craft_detour_penalty = 0.0
         if skin_weight < 20:
             craft_count = sum(
-                (1.0 if q.is_leatherworking else (0.55 if q.is_skinning else 0.0))
+                (1.0 if q.is_leatherworking else (0.85 if q.is_skinning else 0.0))
                 for q in cluster_quests
             )
-            craft_detour_penalty = craft_count * (3.5 if skin_weight == 0 else 2.6)
+            craft_detour_penalty = craft_count * (4.4 if skin_weight == 0 else 3.8)
         skinning_component = (
             (total_skinning + prof_focus_scale * prof_quest_bonus)
             * (skin_weight / 20.0)
@@ -382,6 +410,7 @@ class MultiObjectiveScorer:
             + total_reward * (profile.weights["reward"] / 20.0) * (0.7 + 0.3 * profile.reward_bonus) * 0.65
             + skinning_component
             + zone_bonus
+            + carried_turnin_bonus
             + density_bonus
             - travel_penalty
             - solo_xzone_penalty
@@ -395,6 +424,73 @@ class MultiObjectiveScorer:
         )
         return score, total_sec, reason
 
+    def score_turnin_hub(
+        self,
+        ready_quests: List[Quest],
+        state: CharacterState,
+        profile: ProfileConfig,
+    ) -> Tuple[float, float]:
+        """Score traveling to a hub to turn in a batch of deferred ready quests."""
+        if not ready_quests:
+            return -999.0, 0.0
+        first_tc = self.travel_model.quest_turnin_coord(ready_quests[0])
+        target_zone = self.travel_model.resolve_zone_id(first_tc.zone_id)
+        cur_zone = self.travel_model.resolve_zone_id(state.zone_id)
+        travel_sec, _ = self.travel_model.estimate_coord_travel(state, first_tc)
+        total_sec = max(30.0, travel_sec + len(ready_quests) * 15.0)
+
+        total_adj_xp = 0.0
+        total_reward = 0.0
+        total_skinning = 0.0
+        max_dungeon_urgency = 0.0
+        for q in ready_quests:
+            adj_xp = self.xp_model.adjusted_quest_xp(q.xp, q.quest_level, state.level)
+            ds = self.dag.downstream(q.quest_id, state)
+            total_adj_xp += adj_xp + min(max(400.0, adj_xp * 0.7), 0.16 * ds.discounted_xp)
+            gold_val = min(1.5, q.gold_copper / 10000.0)
+            bag_val = (q.bag_slots / 8.0) * 1.9 if q.bag_slots > 0 else 0.0
+            cls_val = q.score_for_class(state.char_class) / 45.0
+            total_reward += 0.35 * gold_val + 0.95 * bag_val + 0.75 * cls_val
+            total_skinning += self.quest_skinning_value(q, state)
+            urg, _ = self.dungeon_opt.dungeon_prep_urgency(q.quest_id, state)
+            if urg > max_dungeon_urgency:
+                max_dungeon_urgency = urg
+
+        xp_per_hour = (total_adj_xp / total_sec) * 3600.0
+        cur_region = self.travel_model.zone_region(cur_zone)
+        dst_region = self.travel_model.zone_region(target_zone)
+        same_continent = cur_region is not None and dst_region == cur_region
+
+        log_size = len(state.active_quests)
+        log_urgency = 0.0
+        if log_size >= 18:
+            log_urgency = 12.0
+        elif log_size >= 15:
+            log_urgency = 4.5
+        elif log_size >= 13:
+            log_urgency = 2.2
+
+        if target_zone == cur_zone and travel_sec <= 140.0:
+            loc_bonus = 3.8
+        elif target_zone == cur_zone:
+            loc_bonus = 1.6
+        elif same_continent:
+            loc_bonus = -0.8 * profile.travel_penalty_scale + 0.45 * min(5, len(ready_quests) - 1)
+        else:
+            loc_bonus = -3.4 * profile.travel_penalty_scale + 0.5 * min(5, len(ready_quests) - 1)
+
+        travel_penalty = (travel_sec / 165.0) * (profile.weights["travel"] / 25.0) * profile.travel_penalty_scale * 0.85
+        score = (
+            (xp_per_hour / 26000.0) * (profile.weights["xp"] / 35.0) * (0.8 + 0.2 * profile.xp_rate_scale)
+            + max_dungeon_urgency * (profile.weights["dungeon"] / 20.0) * 1.1
+            + total_reward * (profile.weights["reward"] / 20.0) * 0.7
+            + total_skinning * (profile.weights.get("skinning", 0) / 20.0) * 0.5
+            + loc_bonus
+            + log_urgency
+            - travel_penalty
+        )
+        return score, total_sec
+
     def score_dungeon_run(
         self,
         info: DungeonReadiness,
@@ -402,25 +498,60 @@ class MultiObjectiveScorer:
         profile: ProfileConfig,
     ) -> Tuple[float, float]:
         ent = self.travel_model.dungeon_entrance_coord(info.dungeon)
-        travel_sec, _ = self.travel_model.estimate_coord_travel(state, ent)
+        ent_zid = self.travel_model.resolve_zone_id(ent.zone_id)
+        ent_node = self.dataset.zones.get(ent_zid)
+        travel_to_ent, _ = self.travel_model.estimate_coord_travel(state, ent)
+
+        # Estimate full round-trip travel: pickup detour + entrance travel + turn-in travel
+        pickup_travel = 0.0
+        turnin_travel = 0.0
+        actionable = info.ready_quests + info.active_dungeon_quests
+        ent_region = self.travel_model.zone_region(ent_zid)
+        if info.ready_quests:
+            for rq in info.ready_quests[:4]:
+                sc = self.travel_model.quest_starter_coord(rq)
+                if self.travel_model.zone_region(sc.zone_id) == ent_region or profile.weights["dungeon"] >= 35:
+                    p_sec, _ = self.travel_model.estimate_coord_travel(state, sc)
+                    pickup_travel = max(pickup_travel, min(420.0, p_sec * 0.65))
+        if actionable:
+            temp_state = state.clone()
+            temp_state.zone_id = ent_zid
+            temp_state.x = ent.x
+            temp_state.y = ent.y
+            seen_tz: set[int] = set()
+            for aq in actionable:
+                tc = self.travel_model.quest_turnin_coord(aq)
+                tz = self.travel_model.resolve_zone_id(tc.zone_id)
+                if tz == ent_zid or tz in seen_tz:
+                    continue
+                seen_tz.add(tz)
+                t_sec, _ = self.travel_model.estimate_coord_travel(temp_state, tc, allow_hearth=False)
+                turnin_travel += min(300.0, t_sec * 0.35)
+
+        travel_sec = travel_to_ent + pickup_travel + turnin_travel
         cur_region = self.travel_model.zone_region(state.zone_id)
-        ent_region = self.travel_model.zone_region(ent.zone_id)
-        same_zone = self.travel_model.resolve_zone_id(state.zone_id) == self.travel_model.resolve_zone_id(ent.zone_id)
+        same_zone = self.travel_model.resolve_zone_id(state.zone_id) == ent_zid
         same_region = cur_region is not None and ent_region == cur_region
+
+        is_opposing = bool(ent_node and ent_node.faction in ("Alliance", "Horde") and ent_node.faction != state.faction)
+        opposing_pen = 0.0
+        if is_opposing and profile.weights["dungeon"] < 35:
+            opposing_pen = 4.5 if profile.weights["dungeon"] < 15 else 2.2
 
         run_sec = 1350.0  # ~22.5 min efficient 5-man quest clear
         total_sec = travel_sec + run_sec
         xp_per_hour = (info.total_dungeon_xp / total_sec) * 3600.0
 
-        ready_count = len(info.ready_quests) + len(info.active_dungeon_quests)
+        ready_count = len(actionable)
         reward_val = (info.total_gold_copper / 15000.0) * 0.4 + (info.max_bag_slots / 10.0) * 1.4 + (info.max_class_score / 45.0)
         window_bonus = 0.8 if (info.optimal_window and state.level >= info.dungeon.recommended_level - 1) else (0.35 if info.optimal_window else 0.15)
-        region_adj = 1.6 if same_zone else (0.35 if same_region else -1.5 * profile.travel_penalty_scale)
+        region_adj = 1.6 if same_zone else (0.35 if same_region else -2.2 * profile.travel_penalty_scale)
         score = (
             (xp_per_hour / 26000.0) * (profile.weights["xp"] / 35.0) * (0.8 + 0.2 * profile.xp_rate_scale)
             + (ready_count * 0.42 + info.readiness_ratio * 0.75 + window_bonus) * (profile.weights["dungeon"] / 20.0) * (0.75 + 0.25 * profile.dungeon_bonus)
             + reward_val * (profile.weights["reward"] / 20.0) * (0.7 + 0.3 * profile.reward_bonus) * 0.65
             + region_adj
+            - opposing_pen
             - (travel_sec / 190.0) * (profile.weights["travel"] / 25.0) * profile.travel_penalty_scale * 0.85
         )
         return score, total_sec

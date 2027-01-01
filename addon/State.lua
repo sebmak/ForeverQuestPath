@@ -669,6 +669,12 @@ local function BumpGeneration(keepChainCache, refreshProfessions, keepDbQuestCac
         perfScratch.readyStaticCache = nil
         perfScratch.readyRouteScanCache = nil
         perfScratch.gpsZoneWindowCache = nil
+        perfScratch.gpsLiveStateGen = perfScratch.gpsLiveStateGen + 1
+        perfScratch.gpsBaseCtx = nil
+        WipeMap(perfScratch.gpsProactiveStepCache)
+        perfScratch.gpsProactiveStepCacheGen = -1
+        WipeMap(perfScratch.reorderedStepCache)
+        perfScratch.reorderedCount = 0
         return
     end
     if not keepChainCache then
@@ -798,6 +804,10 @@ function State.BuildIndexes()
     perfScratch.dungeonByName["atal'hakkar"] = perfScratch.dungeonByName["atal'hakkar"] or "the-temple-of-atal-hakkar"
     perfScratch.dungeonByName["the temple of atal'hakkar"] = perfScratch.dungeonByName["the temple of atal'hakkar"] or "the-temple-of-atal-hakkar"
     perfScratch.dungeonByName["lower blackrock spire"] = perfScratch.dungeonByName["lower blackrock spire"] or "blackrock-spire"
+    -- Forever / QuestieDB v1.1.7+ alternate area IDs for custom dungeons
+    perfScratch.dungeonByZoneId[16620] = perfScratch.dungeonByZoneId[16620] or "alcaz-prison"
+    perfScratch.dungeonByZoneId[16554] = perfScratch.dungeonByZoneId[16554] or "blackmaw-hold"
+    perfScratch.dungeonByZoneId[16667] = perfScratch.dungeonByZoneId[16667] or "the-shapers-terrace"
     perfScratch.dungeonByName["upper blackrock spire"] = perfScratch.dungeonByName["upper blackrock spire"] or "blackrock-spire"
     perfScratch.dungeonByName["excavation site"] = perfScratch.dungeonByName["excavation site"] or "excavation-site-wetlands"
     perfScratch.dungeonByName["excavation site: wetlands"] = perfScratch.dungeonByName["excavation site: wetlands"] or "excavation-site-wetlands"
@@ -3098,6 +3108,7 @@ local function IsStepDirectBlocked(step, steps, idx, player, profileKey, extraCo
     end
 
     local anyInProgressOrDone = false
+    local anyEligible = false
     local firstCode, firstReason = nil, nil
     for i = 1, count do
         local qid = qids and qids[i] or singleQid
@@ -3130,12 +3141,14 @@ local function IsStepDirectBlocked(step, steps, idx, player, profileKey, extraCo
                 code = "accept_skipped"
                 reason = "Accept step for this quest was skipped, outleveled, or blocked and quest is not in log"
             end
-            if code and not firstCode then
+            if not code then
+                anyEligible = true
+            elseif not firstCode then
                 firstCode, firstReason = code, reason
             end
         end
     end
-    if not anyInProgressOrDone and firstCode then
+    if not anyInProgressOrDone and not anyEligible and firstCode then
         return firstCode, firstReason
     end
     return nil, nil

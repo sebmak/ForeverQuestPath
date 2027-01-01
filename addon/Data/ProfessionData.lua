@@ -10,13 +10,14 @@ local qa = nav and nav.questAnchors or nil
 
 -- 1. Extra non-repeatable profession & prereq quests across all 12 professions
 ;(function(quests, zones)
-quests[866]={id=866,name="Root Samples",zoneId=17,zoneName="The Barrens",minLevel=9,questLevel=16,xp=1150,goldCopper=800,rogueScore=4.2,classScores={DRUID=42.3,PALADIN=19.2,ROGUE=4.2,SHAMAN=14.8,WARRIOR=18.4},specialRewards={{itemId=5341,name="Spore-covered Tunic",kind="gear",slots=0,quality=2,itemLevel=15,isChoice=false,rogueScore=4.21,classScores={WARRIOR=18.35,PALADIN=19.17,HUNTER=0,ROGUE=4.21,PRIEST=0,SHAMAN=14.76,MAGE=0,WARLOCK=0,DRUID=42.26}}},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=182,minSkill=1},starter={id=3446,name="Mebok Mizzyrix",kind="npc",zoneId=17,x=62.4,y=37.6},turnin={id=3446,name="Mebok Mizzyrix",kind="npc",zoneId=17,x=62.4,y=37.6},objectives={{zoneId=17,x=51.4,y=27.1,label="Root Sample (Peacebloom)"},{zoneId=17,x=59.5,y=17.2,label="Root Sample (Silverleaf)"},{zoneId=17,x=62,y=14.1,label="Root Sample (Earthroot)"}},features={skinningValue=0}}
+quests[866]={id=866,name="Root Samples",zoneId=17,zoneName="The Barrens",minLevel=9,questLevel=16,xp=1150,goldCopper=800,rogueScore=5,classScores={DRUID=41.5,PALADIN=14.3,ROGUE=5,SHAMAN=14.8,WARRIOR=18.6},specialRewards={{itemId=5341,name="Spore-covered Tunic",kind="gear",slots=0,quality=2,itemLevel=15,isChoice=false,rogueScore=5.05,classScores={WARRIOR=18.61,PALADIN=14.32,HUNTER=0,ROGUE=5.05,PRIEST=0,SHAMAN=14.79,MAGE=0,WARLOCK=0,DRUID=41.49}}},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=182,minSkill=1},starter={id=3446,name="Mebok Mizzyrix",kind="npc",zoneId=17,x=62.4,y=37.6},turnin={id=3446,name="Mebok Mizzyrix",kind="npc",zoneId=17,x=62.4,y=37.6},objectives={{zoneId=17,x=51.4,y=27.1,label="Root Sample (Peacebloom)"},{zoneId=17,x=59.5,y=17.2,label="Root Sample (Silverleaf)"},{zoneId=17,x=62,y=14.1,label="Root Sample (Earthroot)"}},features={skinningValue=0}}
 quests[1369]={id=1369,name="Broken Tears",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=33,xp=2650,prereqIds={1367},nextQuestIds={1371,92743,92754,92818},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=5398,name="Warug",kind="npc",zoneId=405,x=75,y=68.2},turnin={id=5398,name="Warug",kind="npc",zoneId=405,x=75,y=68.2},objectives={{zoneId=405,x=40.8,y=94.8,label="Broken Tears (Tear of Theradras)"}},features={skinningValue=0}}
-quests[1370]={id=1370,name="Stealing Supplies",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=1350,rogueScore=22.3,classScores={ROGUE=22.3,WARRIOR=7.7},specialRewards={{itemId=3463,name="Silver Star",kind="weapon",slots=0,quality=2,itemLevel=35,isChoice=true,rogueScore=22.33,classScores={WARRIOR=7.67,PALADIN=0,HUNTER=0,ROGUE=22.33,PRIEST=0,SHAMAN=0,MAGE=0,WARLOCK=0,DRUID=0}}},prereqIds={1368},nextQuestIds={1373,92755,92814,92817},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=5397,name="Uthek the Wise",kind="npc",zoneId=405,x=36.2,y=79.2},turnin={id=5397,name="Uthek the Wise",kind="npc",zoneId=405,x=36.2,y=79.2},objectives={{zoneId=405,x=65.8,y=80.5,label="Crudely Dried Meat (Sack of Meat)"}},features={skinningValue=0}}
+quests[1370]={id=1370,name="Stealing Supplies",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=1350,rogueScore=25.2,classScores={ROGUE=25.2,WARRIOR=8.3},specialRewards={{itemId=3463,name="Silver Star",kind="weapon",slots=0,quality=2,itemLevel=35,isChoice=true,rogueScore=25.22,classScores={WARRIOR=8.34,PALADIN=0,HUNTER=0,ROGUE=25.22,PRIEST=0,SHAMAN=0,MAGE=0,WARLOCK=0,DRUID=0}}},prereqIds={1368},nextQuestIds={1373,92755,92814,92817},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=5397,name="Uthek the Wise",kind="npc",zoneId=405,x=36.2,y=79.2},turnin={id=5397,name="Uthek the Wise",kind="npc",zoneId=405,x=36.2,y=79.2},objectives={{zoneId=405,x=65.8,y=80.5,label="Crudely Dried Meat (Sack of Meat)"}},features={skinningValue=0}}
+quests[1371]={id=1371,name="Gizmo for Warug",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=2050,prereqIds={1369},nextQuestIds={1375},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=5398,name="Warug",kind="npc",zoneId=405,x=75,y=68.2},turnin={id=5398,name="Warug",kind="npc",zoneId=405,x=75,y=68.2},features={skinningValue=0}}
 quests[1559]={id=1559,name="Flash Bomb Recipe",zoneId=3,zoneName="Badlands",minLevel=30,questLevel=37,xp=0,prereqIds={705},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=202,minSkill=1},starter={id=2817,name="Rigglefuzz",kind="npc",zoneId=3,x=42.4,y=52.9},turnin={id=2817,name="Rigglefuzz",kind="npc",zoneId=3,x=42.4,y=52.9},features={skinningValue=0}}
-quests[1578]={id=1578,name="Supplying the Front",zoneId=1537,zoneName="Ironforge",minLevel=1,questLevel=12,xp=910,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=30},starter={id=6031,name="Tormus Deepforge",kind="npc",zoneId=1537,x=48.6,y=42.5},turnin={id=6030,name="Thorvald Deepforge",kind="npc",zoneId=38,x=23.7,y=74.3},features={skinningValue=0}}
+quests[1578]={id=1578,name="Supplying the Front",zoneId=1537,zoneName="Ironforge",minLevel=1,questLevel=12,xp=910,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=25},starter={id=6031,name="Tormus Deepforge",kind="npc",zoneId=1537,x=48.6,y=42.5},turnin={id=6030,name="Thorvald Deepforge",kind="npc",zoneId=38,x=23.7,y=74.3},features={skinningValue=0}}
 quests[1581]={id=1581,name="Elixirs for the Bladeleafs",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=8,xp=700,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=20},starter={id=2083,name="Syral Bladeleaf",kind="npc",zoneId=141,x=56.1,y=57.7},turnin={id=2083,name="Syral Bladeleaf",kind="npc",zoneId=141,x=56.1,y=57.7},features={skinningValue=0}}
-quests[1618]={id=1618,name="Gearing Redridge",zoneId=1537,zoneName="Ironforge",minLevel=1,questLevel=16,xp=1150,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=60},starter={id=6031,name="Tormus Deepforge",kind="npc",zoneId=1537,x=48.6,y=42.5},turnin={id=415,name="Verner Osgood",kind="npc",zoneId=44,x=25.9,y=47.3},features={skinningValue=0}}
+quests[1618]={id=1618,name="Gearing Redridge",zoneId=1537,zoneName="Ironforge",minLevel=1,questLevel=16,xp=1150,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=35},starter={id=6031,name="Tormus Deepforge",kind="npc",zoneId=1537,x=48.6,y=42.5},turnin={id=415,name="Verner Osgood",kind="npc",zoneId=44,x=25.9,y=47.3},features={skinningValue=0}}
 quests[2203]={id=2203,name="Badlands Reagent Run II",zoneId=3,zoneName="Badlands",minLevel=40,questLevel=44,xp=3750,prereqIds={2202},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=171,minSkill=210},skinningScore=47,beastTargetCount=1,beastTypes={"Dragonkin"},starter={id=6868,name="Jarkal Mossmeld",kind="npc",zoneId=3,x=2.4,y=46.1},turnin={id=6868,name="Jarkal Mossmeld",kind="npc",zoneId=3,x=2.4,y=46.1},objectives={{zoneId=3,x=84.7,y=55.9,label="Vessel of Dragon's Blood (Scorched Guardian)"}},features={skinningValue=47}}
 quests[2501]={id=2501,name="Badlands Reagent Run II",zoneId=38,zoneName="Loch Modan",minLevel=40,questLevel=44,xp=3750,prereqIds={17,2500},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=210},skinningScore=47,beastTargetCount=1,beastTypes={"Dragonkin"},starter={id=1470,name="Ghak Healtouch",kind="npc",zoneId=38,x=37.1,y=49.4},turnin={id=1470,name="Ghak Healtouch",kind="npc",zoneId=38,x=37.1,y=49.4},objectives={{zoneId=3,x=84.7,y=55.9,label="Vessel of Dragon's Blood (Scorched Guardian)"}},features={skinningValue=47}}
 quests[2751]={id=2751,name="Barbaric Battlements",zoneId=1637,zoneName="Orgrimmar",minLevel=32,questLevel=32,xp=2550,nextQuestIds={2752},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=140},skinningScore=63.3,beastTargetCount=5,beastTypes={"Beast","Dragonkin"},starter={id=7790,name="Orokk Omosh",kind="npc",zoneId=1637,x=79.2,y=22.4},turnin={id=7790,name="Orokk Omosh",kind="npc",zoneId=1637,x=79.2,y=22.4},objectives={{zoneId=10,x=65.4,y=67.8,label="Sharp Claw (Nightbane Dark Runner)"},{zoneId=10,x=62.6,y=79.8,label="Sharp Claw (Nightbane Vile Fang)"},{zoneId=10,x=12.6,y=66.8,label="Sharp Claw (Starving Dire Wolf)"}},features={skinningValue=63.3}}
@@ -26,7 +27,7 @@ quests[2754]={id=2754,name="Horns of Frenzy",zoneId=1637,zoneName="Orgrimmar",mi
 quests[2755]={id=2755,name="Joys of Omosh",zoneId=1637,zoneName="Orgrimmar",minLevel=32,questLevel=36,xp=280,prereqIds={2754},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=1},starter={id=7790,name="Orokk Omosh",kind="npc",zoneId=1637,x=79.2,y=22.4},turnin={id=7790,name="Orokk Omosh",kind="npc",zoneId=1637,x=79.2,y=22.4},objectives={{zoneId=1637,x=79.2,y=22.4,label="Orokk Omosh"}},features={skinningValue=0}}
 quests[2756]={id=2756,name="The Old Ways",zoneId=1637,zoneName="Orgrimmar",minLevel=40,questLevel=40,xp=3150,nextQuestIds={2757},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=210},starter={id=7792,name="Aturk the Anvil",kind="npc",zoneId=1637,x=80.9,y=23.3},turnin={id=7792,name="Aturk the Anvil",kind="npc",zoneId=1637,x=80.9,y=23.3},features={skinningValue=0}}
 quests[2757]={id=2757,name="Booty Bay or Bust!",zoneId=1637,zoneName="Orgrimmar",minLevel=40,questLevel=40,xp=1550,prereqIds={2756},nextQuestIds={2760},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=210},starter={id=7793,name="Ox",kind="npc",zoneId=1637,x=80.5,y=23.5},turnin={id=7794,name="McGavan",kind="npc",zoneId=33,x=28.9,y=75.4},features={skinningValue=0}}
-quests[2758]={id=2758,name="The Origins of Smithing",zoneId=1519,zoneName="Stormwind City",minLevel=40,questLevel=40,xp=3150,nextQuestIds={2759},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=210},starter={id=7798,name="Hank the Hammer",kind="npc",zoneId=1519,x=62.9,y=36.8},turnin={id=7798,name="Hank the Hammer",kind="npc",zoneId=1519,x=62.9,y=36.8},features={skinningValue=0}}
+quests[2758]={id=2758,name="The Origins of Smithing",zoneId=1519,zoneName="Stormwind City",minLevel=40,questLevel=40,xp=3150,nextQuestIds={2759},exclusiveTo={80241},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=210},starter={id=7798,name="Hank the Hammer",kind="npc",zoneId=1519,x=62.9,y=36.8},turnin={id=7798,name="Hank the Hammer",kind="npc",zoneId=1519,x=62.9,y=36.8},features={skinningValue=0}}
 quests[2759]={id=2759,name="In Search of Galvan",zoneId=1519,zoneName="Stormwind City",minLevel=40,questLevel=40,xp=1550,prereqIds={2758},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=210},starter={id=7798,name="Hank the Hammer",kind="npc",zoneId=1519,x=62.9,y=36.8},turnin={id=7794,name="McGavan",kind="npc",zoneId=33,x=28.9,y=75.4},features={skinningValue=0}}
 quests[2760]={id=2760,name="The Mithril Order",zoneId=33,zoneName="Stranglethorn Vale",minLevel=40,questLevel=40,xp=3150,prereqIds={2757},nextQuestIds={2761,2762,2763},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=210},starter={id=7794,name="McGavan",kind="npc",zoneId=33,x=28.9,y=75.4},turnin={id=7802,name="Galvan the Ancient",kind="npc",zoneId=33,x=50.6,y=20.5},features={skinningValue=0}}
 quests[2761]={id=2761,name="Smelt On, Smelt Off",zoneId=33,zoneName="Stranglethorn Vale",minLevel=40,questLevel=45,xp=3900,prereqIds={2760},nextQuestIds={2764,2765},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=210},starter={id=7802,name="Galvan the Ancient",kind="npc",zoneId=33,x=50.6,y=20.5},turnin={id=7802,name="Galvan the Ancient",kind="npc",zoneId=33,x=50.6,y=20.5},features={skinningValue=0}}
@@ -37,10 +38,10 @@ quests[2765]={id=2765,name="Expert Blacksmith!",zoneId=33,zoneName="Stranglethor
 quests[2771]={id=2771,name="A Good Head On Your Shoulders",zoneId=440,zoneName="Tanaris",minLevel=40,questLevel=45,xp=3900,prereqIds={2764},nextQuestIds={3321},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=210},starter={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},turnin={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},features={skinningValue=0}}
 quests[2772]={id=2772,name="The World At Your Feet",zoneId=440,zoneName="Tanaris",minLevel=40,questLevel=45,xp=3900,prereqIds={2764},nextQuestIds={3321},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=210},starter={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},turnin={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},features={skinningValue=0}}
 quests[2773]={id=2773,name="The Mithril Kid",zoneId=440,zoneName="Tanaris",minLevel=40,questLevel=45,xp=3900,prereqIds={2764},nextQuestIds={3321},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=210},starter={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},turnin={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},features={skinningValue=0}}
-quests[3321]={id=3321,name="Did You Lose This?",zoneId=440,zoneName="Tanaris",minLevel=40,questLevel=50,xp=7100,rogueScore=3,classScores={ROGUE=3},specialRewards={{itemId=10418,name="Glimmering Mithril Insignia",kind="gear",slots=0,quality=2,itemLevel=50,isChoice=false,rogueScore=2.98,classScores={WARRIOR=0,PALADIN=0,HUNTER=0,ROGUE=2.98,PRIEST=0,SHAMAN=0,MAGE=0,WARLOCK=0,DRUID=0}}},prereqIds={2771,2772,2773},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=210},starter={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},turnin={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},objectives={{zoneId=440,x=51.4,y=28.8,label="Trenton Lighthammer"}},features={skinningValue=0}}
-quests[3379]={id=3379,name="Shadoweaver",zoneId=51,zoneName="Searing Gorge",minLevel=46,questLevel=50,xp=4700,goldCopper=14500,classScores={DRUID=32,MAGE=14.8,PALADIN=29.3,PRIEST=34.2,SHAMAN=26.3,WARLOCK=18.7},specialRewards={{itemId=10461,name="Shadowy Bracers",kind="gear",slots=0,quality=2,itemLevel=45,isChoice=false,rogueScore=0,classScores={WARRIOR=0,PALADIN=29.27,HUNTER=0,ROGUE=0,PRIEST=34.21,SHAMAN=26.27,MAGE=14.79,WARLOCK=18.73,DRUID=31.96}}},nextQuestIds={3385},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=197,minSkill=230},starter={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},turnin={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},objectives={{zoneId=51,x=59.6,y=25.3,label="Shadowsilk Poacher"}},features={skinningValue=0}}
-quests[3385]={id=3385,name="The Undermarket",zoneId=51,zoneName="Searing Gorge",minLevel=46,questLevel=50,xp=4700,classScores={DRUID=35,MAGE=22,PALADIN=30.6,PRIEST=43.1,SHAMAN=28.3,WARLOCK=13.1},specialRewards={{itemId=10462,name="Shadowy Belt",kind="gear",slots=0,quality=2,itemLevel=47,isChoice=false,rogueScore=0,classScores={WARRIOR=0,PALADIN=30.56,HUNTER=0,ROGUE=0,PRIEST=43.08,SHAMAN=28.26,MAGE=21.97,WARLOCK=13.06,DRUID=35.02}}},prereqIds={3379},nextQuestIds={3402},isGroup=true,faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=197,minSkill=230},starter={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},turnin={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},objectives={{zoneId=51,x=34.7,y=52,label="Trade Master Kovic"},{zoneId=51,x=34.7,y=51.9,label="Clunk"},{zoneId=51,x=34.7,y=52,label="Trader's Satchel (Trade Master Kovic)"}},features={skinningValue=0}}
-quests[3402]={id=3402,name="The Undermarket",zoneId=51,zoneName="Searing Gorge",minLevel=43,questLevel=50,xp=7100,goldCopper=7500,prereqIds={3385},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=197,minSkill=230},starter={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},turnin={id=6568,name="Vizzklick",kind="npc",zoneId=440,x=51,y=27.4},features={skinningValue=0}}
+quests[3321]={id=3321,name="Did You Lose This?",zoneId=440,zoneName="Tanaris",minLevel=40,questLevel=50,xp=7100,rogueScore=7.5,classScores={ROGUE=7.5},specialRewards={{itemId=10418,name="Glimmering Mithril Insignia",kind="gear",slots=0,quality=2,itemLevel=50,isChoice=false,rogueScore=7.45,classScores={WARRIOR=0,PALADIN=0,HUNTER=0,ROGUE=7.45,PRIEST=0,SHAMAN=0,MAGE=0,WARLOCK=0,DRUID=0}}},prereqIds={2771,2772,2773},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=210},starter={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},turnin={id=7804,name="Trenton Lighthammer",kind="npc",zoneId=440,x=51.4,y=28.8},objectives={{zoneId=440,x=51.4,y=28.8,label="Trenton Lighthammer"}},features={skinningValue=0}}
+quests[3379]={id=3379,name="Shadoweaver",zoneId=51,zoneName="Searing Gorge",minLevel=46,questLevel=50,xp=4700,goldCopper=14500,classScores={DRUID=32.3,MAGE=15.1,PALADIN=29.4,PRIEST=34.6,SHAMAN=25.9,WARLOCK=17.2},specialRewards={{itemId=10461,name="Shadowy Bracers",kind="gear",slots=0,quality=2,itemLevel=45,isChoice=false,rogueScore=0,classScores={WARRIOR=0,PALADIN=29.35,HUNTER=0,ROGUE=0,PRIEST=34.56,SHAMAN=25.93,MAGE=15.05,WARLOCK=17.18,DRUID=32.33}}},nextQuestIds={3385},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=197,minSkill=230},starter={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},turnin={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},objectives={{zoneId=51,x=59.6,y=25.3,label="Shadowsilk Poacher"}},features={skinningValue=0}}
+quests[3385]={id=3385,name="The Undermarket",zoneId=51,zoneName="Searing Gorge",minLevel=46,questLevel=50,xp=4700,classScores={DRUID=37.8,MAGE=18.6,PALADIN=31,PRIEST=42.9,SHAMAN=29.5,WARLOCK=8.9},specialRewards={{itemId=10462,name="Shadowy Belt",kind="gear",slots=0,quality=2,itemLevel=47,isChoice=false,rogueScore=0,classScores={WARRIOR=0,PALADIN=31.03,HUNTER=0,ROGUE=0,PRIEST=42.93,SHAMAN=29.48,MAGE=18.62,WARLOCK=8.93,DRUID=37.79}}},prereqIds={3379},nextQuestIds={3402},isGroup=true,faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=197,minSkill=230},starter={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},turnin={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},objectives={{zoneId=51,x=34.7,y=52,label="Trade Master Kovic"},{zoneId=51,x=34.7,y=51.9,label="Clunk"},{zoneId=51,x=34.7,y=52,label="Trader's Satchel (Trade Master Kovic)"}},features={skinningValue=0}}
+quests[3402]={id=3402,name="The Undermarket",zoneId=51,zoneName="Searing Gorge",minLevel=43,questLevel=50,xp=4700,goldCopper=7500,prereqIds={3385},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=197,minSkill=230},starter={id=8439,name="Nilith Lokrav",kind="npc",zoneId=51,x=41,y=75},turnin={id=6568,name="Vizzklick",kind="npc",zoneId=440,x=51,y=27.4},features={skinningValue=0}}
 quests[3526]={id=3526,name="Goblin Engineering",zoneId=1497,zoneName="Undercity",minLevel=30,questLevel=47,xp=420,nextQuestIds={3638},exclusiveTo={3629,3633,3640,3642,4181},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=200},starter={id=4586,name="Graham Van Talen",kind="npc",zoneId=1497,x=75.3,y=73.1},turnin={id=8126,name="Nixx Sprocketspring",kind="npc",zoneId=440,x=52.5,y=27.3},features={skinningValue=0}}
 quests[3629]={id=3629,name="Goblin Engineering",zoneId=1537,zoneName="Ironforge",minLevel=30,questLevel=47,xp=420,exclusiveTo={3526,3633,3640,3642,4181},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=200},starter={id=5174,name="Springspindle Fizzlegear",kind="npc",zoneId=1537,x=68.5,y=43.5},turnin={id=8126,name="Nixx Sprocketspring",kind="npc",zoneId=440,x=52.5,y=27.3},features={skinningValue=0}}
 quests[3630]={id=3630,name="Gnome Engineering",zoneId=1519,zoneName="Stormwind City",minLevel=30,questLevel=47,xp=420,nextQuestIds={3640},exclusiveTo={3632,3634,3635,3637,3638,3642},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=200},starter={id=5518,name="Lilliam Sparkspindle",kind="npc",zoneId=1519,x=62.1,y=30.3},turnin={id=7944,name="Tinkmaster Overspark",kind="npc",zoneId=1537,x=69.5,y=50.3},features={skinningValue=0}}
@@ -52,26 +53,25 @@ quests[3637]={id=3637,name="Gnome Engineering",zoneId=17,zoneName="The Barrens",
 quests[3638]={id=3638,name="The Pledge of Secrecy",zoneId=440,zoneName="Tanaris",minLevel=30,questLevel=47,xp=420,prereqIds={3526,3633},nextQuestIds={3639},exclusiveTo={3630,3632,3634,3635,3637,3640,3641,3642,3643},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=202,minSkill=200},starter={id=8126,name="Nixx Sprocketspring",kind="npc",zoneId=440,x=52.5,y=27.3},turnin={id=8126,name="Nixx Sprocketspring",kind="npc",zoneId=440,x=52.5,y=27.3},features={skinningValue=0}}
 quests[3639]={id=3639,name="Show Your Work",zoneId=440,zoneName="Tanaris",minLevel=30,questLevel=47,xp=3150,prereqIds={3638},nextQuestIds={3644,3645,3646,3647},exclusiveTo={3640,3641,3642,3643},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=202,minSkill=200},starter={id=8126,name="Nixx Sprocketspring",kind="npc",zoneId=440,x=52.5,y=27.3},turnin={id=8126,name="Nixx Sprocketspring",kind="npc",zoneId=440,x=52.5,y=27.3},objectives={{zoneId=44,x=22,y=45.5,label="Explosive Sheep (vendor)"}},features={skinningValue=0}}
 quests[3640]={id=3640,name="The Pledge of Secrecy",zoneId=1537,zoneName="Ironforge",minLevel=30,questLevel=47,xp=420,prereqIds={3630,3632,3634},nextQuestIds={3641},exclusiveTo={3526,3629,3633,3635,3637,3638,3639,3642,4181},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=200},starter={id=7944,name="Tinkmaster Overspark",kind="npc",zoneId=1537,x=69.5,y=50.3},turnin={id=7944,name="Tinkmaster Overspark",kind="npc",zoneId=1537,x=69.5,y=50.3},features={skinningValue=0}}
-quests[3641]={id=3641,name="Show Your Work",zoneId=1537,zoneName="Ironforge",minLevel=30,questLevel=47,xp=3150,prereqIds={3640},nextQuestIds={3644,3645,3646,3647},exclusiveTo={3638,3639},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=200},starter={id=7944,name="Tinkmaster Overspark",kind="npc",zoneId=1537,x=69.5,y=50.3},turnin={id=7944,name="Tinkmaster Overspark",kind="npc",zoneId=1537,x=69.5,y=50.3},features={skinningValue=0}}
+quests[3641]={id=3641,name="Show Your Work",zoneId=1537,zoneName="Ironforge",minLevel=30,questLevel=47,xp=3150,prereqIds={3640},nextQuestIds={3644,3645,3646,3647},exclusiveTo={3638,3639,3643},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=200},starter={id=7944,name="Tinkmaster Overspark",kind="npc",zoneId=1537,x=69.5,y=50.3},turnin={id=7944,name="Tinkmaster Overspark",kind="npc",zoneId=1537,x=69.5,y=50.3},features={skinningValue=0}}
 quests[3642]={id=3642,name="The Pledge of Secrecy",zoneId=33,zoneName="Stranglethorn Vale",minLevel=30,questLevel=47,xp=420,prereqIds={3635,3637},nextQuestIds={3643},exclusiveTo={3526,3629,3630,3632,3633,3634,3638,3639,3640,4181},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=200},starter={id=7406,name="Oglethorpe Obnoticus",kind="npc",zoneId=33,x=28.4,y=76.3},turnin={id=7406,name="Oglethorpe Obnoticus",kind="npc",zoneId=33,x=28.4,y=76.3},features={skinningValue=0}}
-quests[3643]={id=3643,name="Show Your Work",zoneId=33,zoneName="Stranglethorn Vale",minLevel=30,questLevel=47,xp=3150,prereqIds={3642},exclusiveTo={3638,3639},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=200},starter={id=7406,name="Oglethorpe Obnoticus",kind="npc",zoneId=33,x=28.4,y=76.3},turnin={id=7406,name="Oglethorpe Obnoticus",kind="npc",zoneId=33,x=28.4,y=76.3},features={skinningValue=0}}
+quests[3643]={id=3643,name="Show Your Work",zoneId=33,zoneName="Stranglethorn Vale",minLevel=30,questLevel=47,xp=3150,prereqIds={3642},exclusiveTo={3638,3639,3641},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=200},starter={id=7406,name="Oglethorpe Obnoticus",kind="npc",zoneId=33,x=28.4,y=76.3},turnin={id=7406,name="Oglethorpe Obnoticus",kind="npc",zoneId=33,x=28.4,y=76.3},features={skinningValue=0}}
 quests[4181]={id=4181,name="Goblin Engineering",zoneId=1519,zoneName="Stormwind City",minLevel=30,questLevel=47,xp=420,exclusiveTo={3526,3629,3633,3640,3642},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=200},starter={id=5518,name="Lilliam Sparkspindle",kind="npc",zoneId=1519,x=62.1,y=30.3},turnin={id=8126,name="Nixx Sprocketspring",kind="npc",zoneId=440,x=52.5,y=27.3},features={skinningValue=0}}
-quests[5103]={id=5103,name="Hot Fiery Death",zoneId=46,zoneName="Burning Steppes",minLevel=55,questLevel=60,xp=6600,nextQuestIds={5124},isGroup=true,faction="Both",side=3,factionMask=3,raceMask=0,classMask=67,requiredSkill={skillId=164,minSkill=270},starter={id=176090,name="Human Remains",kind="object",zoneId=46,x=29,y=38},turnin={id=10637,name="Malyfous Darkhammer",kind="npc",zoneId=618,x=61,y=38.8},features={skinningValue=0}}
+quests[5103]={id=5103,name="Hot Fiery Death",zoneId=46,zoneName="Burning Steppes",minLevel=55,questLevel=60,xp=6600,goldCopper=19800,nextQuestIds={5124},isGroup=true,faction="Both",side=3,factionMask=3,raceMask=0,classMask=67,requiredSkill={skillId=164,minSkill=270},starter={id=176090,name="Human Remains",kind="object",zoneId=46,x=29,y=38},turnin={id=10637,name="Malyfous Darkhammer",kind="npc",zoneId=618,x=61,y=38.8},features={skinningValue=0}}
 quests[5124]={id=5124,name="Fiery Plate Gauntlets",zoneId=618,zoneName="Winterspring",minLevel=55,questLevel=60,xp=8300,prereqIds={5103},isGroup=true,faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=275},starter={id=10637,name="Malyfous Darkhammer",kind="npc",zoneId=618,x=61,y=38.8},turnin={id=10637,name="Malyfous Darkhammer",kind="npc",zoneId=618,x=61,y=38.8},objectives={{zoneId=46,x=29,y=38,label="Unfired Plate Gauntlets (Unfired Plate Gauntlets)"},{zoneId=490,x=46.7,y=53.9,label="Essence of Fire (Scorching Elemental)"},{zoneId=490,x=45.1,y=48.5,label="Essence of Fire (Living Blaze)"},{zoneId=618,x=61.2,y=80.4,label="Star Ruby (Small Thorium Vein)"},{zoneId=3,x=43.5,y=13.7,label="Star Ruby (Mithril Deposit)"},{zoneId=405,x=29.2,y=62.6,label="Star Ruby (Truesilver Deposit)"}},features={skinningValue=0}}
 quests[5126]={id=5126,name="Lorax's Tale",zoneId=618,zoneName="Winterspring",minLevel=55,questLevel=60,xp=660,nextQuestIds={5127},faction="Both",side=3,factionMask=3,raceMask=0,classMask=67,requiredSkill={skillId=164,minSkill=270},starter={id=10918,name="Lorax",kind="npc",zoneId=618,x=63.8,y=73.8},turnin={id=10918,name="Lorax",kind="npc",zoneId=618,x=63.8,y=73.8},objectives={{zoneId=618,x=63.8,y=73.8,label="Lorax"}},features={skinningValue=0}}
-quests[5283]={id=5283,name="The Art of the Armorsmith",zoneId=1537,zoneName="Ironforge",minLevel=40,questLevel=40,xp=3150,exclusiveTo={5284},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=200},starter={id=5164,name="Grumnus Steelshaper",kind="npc",zoneId=1537,x=50,y=42.8},turnin={id=5164,name="Grumnus Steelshaper",kind="npc",zoneId=1537,x=50,y=42.8},features={skinningValue=0}}
-quests[5284]={id=5284,name="The Way of the Weaponsmith",zoneId=1537,zoneName="Ironforge",minLevel=40,questLevel=40,xp=3150,exclusiveTo={5283},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=200},starter={id=11146,name="Ironus Coldsteel",kind="npc",zoneId=1537,x=50.3,y=43.6},turnin={id=11146,name="Ironus Coldsteel",kind="npc",zoneId=1537,x=50.3,y=43.6},features={skinningValue=0}}
-quests[5301]={id=5301,name="The Art of the Armorsmith",zoneId=1637,zoneName="Orgrimmar",minLevel=40,questLevel=40,xp=3150,exclusiveTo={5302},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=200},starter={id=11177,name="Okothos Ironrager",kind="npc",zoneId=1637,x=79.8,y=24.1},turnin={id=11177,name="Okothos Ironrager",kind="npc",zoneId=1637,x=79.8,y=24.1},features={skinningValue=0}}
+quests[5283]={id=5283,name="The Art of the Armorsmith",zoneId=1537,zoneName="Ironforge",minLevel=40,questLevel=40,xp=3150,exclusiveTo={5284,85713},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=200},starter={id=5164,name="Grumnus Steelshaper",kind="npc",zoneId=1537,x=50,y=42.8},turnin={id=5164,name="Grumnus Steelshaper",kind="npc",zoneId=1537,x=50,y=42.8},features={skinningValue=0}}
+quests[5284]={id=5284,name="The Way of the Weaponsmith",zoneId=1537,zoneName="Ironforge",minLevel=40,questLevel=40,xp=3150,exclusiveTo={5283,82662},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=200},starter={id=11146,name="Ironus Coldsteel",kind="npc",zoneId=1537,x=50.3,y=43.6},turnin={id=11146,name="Ironus Coldsteel",kind="npc",zoneId=1537,x=50.3,y=43.6},features={skinningValue=0}}
+quests[5301]={id=5301,name="The Art of the Armorsmith",zoneId=1637,zoneName="Orgrimmar",minLevel=40,questLevel=40,xp=3150,exclusiveTo={5302,85712},faction="Horde",side=2,factionMask=2,raceMask=8589934770,classMask=3,requiredSkill={skillId=164,minSkill=200},starter={id=11177,name="Okothos Ironrager",kind="npc",zoneId=1637,x=79.8,y=24.1},turnin={id=11177,name="Okothos Ironrager",kind="npc",zoneId=1637,x=79.8,y=24.1},features={skinningValue=0}}
 quests[5302]={id=5302,name="The Way of the Weaponsmith",zoneId=1637,zoneName="Orgrimmar",minLevel=40,questLevel=40,xp=3150,exclusiveTo={5301},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=200},starter={id=11178,name="Borgosh Corebender",kind="npc",zoneId=1637,x=79.4,y=23.7},turnin={id=11178,name="Borgosh Corebender",kind="npc",zoneId=1637,x=79.4,y=23.7},features={skinningValue=0}}
-quests[5305]={id=5305,name="Sweet Serenity",zoneId=618,zoneName="Winterspring",minLevel=50,questLevel=60,xp=8300,exclusiveTo={8869},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=250},starter={id=11191,name="Lilith the Lithe",kind="npc",zoneId=618,x=61.3,y=37.1},turnin={id=11191,name="Lilith the Lithe",kind="npc",zoneId=618,x=61.3,y=37.1},objectives={{zoneId=139,x=26.6,y=8.9,label="Crimson Hammersmith's Apron (Crimson Hammersmith)"}},features={skinningValue=0}}
-quests[5306]={id=5306,name="Snakestone of the Shadow Huntress",zoneId=618,zoneName="Winterspring",minLevel=50,questLevel=60,xp=8300,faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=250},starter={id=11192,name="Kilram",kind="npc",zoneId=618,x=61.3,y=37.1},turnin={id=11192,name="Kilram",kind="npc",zoneId=618,x=61.3,y=37.1},objectives={{zoneId=46,x=29,y=38,label="Vosh'gajin's Snakestone (Shadow Hunter Vosh'gajin)"}},features={skinningValue=0}}
-quests[5307]={id=5307,name="Corruption",zoneId=618,zoneName="Winterspring",minLevel=50,questLevel=60,xp=8300,faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=250},starter={id=11193,name="Seril Scourgebane",kind="npc",zoneId=618,x=61.3,y=37.2},turnin={id=11193,name="Seril Scourgebane",kind="npc",zoneId=618,x=61.3,y=37.2},objectives={{zoneId=139,x=26.6,y=8.9,label="Insignia of the Black Guard (Black Guard Swordsmith)"}},features={skinningValue=0}}
+quests[5305]={id=5305,name="Sweet Serenity",zoneId=618,zoneName="Winterspring",minLevel=50,questLevel=60,xp=8300,exclusiveTo={5306,5307,8869},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=250},starter={id=11191,name="Lilith the Lithe",kind="npc",zoneId=618,x=61.3,y=37.1},turnin={id=11191,name="Lilith the Lithe",kind="npc",zoneId=618,x=61.3,y=37.1},objectives={{zoneId=139,x=26.6,y=8.9,label="Crimson Hammersmith's Apron (Crimson Hammersmith)"}},features={skinningValue=0}}
+quests[5306]={id=5306,name="Snakestone of the Shadow Huntress",zoneId=618,zoneName="Winterspring",minLevel=50,questLevel=60,xp=8300,exclusiveTo={5305,5307},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=250},starter={id=11192,name="Kilram",kind="npc",zoneId=618,x=61.3,y=37.1},turnin={id=11192,name="Kilram",kind="npc",zoneId=618,x=61.3,y=37.1},objectives={{zoneId=46,x=29,y=38,label="Vosh'gajin's Snakestone (Shadow Hunter Vosh'gajin)"}},features={skinningValue=0}}
+quests[5307]={id=5307,name="Corruption",zoneId=618,zoneName="Winterspring",minLevel=50,questLevel=60,xp=8300,exclusiveTo={5305,5306},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=250},starter={id=11193,name="Seril Scourgebane",kind="npc",zoneId=618,x=61.3,y=37.2},turnin={id=11193,name="Seril Scourgebane",kind="npc",zoneId=618,x=61.3,y=37.2},objectives={{zoneId=139,x=26.6,y=8.9,label="Insignia of the Black Guard (Black Guard Swordsmith)"}},features={skinningValue=0}}
 quests[5883]={id=5883,name="Salve via Mining",zoneId=361,zoneName="Felwood",minLevel=48,questLevel=55,xp=4200,prereqIds={4101},nextQuestIds={4104},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=186,minSkill=200},starter={id=9528,name="Arathandris Silversky",kind="npc",zoneId=361,x=54.1,y=86.8},turnin={id=9528,name="Arathandris Silversky",kind="npc",zoneId=361,x=54.1,y=86.8},objectives={{zoneId=361,x=34.7,y=61.8,label="Tainted Vitriol (Small Thorium Vein)"},{zoneId=17,x=42.3,y=90.2,label="Tainted Vitriol (Gold Vein)"},{zoneId=3,x=43.5,y=13.7,label="Tainted Vitriol (Mithril Deposit)"}},features={skinningValue=0}}
 quests[5884]={id=5884,name="Salve via Gathering",zoneId=361,zoneName="Felwood",minLevel=48,questLevel=55,xp=4200,prereqIds={4101},nextQuestIds={4105},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=182,minSkill=200},starter={id=9528,name="Arathandris Silversky",kind="npc",zoneId=361,x=54.1,y=86.8},turnin={id=9528,name="Arathandris Silversky",kind="npc",zoneId=361,x=54.1,y=86.8},objectives={{zoneId=17,x=49.3,y=93.8,label="Fel Creep (Arthas' Tears)"},{zoneId=357,x=59,y=41.8,label="Fel Creep (Gromsblood)"},{zoneId=361,x=61.5,y=25.9,label="Fel Creep (Plaguebloom)"}},features={skinningValue=0}}
 quests[5886]={id=5886,name="Salve via Disenchanting",zoneId=361,zoneName="Felwood",minLevel=48,questLevel=55,xp=4200,prereqIds={4101},nextQuestIds={4107},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=200},starter={id=9528,name="Arathandris Silversky",kind="npc",zoneId=361,x=54.1,y=86.8},turnin={id=9528,name="Arathandris Silversky",kind="npc",zoneId=361,x=54.1,y=86.8},features={skinningValue=0}}
-quests[6032]={id=6032,name="Sacred Cloth",zoneId=361,zoneName="Felwood",minLevel=50,questLevel=55,xp=5650,faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=197,minSkill=280},starter={id=11557,name="Meilosh",kind="npc",zoneId=361,x=65.7,y=2.8},turnin={id=11557,name="Meilosh",kind="npc",zoneId=361,x=65.7,y=2.8},features={skinningValue=0}}
-quests[7490]={id=7490,name="Victory for the Horde",zoneId=1637,zoneName="Orgrimmar",minLevel=60,questLevel=60,xp=9950,prereqIds={6602},nextQuestIds={7491},faction="Horde",side=2,factionMask=2,raceMask=8589934770,starter={id=4949,name="Thrall",kind="npc",zoneId=1637,x=31.7,y=37.8},turnin={id=4949,name="Thrall",kind="npc",zoneId=1637,x=31.7,y=37.8},features={skinningValue=0}}
-quests[7491]={id=7491,name="For All To See",zoneId=1637,zoneName="Orgrimmar",minLevel=60,questLevel=60,xp=9950,rogueScore=59.8,classScores={DRUID=69.9,HUNTER=92.8,MAGE=60.8,PALADIN=100,PRIEST=65.1,ROGUE=59.8,SHAMAN=100,WARLOCK=54.1,WARRIOR=98.8},specialRewards={{itemId=18406,name="Onyxia Blood Talisman",kind="gear",slots=0,quality=4,itemLevel=65,isChoice=true,rogueScore=15.57,classScores={WARRIOR=0,PALADIN=0,HUNTER=0,ROGUE=15.57,PRIEST=0,SHAMAN=0,MAGE=0,WARLOCK=0,DRUID=0}},{itemId=18403,name="Dragonslayer's Signet",kind="gear",slots=0,quality=4,itemLevel=65,isChoice=true,rogueScore=38.67,classScores={WARRIOR=50.2,PALADIN=100,HUNTER=64.02,ROGUE=38.67,PRIEST=65.06,SHAMAN=100,MAGE=60.82,WARLOCK=54.11,DRUID=54.61}},{itemId=18404,name="Onyxia Tooth Pendant",kind="gear",slots=0,quality=4,itemLevel=65,isChoice=true,rogueScore=59.77,classScores={WARRIOR=98.78,PALADIN=100,HUNTER=92.84,ROGUE=59.77,PRIEST=0,SHAMAN=100,MAGE=0,WARLOCK=0,DRUID=69.89}}},prereqIds={7490},nextQuestIds={7493},faction="Horde",side=2,factionMask=2,raceMask=8589934770,starter={id=4949,name="Thrall",kind="npc",zoneId=1637,x=31.7,y=37.8},turnin={id=14392,name="Overlord Runthak",kind="npc",zoneId=1637,x=51.7,y=75.5},features={skinningValue=0}}
+quests[7490]={id=7490,name="Victory for the Horde",zoneId=1637,zoneName="Orgrimmar",minLevel=60,questLevel=60,xp=9950,goldCopper=29850,prereqIds={6602},nextQuestIds={7491},faction="Horde",side=2,factionMask=2,raceMask=8589934770,starter={id=4949,name="Thrall",kind="npc",zoneId=1637,x=31.7,y=37.8},turnin={id=4949,name="Thrall",kind="npc",zoneId=1637,x=31.7,y=37.8},features={skinningValue=0}}
+quests[7491]={id=7491,name="For All To See",zoneId=1637,zoneName="Orgrimmar",minLevel=60,questLevel=60,xp=9950,prereqIds={7490},nextQuestIds={7493},faction="Horde",side=2,factionMask=2,raceMask=8589934770,starter={id=4949,name="Thrall",kind="npc",zoneId=1637,x=31.7,y=37.8},turnin={id=14392,name="Overlord Runthak",kind="npc",zoneId=1637,x=51.7,y=75.5},features={skinningValue=0}}
 quests[7493]={id=7493,name="The Journey Has Just Begun",zoneId=1637,zoneName="Orgrimmar",minLevel=60,questLevel=60,xp=0,prereqIds={7491},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=165,minSkill=300},isLeatherworking=true,starter={id=14392,name="Overlord Runthak",kind="npc",zoneId=1637,x=51.7,y=75.5},turnin={id=14392,name="Overlord Runthak",kind="npc",zoneId=1637,x=51.7,y=75.5},features={skinningValue=0}}
 quests[7652]={id=7652,name="A Blue Light Bargain",zoneId=440,zoneName="Tanaris",minLevel=50,questLevel=60,xp=0,nextQuestIds={7653,7654,7655,7656,7657,7658,7659},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=265},starter={id=14567,name="Derotain Mudsipper",kind="npc",zoneId=440,x=51.4,y=28.7},turnin={id=14567,name="Derotain Mudsipper",kind="npc",zoneId=440,x=51.4,y=28.7},features={skinningValue=0}}
 quests[7653]={id=7653,name="Imperial Plate Belt",zoneId=440,zoneName="Tanaris",minLevel=50,questLevel=60,xp=0,prereqIds={7652},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=265},starter={id=14567,name="Derotain Mudsipper",kind="npc",zoneId=440,x=51.4,y=28.7},turnin={id=14567,name="Derotain Mudsipper",kind="npc",zoneId=440,x=51.4,y=28.7},features={skinningValue=0}}
@@ -92,78 +92,88 @@ quests[8576]={id=8576,name="Translating the Ledger",zoneId=440,zoneName="Tanaris
 quests[8584]={id=8584,name="Never Ask Me About My Business",zoneId=440,zoneName="Tanaris",minLevel=60,questLevel=60,xp=660,prereqIds={8576},nextQuestIds={8585},isGroup=true,faction="Both",side=3,factionMask=3,raceMask=0,starter={id=11811,name="Narain Soothfancy",kind="npc",zoneId=440,x=65.2,y=18.6},turnin={id=8125,name="Dirge Quikcleave",kind="npc",zoneId=440,x=52.6,y=28.1},features={skinningValue=0}}
 quests[8585]={id=8585,name="The Isle of Dread!",zoneId=440,zoneName="Tanaris",minLevel=60,questLevel=60,xp=6600,prereqIds={8584},nextQuestIds={8586},isGroup=true,faction="Both",side=3,factionMask=3,raceMask=0,skinningScore=94.7,beastTargetCount=40,beastTypes={"Beast"},starter={id=8125,name="Dirge Quikcleave",kind="npc",zoneId=440,x=52.6,y=28.1},turnin={id=8125,name="Dirge Quikcleave",kind="npc",zoneId=440,x=52.6,y=28.1},objectives={{zoneId=357,x=29.3,y=72.6,label="Lakmaeran's Carcass (Lord Lakmaeran)"},{zoneId=357,x=31.2,y=87.8,label="Chimaerok Tenderloin (Chimaerok)"},{zoneId=357,x=30.9,y=85.5,label="Chimaerok Tenderloin (Arcane Chimaerok)"},{zoneId=357,x=30.6,y=75.8,label="Chimaerok Tenderloin (Chimaerok Devourer)"}},features={skinningValue=94.7}}
 quests[8586]={id=8586,name="Dirge's Kickin' Chimaerok Chops",zoneId=440,zoneName="Tanaris",minLevel=60,questLevel=60,xp=6600,prereqIds={8585},nextQuestIds={8587},isGroup=true,faction="Both",side=3,factionMask=3,raceMask=0,starter={id=8125,name="Dirge Quikcleave",kind="npc",zoneId=440,x=52.6,y=28.1},turnin={id=8125,name="Dirge Quikcleave",kind="npc",zoneId=440,x=52.6,y=28.1},objectives={{zoneId=51,x=34.7,y=51.9,label="Goblin Rocket Fuel (Clunk)"},{zoneId=46,x=29,y=38,label="Goblin Rocket Fuel (Spirestone Ogre Magus)"},{zoneId=1377,x=60.9,y=58.4,label="Goblin Rocket Fuel (Tortured Druid)"},{zoneId=3,x=45.5,y=81.4,label="Deeprock Salt (Rock Elemental)"},{zoneId=36,x=64.7,y=44.8,label="Deeprock Salt (Stone Fury)"}},features={skinningValue=0}}
-quests[8746]={id=8746,name="Metzen the Reindeer",zoneId=1637,zoneName="Orgrimmar",minLevel=40,questLevel=60,xp=4950,nextQuestIds={8799},faction="Horde",side=2,factionMask=2,raceMask=8589934770,skinningScore=33,beastTargetCount=1,beastTypes={"Beast"},starter={id=13418,name="Kaymard Copperpinch",kind="npc",zoneId=1637,x=53.3,y=66.5},turnin={id=13418,name="Kaymard Copperpinch",kind="npc",zoneId=1637,x=53.3,y=66.5},objectives={{zoneId=51,x=68.8,y=34.2,label="Find Metzen the Reindeer and rescue him"},{zoneId=36,x=32.3,y=49.2,label="Pouch of Reindeer Dust (Giant Yeti)"},{zoneId=3,x=43.8,y=10.8,label="Pouch of Reindeer Dust (Shadowforge Digger)"},{zoneId=51,x=60.6,y=68.8,label="Pouch of Reindeer Dust (Glassweb Spider)"}},features={skinningValue=33}}
-quests[8762]={id=8762,name="Metzen the Reindeer",zoneId=1537,zoneName="Ironforge",minLevel=40,questLevel=60,xp=4950,nextQuestIds={8763},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,skinningScore=33,beastTargetCount=1,beastTypes={"Beast"},starter={id=13433,name="Wulmort Jinglepocket",kind="npc",zoneId=1537,x=33.7,y=67.2},turnin={id=13433,name="Wulmort Jinglepocket",kind="npc",zoneId=1537,x=33.7,y=67.2},objectives={{zoneId=51,x=68.8,y=34.2,label="Find Metzen the Reindeer and rescue him"},{zoneId=36,x=32.3,y=49.2,label="Pouch of Reindeer Dust (Giant Yeti)"},{zoneId=3,x=43.8,y=10.8,label="Pouch of Reindeer Dust (Shadowforge Digger)"},{zoneId=51,x=60.6,y=68.8,label="Pouch of Reindeer Dust (Glassweb Spider)"}},features={skinningValue=33}}
+quests[8746]={id=8746,name="Metzen the Reindeer",zoneId=1637,zoneName="Orgrimmar",minLevel=40,questLevel=60,xp=4950,nextQuestIds={8799},faction="Horde",side=2,factionMask=2,raceMask=8589934770,skinningScore=33,beastTargetCount=1,beastTypes={"Beast"},starter={id=13418,name="Kaymard Copperpinch",kind="npc",zoneId=1637,x=53.3,y=66.5},turnin={id=13418,name="Kaymard Copperpinch",kind="npc",zoneId=1637,x=53.3,y=66.5},objectives={{zoneId=51,x=68.8,y=34.2,label="Metzen the Reindeer"}},features={skinningValue=33}}
+quests[8762]={id=8762,name="Metzen the Reindeer",zoneId=1537,zoneName="Ironforge",minLevel=40,questLevel=60,xp=4950,nextQuestIds={8763},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,skinningScore=33,beastTargetCount=1,beastTypes={"Beast"},starter={id=13433,name="Wulmort Jinglepocket",kind="npc",zoneId=1537,x=33.7,y=67.2},turnin={id=13433,name="Wulmort Jinglepocket",kind="npc",zoneId=1537,x=33.7,y=67.2},objectives={{zoneId=51,x=68.8,y=34.2,label="Metzen the Reindeer"}},features={skinningValue=33}}
 quests[8763]={id=8763,name="The Hero of the Day",zoneId=1537,zoneName="Ironforge",minLevel=40,questLevel=60,xp=0,prereqIds={8762},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=185,minSkill=300},starter={id=13433,name="Wulmort Jinglepocket",kind="npc",zoneId=1537,x=33.7,y=67.2},turnin={id=180715,name="Holly Preserver",kind="object",zoneId=1497,x=67.3,y=38},objectives={{zoneId=3,x=45.5,y=81.4,label="Deeprock Salt (Rock Elemental)"},{zoneId=36,x=64.7,y=44.8,label="Deeprock Salt (Stone Fury)"}},features={skinningValue=0}}
 quests[8798]={id=8798,name="A Yeti of Your Own",zoneId=618,zoneName="Winterspring",minLevel=55,questLevel=60,xp=0,prereqIds={5163},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=202,minSkill=250},starter={id=10305,name="Umi Rumplesnicker",kind="npc",zoneId=618,x=60.9,y=37.6},turnin={id=10305,name="Umi Rumplesnicker",kind="npc",zoneId=618,x=60.9,y=37.6},features={skinningValue=0}}
 quests[8799]={id=8799,name="The Hero of the Day",zoneId=1637,zoneName="Orgrimmar",minLevel=40,questLevel=60,xp=0,prereqIds={8746},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=185,minSkill=300},starter={id=13418,name="Kaymard Copperpinch",kind="npc",zoneId=1637,x=53.3,y=66.5},turnin={id=180715,name="Holly Preserver",kind="object",zoneId=1497,x=67.3,y=38},objectives={{zoneId=3,x=45.5,y=81.4,label="Deeprock Salt (Rock Elemental)"},{zoneId=36,x=64.7,y=44.8,label="Deeprock Salt (Stone Fury)"}},features={skinningValue=0}}
-quests[86776]={id=86776,name="Ingredients for the Forge",zoneId=38,zoneName="Loch Modan",minLevel=15,questLevel=30,xp=2450,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=186,minSkill=1},starter={id=167,name="Morhan Coppertongue",kind="npc",zoneId=38,x=34,y=46.5},turnin={id=167,name="Morhan Coppertongue",kind="npc",zoneId=38,x=34,y=46.5},features={skinningValue=0}}
+quests[80241]={id=80241,name="The Origins of Smithing",zoneId=1519,zoneName="Stormwind City",minLevel=40,questLevel=40,xp=3150,exclusiveTo={2758},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,starter={id=7798,name="Hank the Hammer",kind="npc",zoneId=1519,x=62.9,y=36.8},turnin={id=7798,name="Hank the Hammer",kind="npc",zoneId=1519,x=62.9,y=36.8},features={skinningValue=0}}
+quests[86776]={id=86776,name="Ingredients for the Forge",zoneId=38,zoneName="Loch Modan",minLevel=15,questLevel=30,xp=2450,goldCopper=2500,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=186,minSkill=1},starter={id=167,name="Morhan Coppertongue",kind="npc",zoneId=38,x=34,y=46.5},turnin={id=167,name="Morhan Coppertongue",kind="npc",zoneId=38,x=34,y=46.5},features={skinningValue=0}}
+quests[91564]={id=91564,name="Itching for a Fixing",zoneId=616,zoneName="Mount Hyjal",minLevel=54,questLevel=57,xp=3000,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=225},starter={id=249968,name="Hnaz Blunderflame",kind="npc",zoneId=616,x=15.6,y=50},turnin={id=249968,name="Hnaz Blunderflame",kind="npc",zoneId=616,x=15.6,y=50},objectives={{zoneId=51,x=34.7,y=51.9,label="Mithril Casing (Clunk)"}},features={skinningValue=0}}
 quests[91753]={id=91753,name="An Enchanting Lesson",zoneId=12,zoneName="Elwynn Forest",minLevel=5,questLevel=7,xp=475,goldCopper=85,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=1},starter={id=11072,name="Kitta Firewind",kind="npc",zoneId=12,x=64.9,y=70.7},turnin={id=11072,name="Kitta Firewind",kind="npc",zoneId=12,x=64.9,y=70.7},features={skinningValue=0}}
-quests[92109]={id=92109,name="My First Alchemy Set",zoneId=40,zoneName="Westfall",minLevel=10,questLevel=10,xp=420,goldCopper=175,nextQuestIds={92110},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=1},starter={id=249713,name="Odd Child",kind="npc",zoneId=40,x=42.8,y=72.8},turnin={id=249713,name="Odd Child",kind="npc",zoneId=40,x=42.8,y=72.8},objectives={{zoneId=12,x=41.8,y=67.2,label="Empty Vial (vendor)"},{zoneId=141,x=47.5,y=73.1,label="Peacebloom (Lasher Sproutling)"},{zoneId=141,x=39,y=42.2,label="Peacebloom (Blooming Lasher)"},{zoneId=141,x=51.6,y=73.4,label="Peacebloom (Wrathvine)"},{zoneId=40,x=51.3,y=17,label="Peacebloom (Peacebloom)"},{zoneId=17,x=51.4,y=27.1,label="Peacebloom (Peacebloom)"},{zoneId=16593,x=35.1,y=54.1,label="Peacebloom (Dented Chest)"},{zoneId=12,x=36.4,y=55.9,label="Silverleaf (Forest Spider)"},{zoneId=40,x=47.1,y=67.6,label="Silverleaf (Harvest Golem)"},{zoneId=12,x=62,y=47.9,label="Silverleaf (Mine Spider)"},{zoneId=40,x=45.3,y=13.5,label="Silverleaf (Silverleaf)"},{zoneId=36,x=12.8,y=76.5,label="Silverleaf (Hidden Strongbox)"}},features={skinningValue=0}}
+quests[92109]={id=92109,name="My First Alchemy Set",zoneId=40,zoneName="Westfall",minLevel=10,questLevel=10,xp=420,goldCopper=175,nextQuestIds={92110},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=1},starter={id=249713,name="Odd Child",kind="npc",zoneId=40,x=42.8,y=72.8},turnin={id=249713,name="Odd Child",kind="npc",zoneId=40,x=42.8,y=72.8},objectives={{zoneId=12,x=41.8,y=67.2,label="Empty Vial (vendor)"},{zoneId=141,x=48.8,y=72.6,label="Peacebloom (Lasher Sproutling)"},{zoneId=141,x=40,y=41.2,label="Peacebloom (Blooming Lasher)"},{zoneId=141,x=52.9,y=70.3,label="Peacebloom (Wrathvine)"},{zoneId=40,x=51.3,y=17,label="Peacebloom (Peacebloom)"},{zoneId=17,x=51.4,y=27.1,label="Peacebloom (Peacebloom)"},{zoneId=16593,x=35.1,y=54.1,label="Peacebloom (Dented Chest)"},{zoneId=12,x=36.4,y=55.9,label="Silverleaf (Forest Spider)"},{zoneId=40,x=47.1,y=67.6,label="Silverleaf (Harvest Golem)"},{zoneId=12,x=62,y=47.9,label="Silverleaf (Mine Spider)"},{zoneId=40,x=45.3,y=13.5,label="Silverleaf (Silverleaf)"},{zoneId=36,x=12.8,y=76.5,label="Silverleaf (Hidden Strongbox)"}},features={skinningValue=0}}
 quests[92110]={id=92110,name="My First Real Potion",zoneId=40,zoneName="Westfall",minLevel=10,questLevel=10,xp=420,goldCopper=175,prereqIds={92109},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=1},starter={id=249713,name="Odd Child",kind="npc",zoneId=40,x=42.8,y=72.8},turnin={id=249713,name="Odd Child",kind="npc",zoneId=40,x=42.8,y=72.8},objectives={{zoneId=11,x=18.1,y=39.8,label="Murloc Eye (Gobbler)"},{zoneId=11,x=25.7,y=16.9,label="Murloc Eye (Bluegill Raider)"},{zoneId=40,x=28.4,y=70.3,label="Murloc Eye (Murloc Tidehunter)"}},features={skinningValue=0}}
-quests[92754]={id=92754,name="A New Need for Shadow Protection",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=2050,goldCopper=1800,prereqIds={1369},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=253097,name="Mirda",kind="npc",zoneId=405,x=70.5,y=70.4},turnin={name="Turn-in NPC",kind="npc",zoneId=405,x=70.5,y=70.4},features={skinningValue=0}}
-quests[92755]={id=92755,name="Mysterious Mysticism",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=2050,goldCopper=1800,prereqIds={1370},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=253096,name="Halea",kind="npc",zoneId=405,x=69.8,y=78},turnin={id=253096,name="Halea",kind="npc",zoneId=405,x=69.8,y=78},features={skinningValue=0}}
+quests[92189]={id=92189,name="Back to the Grind",zoneId=616,zoneName="Mount Hyjal",minLevel=54,questLevel=57,xp=4500,classScores={PALADIN=74.3,WARRIOR=92},specialRewards={{itemId=274718,name="Lost Veteran's Sabatons",kind="gear",slots=0,quality=2,itemLevel=57,isChoice=false,rogueScore=0,classScores={WARRIOR=92,PALADIN=74.32,HUNTER=0,ROGUE=0,PRIEST=0,SHAMAN=0,MAGE=0,WARLOCK=0,DRUID=0}}},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=225},starter={id=265866,name="Trigg Ironhand",kind="npc",zoneId=616,x=15.8,y=50.7},turnin={id=265866,name="Trigg Ironhand",kind="npc",zoneId=616,x=15.8,y=50.7},features={skinningValue=0}}
+quests[92754]={id=92754,name="A New Need for Shadow Protection",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=2050,goldCopper=1800,prereqIds={1369},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=253097,name="Mirda",kind="npc",zoneId=405,x=70.5,y=70.4},turnin={id=253097,name="Mirda",kind="npc",zoneId=405,x=70.5,y=70.4},features={skinningValue=0}}
+quests[92755]={id=92755,name="Mysterious Mysticism",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=2050,goldCopper=1800,prereqIds={1370},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=253096,name="Halea",kind="npc",zoneId=405,x=35.5,y=92.2},turnin={id=253096,name="Halea",kind="npc",zoneId=405,x=35.5,y=92.2},features={skinningValue=0}}
 quests[92814]={id=92814,name="I Need a Tailor",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=2050,goldCopper=1800,prereqIds={1370},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=253140,name="Molkar",kind="npc",zoneId=405,x=35.7,y=92.2},turnin={id=253140,name="Molkar",kind="npc",zoneId=405,x=35.7,y=92.2},features={skinningValue=0}}
 quests[92817]={id=92817,name="Leather Technique",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=2050,goldCopper=1800,prereqIds={1370},faction="Both",side=3,factionMask=3,raceMask=0,lwRewards={{itemId=252833,name="Pattern: Mystic Thick Armor Kit",kind="lw_pattern",quality=2},{itemId=252883,name="Pattern: Blue Suede Armor",kind="lw_pattern",quality=2}},starter={id=253166,name="Talra",kind="npc",zoneId=405,x=34.5,y=86.9},turnin={id=253166,name="Talra",kind="npc",zoneId=405,x=34.5,y=86.9},features={skinningValue=0}}
 quests[92818]={id=92818,name="Big, No, MASSIVE Iron Axes",zoneId=405,zoneName="Desolace",minLevel=30,questLevel=35,xp=2050,goldCopper=1800,prereqIds={1369},faction="Both",side=3,factionMask=3,raceMask=0,starter={id=253163,name="Grolkar",kind="npc",zoneId=405,x=69.8,y=77.9},turnin={id=253163,name="Grolkar",kind="npc",zoneId=405,x=69.8,y=77.9},features={skinningValue=0}}
 quests[92910]={id=92910,name="Harvesting the Harvesters",zoneId=40,zoneName="Westfall",minLevel=8,questLevel=15,xp=800,goldCopper=350,nextQuestIds={92911},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=1},starter={id=255155,name="Precessive Autocognition Assembly",kind="item",zoneId=40,x=47.1,y=67.6},turnin={id=253395,name="Ozwin Ironsprocket",kind="npc",zoneId=40,x=51.5,y=32.3},features={skinningValue=0}}
 quests[92911]={id=92911,name="Harvesting the Harvesters",zoneId=40,zoneName="Westfall",minLevel=8,questLevel=15,xp=1050,prereqIds={92910},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=1},starter={id=253395,name="Ozwin Ironsprocket",kind="npc",zoneId=40,x=51.5,y=32.3},turnin={id=253395,name="Ozwin Ironsprocket",kind="npc",zoneId=40,x=51.5,y=32.3},objectives={{zoneId=40,x=47.1,y=67.6,label="Golem Isospring (Harvest Golem)"},{zoneId=40,x=38,y=47.8,label="Golem Isospring (Harvest Watcher)"},{zoneId=40,x=65.7,y=61.1,label="Golem Isospring (Harvest Reaper)"},{zoneId=40,x=47.1,y=67.6,label="Copper Modulator (Harvest Golem)"},{zoneId=40,x=38,y=47.8,label="Copper Modulator (Harvest Watcher)"},{zoneId=40,x=65.7,y=61.1,label="Copper Modulator (Harvest Reaper)"},{zoneId=40,x=42.5,y=71.7,label="Copper Modulator (Box of Assorted Parts)"},{zoneId=1,x=24.5,y=39.8,label="Copper Modulator (Box of Assorted Parts)"},{zoneId=40,x=30.8,y=35.1,label="Crude Scope (Murloc Hunter)"},{zoneId=40,x=34.3,y=16.7,label="Crude Scope (Murloc Netter)"},{zoneId=40,x=29.2,y=51,label="Crude Scope (Defias Pillager)"},{zoneId=40,x=42.5,y=71.7,label="Crude Scope (Box of Assorted Parts)"}},features={skinningValue=0}}
-quests[95217]={id=95217,name="The Quarry's Smith",zoneId=1,zoneName="Dun Morogh",minLevel=7,questLevel=10,xp=630,goldCopper=175,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,classMask=67,requiredSkill={skillId=164,minSkill=1},skinningScore=77.5,beastTargetCount=12,beastTypes={"Beast"},starter={id=1698,name="Frast Dokner",kind="npc",zoneId=1,x=69,y=55.9},turnin={id=1698,name="Frast Dokner",kind="npc",zoneId=1,x=69,y=55.9},objectives={{zoneId=1,x=71.2,y=54,label="Toughened Boar Hide (Scarred Crag Boar)"}},features={skinningValue=77.5}}
-quests[96044]={id=96044,name="Camping 101: Blacksmithing",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={97900,97916,97928,97939,97952,97964},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.6,y=53.9},turnin={id=1241,name="Tognus Flintfire",kind="npc",zoneId=1,x=45.3,y=51.9},objectives={{zoneId=1,x=45.3,y=51.9,label="Tognus Flintfire"}},features={skinningValue=0}}
-quests[96045]={id=96045,name="Camping 101: Alchemy",zoneId=1537,zoneName="Ironforge",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={97899,97915,97927,97938,97951,97963},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=1},starter={id=1246,name="Vosur Brakthel",kind="npc",zoneId=1537,x=66.3,y=55.7},turnin={id=1246,name="Vosur Brakthel",kind="npc",zoneId=1537,x=66.3,y=55.7},objectives={{zoneId=1537,x=66.3,y=55.7,label="Vosur Brakthel"}},features={skinningValue=0}}
-quests[96046]={id=96046,name="Camping 101: Mining",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={97907,97923,97935,97948,97959,97970},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=186,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.6,y=53.9},turnin={id=5392,name="Yarr Hammerstone",kind="npc",zoneId=1,x=50,y=50.3},objectives={{zoneId=1,x=50,y=50.3,label="Yarr Hammerstone"}},features={skinningValue=0}}
-quests[96055]={id=96055,name="Camping 101: Herbalism",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={97905,97921,97933,97944,97957,97968},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=182,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.6,y=53.9},turnin={id=5137,name="Reyna Stonebranch",kind="npc",zoneId=1537,x=55.9,y=59.1},objectives={{zoneId=1537,x=55.9,y=59.1,label="Reyna Stonebranch"}},features={skinningValue=0}}
-quests[96057]={id=96057,name="Camping 101: Tailoring",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96102,97925,97937,97950,97961,97972,97973},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=197,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.6,y=53.9},turnin={id=1703,name="Uthrar Threx",kind="npc",zoneId=1537,x=43.8,y=27.9},objectives={{zoneId=1537,x=43.8,y=27.9,label="Uthrar Threx"}},features={skinningValue=0}}
-quests[96058]={id=96058,name="Camping 101: Engineering",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96608},exclusiveTo={97902,97918,97930,97941,97954,98285,98287},faction="Alliance",side=1,factionMask=1,raceMask=68,requiredSkill={skillId=202,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.6,y=53.9},turnin={id=1702,name="Bronk Guzzlegear",kind="npc",zoneId=1,x=50.2,y=50.4},objectives={{zoneId=1,x=50.2,y=50.4,label="Bronk Guzzlegear"}},features={skinningValue=0}}
-quests[96059]={id=96059,name="Camping 101: Enchanting",zoneId=1537,zoneName="Ironforge",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={97901,97917,97929,97940,97953,98284,98286},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=1},starter={id=11065,name="Thonys Pillarstone",kind="npc",zoneId=1537,x=60.3,y=45.4},turnin={id=11065,name="Thonys Pillarstone",kind="npc",zoneId=1537,x=60.3,y=45.4},objectives={{zoneId=1537,x=60.3,y=45.4,label="Thonys Pillarstone"}},features={skinningValue=0}}
-quests[96102]={id=96102,name="Camping 101: Tailoring",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96057,97925,97937,97950,97961,97972,97973},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=197,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=2855,name="Snang",kind="npc",zoneId=1637,x=62.9,y=49.2},objectives={{zoneId=1637,x=62.9,y=49.2,label="Snang"}},features={skinningValue=0}}
+quests[95217]={id=95217,name="The Quarry's Smith",zoneId=1,zoneName="Dun Morogh",minLevel=7,questLevel=10,xp=630,goldCopper=175,faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=1},skinningScore=77.5,beastTargetCount=12,beastTypes={"Beast"},starter={id=1698,name="Frast Dokner",kind="npc",zoneId=1,x=69,y=55.9},turnin={id=1698,name="Frast Dokner",kind="npc",zoneId=1,x=69,y=55.9},objectives={{zoneId=1,x=71.2,y=54,label="Toughened Boar Hide (Scarred Crag Boar)"}},features={skinningValue=77.5}}
+quests[95769]={id=95769,name="Threading a Solution",zoneId=616,zoneName="Mount Hyjal",minLevel=54,questLevel=57,xp=3000,classScores={DRUID=41.6,MAGE=24.4,PALADIN=48.5,PRIEST=50.8,SHAMAN=50.3,WARLOCK=20.4},specialRewards={{itemId=274721,name="Tattered Sandals",kind="gear",slots=0,quality=2,itemLevel=57,isChoice=false,rogueScore=0,classScores={WARRIOR=0,PALADIN=48.45,HUNTER=0,ROGUE=0,PRIEST=50.78,SHAMAN=50.29,MAGE=24.35,WARLOCK=20.42,DRUID=41.56}}},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=197,minSkill=225},starter={id=265788,name="Kal'tinzan",kind="npc",zoneId=616,x=13.8,y=53.1},turnin={id=265788,name="Kal'tinzan",kind="npc",zoneId=616,x=13.8,y=53.1},features={skinningValue=0}}
+quests[96044]={id=96044,name="Camping 101: Blacksmithing",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={97900,97916,97928,97939,97952,97964},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.7,y=53.9},turnin={id=1241,name="Tognus Flintfire",kind="npc",zoneId=1,x=45.3,y=51.9},objectives={{zoneId=1,x=45.3,y=51.9,label="Tognus Flintfire"}},features={skinningValue=0}}
+quests[96045]={id=96045,name="Camping 101: Alchemy",zoneId=1537,zoneName="Ironforge",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={97899,97915,97927,97938,97951,97963},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=1},starter={id=1246,name="Vosur Brakthel",kind="npc",zoneId=1537,x=66.3,y=55.7},turnin={id=1246,name="Vosur Brakthel",kind="npc",zoneId=1537,x=66.3,y=55.7},objectives={{zoneId=1537,x=66.3,y=55.7,label="Vosur Brakthel"}},features={skinningValue=0}}
+quests[96046]={id=96046,name="Camping 101: Mining",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={97907,97923,97935,97948,97959,97970},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=186,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.7,y=53.9},turnin={id=5392,name="Yarr Hammerstone",kind="npc",zoneId=1,x=50,y=50.3},objectives={{zoneId=1,x=50,y=50.3,label="Yarr Hammerstone"}},features={skinningValue=0}}
+quests[96055]={id=96055,name="Camping 101: Herbalism",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={97905,97921,97933,97944,97957,97968},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=182,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.7,y=53.9},turnin={id=5137,name="Reyna Stonebranch",kind="npc",zoneId=1537,x=55.9,y=59.1},objectives={{zoneId=1537,x=55.9,y=59.1,label="Reyna Stonebranch"}},features={skinningValue=0}}
+quests[96057]={id=96057,name="Camping 101: Tailoring",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96102,97925,97937,97950,97961,97972,97973},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=197,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.7,y=53.9},turnin={id=1703,name="Uthrar Threx",kind="npc",zoneId=1537,x=43.8,y=27.9},objectives={{zoneId=1537,x=43.8,y=27.9,label="Uthrar Threx"}},features={skinningValue=0}}
+quests[96058]={id=96058,name="Camping 101: Engineering",zoneId=1,zoneName="Dun Morogh",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={97902,97918,97930,97941,97954,98285,98287},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=1},starter={id=265813,name="Eric Brighthammer",kind="npc",zoneId=1,x=46.7,y=53.9},turnin={id=1702,name="Bronk Guzzlegear",kind="npc",zoneId=1,x=50.2,y=50.4},objectives={{zoneId=1,x=50.2,y=50.4,label="Bronk Guzzlegear"}},features={skinningValue=0}}
+quests[96059]={id=96059,name="Camping 101: Enchanting",zoneId=1537,zoneName="Ironforge",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={97901,97917,97929,97940,97953,98284,98286},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=1},starter={id=11065,name="Thonys Pillarstone",kind="npc",zoneId=1537,x=60.3,y=45.4},turnin={id=11065,name="Thonys Pillarstone",kind="npc",zoneId=1537,x=60.3,y=45.4},objectives={{zoneId=1537,x=60.3,y=45.4,label="Thonys Pillarstone"}},features={skinningValue=0}}
+quests[96102]={id=96102,name="Camping 101: Tailoring",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96057,97925,97937,97950,97961,97972,97973},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=197,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=2855,name="Snang",kind="npc",zoneId=1637,x=62.9,y=49.2},objectives={{zoneId=1637,x=62.9,y=49.2,label="Snang"}},features={skinningValue=0}}
+quests[96404]={id=96404,name="A Useful Concoction",zoneId=616,zoneName="Mount Hyjal",minLevel=60,questLevel=60,xp=0,nextQuestIds={96405},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=171,minSkill=300},starter={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},turnin={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},features={skinningValue=0}}
+quests[96405]={id=96405,name="Another Useful Concoction",zoneId=616,zoneName="Mount Hyjal",minLevel=60,questLevel=60,xp=0,prereqIds={96404},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=171,minSkill=300},starter={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},turnin={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},features={skinningValue=0}}
+quests[96414]={id=96414,name="Choice Ammunition",zoneId=616,zoneName="Mount Hyjal",minLevel=60,questLevel=60,xp=0,nextQuestIds={96415},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=202,minSkill=300},starter={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},turnin={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},features={skinningValue=0}}
+quests[96415]={id=96415,name="Your Aim is Always True",zoneId=616,zoneName="Mount Hyjal",minLevel=60,questLevel=60,xp=0,prereqIds={96414},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=202,minSkill=300},starter={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},turnin={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},features={skinningValue=0}}
+quests[96422]={id=96422,name="Dust to Dust",zoneId=616,zoneName="Mount Hyjal",minLevel=60,questLevel=60,xp=0,nextQuestIds={96423},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=333,minSkill=300},starter={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},turnin={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},features={skinningValue=0}}
+quests[96423]={id=96423,name="Essence to Essence",zoneId=616,zoneName="Mount Hyjal",minLevel=60,questLevel=60,xp=0,prereqIds={96422},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=333,minSkill=300},starter={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},turnin={id=264797,name="Aisarra Nightmeadow",kind="npc",zoneId=616,x=71.1,y=51.2},features={skinningValue=0}}
 quests[96873]={id=96873,name="A Pain in the Neck",zoneId=14,zoneName="Durotar",minLevel=5,questLevel=8,xp=530,goldCopper=110,faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=333,minSkill=1},starter={id=266881,name="Pa'zula",kind="npc",zoneId=14,x=56.7,y=73.7},turnin={id=266881,name="Pa'zula",kind="npc",zoneId=14,x=56.7,y=73.7},features={skinningValue=0}}
 quests[96874]={id=96874,name="This Is Spinal Axe",zoneId=14,zoneName="Durotar",minLevel=6,questLevel=10,xp=840,goldCopper=175,faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=1},skinningScore=57.9,beastTargetCount=5,beastTypes={"Beast"},starter={id=10266,name="Ug'thok",kind="npc",zoneId=1637,x=80.8,y=23.7},turnin={id=10266,name="Ug'thok",kind="npc",zoneId=1637,x=80.8,y=23.7},objectives={{zoneId=14,x=40.5,y=29.8,label="Weathered Spine (Thunder Lizard)"},{zoneId=14,x=42,y=24.4,label="Weathered Spine (Lightning Hide)"},{zoneId=14,x=43.4,y=23.8,label="Weathered Spine (Halikor)"}},features={skinningValue=57.9}}
-quests[97899]={id=97899,name="Camping 101: Alchemy",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96045,97915,97927,97938,97951,97963},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=171,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=11046,name="Whuut",kind="npc",zoneId=1637,x=55.8,y=32.9},objectives={{zoneId=1637,x=55.8,y=32.9,label="Whuut"}},features={skinningValue=0}}
-quests[97900]={id=97900,name="Camping 101: Blacksmithing",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96044,97916,97928,97939,97952,97964},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=3174,name="Dwukk",kind="npc",zoneId=14,x=52,y=40.7},objectives={{zoneId=14,x=52,y=40.7,label="Dwukk"}},features={skinningValue=0}}
-quests[97901]={id=97901,name="Camping 101: Enchanting",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96059,97917,97929,97940,97953,98284,98286},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=333,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=11066,name="Jhag",kind="npc",zoneId=1637,x=53.5,y=38.5},objectives={{zoneId=1637,x=53.5,y=38.5,label="Jhag"}},features={skinningValue=0}}
-quests[97902]={id=97902,name="Camping 101: Engineering",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96058,97918,97930,97941,97954,98285,98287},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=11025,name="Mukdrak",kind="npc",zoneId=14,x=52.2,y=40.8},objectives={{zoneId=14,x=52.2,y=40.8,label="Mukdrak"}},features={skinningValue=0}}
-quests[97905]={id=97905,name="Camping 101: Herbalism",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96055,97921,97933,97944,97957,97968},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=182,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=3404,name="Jandi",kind="npc",zoneId=1637,x=55.6,y=39.5},objectives={{zoneId=1637,x=55.6,y=39.5,label="Jandi"}},features={skinningValue=0}}
-quests[97907]={id=97907,name="Camping 101: Mining",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96046,97923,97935,97948,97959,97970},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=186,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=3175,name="Krunn",kind="npc",zoneId=14,x=51.8,y=40.9},objectives={{zoneId=14,x=51.8,y=40.9,label="Krunn"}},features={skinningValue=0}}
-quests[97915]={id=97915,name="Camping 101: Alchemy",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96045,97899,97927,97938,97951,97963},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=1215,name="Alchemist Mallory",kind="npc",zoneId=12,x=39.8,y=48.2},objectives={{zoneId=12,x=39.8,y=48.2,label="Alchemist Mallory"}},features={skinningValue=0}}
-quests[97916]={id=97916,name="Camping 101: Blacksmithing",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96606},exclusiveTo={96044,97900,97928,97939,97952,97964},faction="Alliance",side=1,factionMask=1,raceMask=8,classMask=7,requiredSkill={skillId=164,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=514,name="Smith Argus",kind="npc",zoneId=12,x=41.7,y=65.5},objectives={{zoneId=12,x=41.7,y=65.5,label="Smith Argus"}},features={skinningValue=0}}
-quests[97917]={id=97917,name="Camping 101: Enchanting",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96059,97901,97929,97940,97953,98284,98286},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=11068,name="Betty Quin",kind="npc",zoneId=1519,x=53,y=73.7},objectives={{zoneId=1519,x=53,y=73.7,label="Betty Quin"}},features={skinningValue=0}}
-quests[97918]={id=97918,name="Camping 101: Engineering",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96058,97902,97930,97941,97954,98285,98287},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=11026,name="Sprite Jumpsprocket",kind="npc",zoneId=1519,x=61.9,y=30.6},objectives={{zoneId=1519,x=61.9,y=30.6,label="Sprite Jumpsprocket"}},features={skinningValue=0}}
-quests[97921]={id=97921,name="Camping 101: Herbalism",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96055,97905,97933,97944,97957,97968},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=182,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=1218,name="Herbalist Pomeroy",kind="npc",zoneId=12,x=40,y=48.4},objectives={{zoneId=12,x=40,y=48.4,label="Herbalist Pomeroy"}},features={skinningValue=0}}
+quests[97899]={id=97899,name="Camping 101: Alchemy",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96045,97915,97927,97938,97951,97963},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=171,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=11046,name="Whuut",kind="npc",zoneId=1637,x=55.8,y=32.9},objectives={{zoneId=1637,x=55.8,y=32.9,label="Whuut"}},features={skinningValue=0}}
 end)(quests, zones)
 ;(function(quests, zones)
-quests[97923]={id=97923,name="Camping 101: Mining",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96046,97907,97935,97948,97959,97970},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=186,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=5513,name="Gelman Stonehand",kind="npc",zoneId=1519,x=59.2,y=37.8},objectives={{zoneId=1519,x=59.2,y=37.8,label="Gelman Stonehand"}},features={skinningValue=0}}
-quests[97925]={id=97925,name="Camping 101: Tailoring",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96606},exclusiveTo={96057,96102,97937,97950,97961,97972,97973},faction="Alliance",side=1,factionMask=1,raceMask=72,requiredSkill={skillId=197,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=1103,name="Eldrin",kind="npc",zoneId=12,x=79.2,y=69},objectives={{zoneId=12,x=79.2,y=69,label="Eldrin"}},features={skinningValue=0}}
-quests[97927]={id=97927,name="Camping 101: Alchemy",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96045,97899,97915,97938,97951,97963},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=171,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.2,y=67.3},turnin={id=11047,name="Kray",kind="npc",zoneId=1638,x=46.7,y=34.4},objectives={{zoneId=1638,x=46.7,y=34.4,label="Kray"}},features={skinningValue=0}}
-quests[97928]={id=97928,name="Camping 101: Blacksmithing",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96044,97900,97916,97939,97952,97964},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.2,y=67.3},turnin={id=10278,name="Thrag Stonehoof",kind="npc",zoneId=1638,x=39.4,y=56.7},objectives={{zoneId=1638,x=39.4,y=56.7,label="Thrag Stonehoof"}},features={skinningValue=0}}
-quests[97929]={id=97929,name="Camping 101: Enchanting",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96059,97901,97917,97940,97953,98284,98286},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=333,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.2,y=67.3},turnin={id=11071,name="Mot Dawnstrider",kind="npc",zoneId=1638,x=44.6,y=38.5},objectives={{zoneId=1638,x=44.6,y=38.5,label="Mot Dawnstrider"}},features={skinningValue=0}}
-quests[97930]={id=97930,name="Camping 101: Engineering",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96058,97902,97918,97941,97954,98285,98287},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.2,y=67.3},turnin={id=10993,name="Twizwick Sprocketgrind",kind="npc",zoneId=215,x=58.6,y=39.4},objectives={{zoneId=215,x=58.6,y=39.4,label="Twizwick Sprocketgrind"}},features={skinningValue=0}}
-quests[97933]={id=97933,name="Camping 101: Herbalism",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96055,97905,97921,97944,97957,97968},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=182,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.2,y=67.3},turnin={id=3013,name="Komin Winterhoof",kind="npc",zoneId=1638,x=50,y=40.4},objectives={{zoneId=1638,x=50,y=40.4,label="Komin Winterhoof"}},features={skinningValue=0}}
-quests[97935]={id=97935,name="Camping 101: Mining",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96046,97907,97923,97948,97959,97970},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=186,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.2,y=67.3},turnin={id=3001,name="Brek Stonehoof",kind="npc",zoneId=1638,x=34.4,y=57.9},objectives={{zoneId=1638,x=34.4,y=57.9,label="Brek Stonehoof"}},features={skinningValue=0}}
-quests[97937]={id=97937,name="Camping 101: Tailoring",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96057,96102,97925,97950,97961,97972,97973},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=197,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.2,y=67.3},turnin={id=11051,name="Vhan",kind="npc",zoneId=1638,x=44.3,y=44.3},objectives={{zoneId=1638,x=44.3,y=44.3,label="Vhan"}},features={skinningValue=0}}
-quests[97938]={id=97938,name="Camping 101: Alchemy",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96045,97899,97915,97927,97951,97963},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=3603,name="Cyndra Kindwhisper",kind="npc",zoneId=141,x=57.6,y=60.8},objectives={{zoneId=141,x=57.6,y=60.8,label="Cyndra Kindwhisper"}},features={skinningValue=0}}
-quests[97939]={id=97939,name="Camping 101: Blacksmithing",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96044,97900,97916,97928,97952,97964},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=6300,name="Elisa Steelhand",kind="npc",zoneId=148,x=38.1,y=41.1},objectives={{zoneId=148,x=38.1,y=41.1,label="Elisa Steelhand"}},features={skinningValue=0}}
-quests[97940]={id=97940,name="Camping 101: Enchanting",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96059,97901,97917,97929,97953,98284,98286},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=3606,name="Alanna Raveneye",kind="npc",zoneId=141,x=36.7,y=34.2},objectives={{zoneId=141,x=36.7,y=34.2,label="Alanna Raveneye"}},features={skinningValue=0}}
-quests[97941]={id=97941,name="Camping 101: Engineering",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96058,97902,97918,97930,97954,98285,98287},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=11037,name="Jenna Lemkenilli",kind="npc",zoneId=148,x=38.3,y=41.1},objectives={{zoneId=148,x=38.3,y=41.1,label="Jenna Lemkenilli"}},features={skinningValue=0}}
-quests[97944]={id=97944,name="Camping 101: Herbalism",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96055,97905,97921,97933,97957,97968},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=182,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=3604,name="Malorne Bladeleaf",kind="npc",zoneId=141,x=57.7,y=60.6},objectives={{zoneId=141,x=57.7,y=60.6,label="Malorne Bladeleaf"}},features={skinningValue=0}}
-quests[97948]={id=97948,name="Camping 101: Mining",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96046,97907,97923,97935,97959,97970},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=186,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=6297,name="Kurdram Stonehammer",kind="npc",zoneId=148,x=38.2,y=41},objectives={{zoneId=148,x=38.2,y=41,label="Kurdram Stonehammer"}},features={skinningValue=0}}
-quests[97950]={id=97950,name="Camping 101: Tailoring",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96057,96102,97925,97937,97961,97972,97973},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=197,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=11050,name="Trianna",kind="npc",zoneId=1657,x=63.5,y=21.2},objectives={{zoneId=1657,x=63.5,y=21.2,label="Trianna"}},features={skinningValue=0}}
-quests[97951]={id=97951,name="Camping 101: Alchemy",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96045,97899,97915,97927,97938,97963},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=171,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=2132,name="Carolai Anise",kind="npc",zoneId=85,x=59.4,y=52.2},objectives={{zoneId=85,x=59.4,y=52.2,label="Carolai Anise"}},features={skinningValue=0}}
-quests[97952]={id=97952,name="Camping 101: Blacksmithing",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96044,97900,97916,97928,97939,97964},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=4605,name="Basil Frye",kind="npc",zoneId=1497,x=60.2,y=29.1},objectives={{zoneId=1497,x=60.2,y=29.1,label="Basil Frye"}},features={skinningValue=0}}
-quests[97953]={id=97953,name="Camping 101: Enchanting",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96059,97901,97917,97929,97940,98284,98286},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=333,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=5695,name="Vance Undergloom",kind="npc",zoneId=85,x=61.8,y=51.6},objectives={{zoneId=85,x=61.8,y=51.6,label="Vance Undergloom"}},features={skinningValue=0}}
-quests[97954]={id=97954,name="Camping 101: Engineering",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96058,97902,97918,97930,97941,98285,98287},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=4586,name="Graham Van Talen",kind="npc",zoneId=1497,x=75.3,y=73.1},objectives={{zoneId=1497,x=75.3,y=73.1,label="Graham Van Talen"}},features={skinningValue=0}}
-quests[97957]={id=97957,name="Camping 101: Herbalism",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96055,97905,97921,97933,97944,97968},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=182,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=2114,name="Faruza",kind="npc",zoneId=85,x=59.8,y=52.1},objectives={{zoneId=85,x=59.8,y=52.1,label="Faruza"}},features={skinningValue=0}}
-quests[97959]={id=97959,name="Camping 101: Mining",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96046,97907,97923,97935,97948,97970},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=186,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=4598,name="Brom Killian",kind="npc",zoneId=1497,x=56,y=37.5},objectives={{zoneId=1497,x=56,y=37.5,label="Brom Killian"}},features={skinningValue=0}}
-quests[97961]={id=97961,name="Camping 101: Tailoring",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96057,96102,97925,97937,97950,97972,97973},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=197,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=3523,name="Bowen Brisboise",kind="npc",zoneId=85,x=52.6,y=55.5},objectives={{zoneId=85,x=52.6,y=55.5,label="Bowen Brisboise"}},features={skinningValue=0}}
-quests[97963]={id=97963,name="Camping 101: Alchemy",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96045,97899,97915,97927,97938,97951},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=171,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257019,name="Nyassa Swiftdraught",kind="npc",zoneId=16593,x=43.7,y=43.4},objectives={{zoneId=16593,x=43.7,y=43.4,label="Nyassa Swiftdraught"}},features={skinningValue=0}}
-quests[97964]={id=97964,name="Camping 101: Blacksmithing",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96044,97900,97916,97928,97939,97952},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=251913,name="Aedi Thriceforged",kind="npc",zoneId=16593,x=44.9,y=44.4},objectives={{zoneId=16593,x=44.9,y=44.4,label="Aedi Thriceforged"}},features={skinningValue=0}}
-quests[97968]={id=97968,name="Camping 101: Herbalism",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96055,97905,97921,97933,97944,97957},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=182,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257021,name="Halassa Fernbreeze",kind="npc",zoneId=16593,x=43,y=43.5},objectives={{zoneId=16593,x=57.9,y=75.5,label="Syriel Nightrain"}},features={skinningValue=0}}
-quests[97970]={id=97970,name="Camping 101: Mining",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96046,97907,97923,97935,97948,97959},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=186,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257022,name="Messana Crestwind",kind="npc",zoneId=16593,x=44.8,y=44.6},objectives={{zoneId=16593,x=44.8,y=44.6,label="Messana Crestwind"}},features={skinningValue=0}}
-quests[97972]={id=97972,name="Camping 101: Tailoring",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96607},exclusiveTo={96057,96102,97925,97937,97950,97961,97973},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=197,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=251991,name="Taleen Shimmerthread",kind="npc",zoneId=16593,x=44.9,y=44.2},objectives={{zoneId=16593,x=44.9,y=44.2,label="Taleen Shimmerthread"}},features={skinningValue=0}}
-quests[97973]={id=97973,name="Camping 101: Tailoring",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96057,96102,97925,97937,97950,97961,97972},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=197,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=251991,name="Taleen Shimmerthread",kind="npc",zoneId=16593,x=44.9,y=44.2},objectives={{zoneId=16593,x=44.9,y=44.2,label="Taleen Shimmerthread"}},features={skinningValue=0}}
-quests[98284]={id=98284,name="Camping 101: Enchanting",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={96604,96605,96607},exclusiveTo={96059,97901,97917,97929,97940,97953,98286},faction="Horde",side=2,factionMask=2,raceMask=176,requiredSkill={skillId=333,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257020,name="Nasalanna Windsinger",kind="npc",zoneId=16593,x=43.2,y=43.1},objectives={{zoneId=16593,x=43.2,y=43.1,label="Nasalanna Windsinger"}},features={skinningValue=0}}
-quests[98285]={id=98285,name="Camping 101: Engineering",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96058,97902,97918,97930,97941,97954,98287},faction="Both",side=3,factionMask=3,raceMask=4294967328,requiredSkill={skillId=202,minSkill=1},starter={id=251684,name="Strange Hermit",kind="npc",zoneId=16593,x=54,y=38.9},turnin={id=251684,name="Strange Hermit",kind="npc",zoneId=16593,x=54,y=38.9},objectives={{zoneId=16593,x=54,y=38.9,label="Strange Hermit"}},features={skinningValue=0}}
-quests[98286]={id=98286,name="Camping 101: Enchanting",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101},exclusiveTo={96059,97901,97917,97929,97940,97953,98284},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257020,name="Nasalanna Windsinger",kind="npc",zoneId=16593,x=43.2,y=43.1},objectives={{zoneId=16593,x=43.2,y=43.1,label="Nasalanna Windsinger"}},features={skinningValue=0}}
+quests[97900]={id=97900,name="Camping 101: Blacksmithing",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96044,97916,97928,97939,97952,97964},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=3174,name="Dwukk",kind="npc",zoneId=14,x=52,y=40.7},objectives={{zoneId=14,x=52,y=40.7,label="Dwukk"}},features={skinningValue=0}}
+quests[97901]={id=97901,name="Camping 101: Enchanting",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96059,97917,97929,97940,97953,98284,98286},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=333,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=11066,name="Jhag",kind="npc",zoneId=1637,x=53.5,y=38.5},objectives={{zoneId=1637,x=53.5,y=38.5,label="Jhag"}},features={skinningValue=0}}
+quests[97902]={id=97902,name="Camping 101: Engineering",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96058,97918,97930,97941,97954,98285,98287},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=11025,name="Mukdrak",kind="npc",zoneId=14,x=52.2,y=40.8},objectives={{zoneId=14,x=52.2,y=40.8,label="Mukdrak"}},features={skinningValue=0}}
+quests[97905]={id=97905,name="Camping 101: Herbalism",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96055,97921,97933,97944,97957,97968},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=182,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=3404,name="Jandi",kind="npc",zoneId=1637,x=55.6,y=39.5},objectives={{zoneId=1637,x=55.6,y=39.5,label="Jandi"}},features={skinningValue=0}}
+quests[97907]={id=97907,name="Camping 101: Mining",zoneId=14,zoneName="Durotar",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96046,97923,97935,97948,97959,97970},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=186,minSkill=1},starter={id=265809,name="Brakk",kind="npc",zoneId=14,x=52,y=47.3},turnin={id=3175,name="Krunn",kind="npc",zoneId=14,x=51.8,y=40.9},objectives={{zoneId=14,x=51.8,y=40.9,label="Krunn"}},features={skinningValue=0}}
+quests[97915]={id=97915,name="Camping 101: Alchemy",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96045,97899,97927,97938,97951,97963},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=1215,name="Alchemist Mallory",kind="npc",zoneId=12,x=39.8,y=48.2},objectives={{zoneId=12,x=39.8,y=48.2,label="Alchemist Mallory"}},features={skinningValue=0}}
+quests[97916]={id=97916,name="Camping 101: Blacksmithing",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96044,97900,97928,97939,97952,97964},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=514,name="Smith Argus",kind="npc",zoneId=12,x=41.7,y=65.5},objectives={{zoneId=12,x=41.7,y=65.5,label="Smith Argus"}},features={skinningValue=0}}
+quests[97917]={id=97917,name="Camping 101: Enchanting",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96059,97901,97929,97940,97953,98284,98286},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=11068,name="Betty Quin",kind="npc",zoneId=1519,x=53,y=73.7},objectives={{zoneId=1519,x=53,y=73.7,label="Betty Quin"}},features={skinningValue=0}}
+quests[97918]={id=97918,name="Camping 101: Engineering",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96058,97902,97930,97941,97954,98285,98287},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=11026,name="Sprite Jumpsprocket",kind="npc",zoneId=1519,x=61.9,y=30.6},objectives={{zoneId=1519,x=61.9,y=30.6,label="Sprite Jumpsprocket"}},features={skinningValue=0}}
+quests[97921]={id=97921,name="Camping 101: Herbalism",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96055,97905,97933,97944,97957,97968},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=182,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=1218,name="Herbalist Pomeroy",kind="npc",zoneId=12,x=40,y=48.4},objectives={{zoneId=12,x=40,y=48.4,label="Herbalist Pomeroy"}},features={skinningValue=0}}
+quests[97923]={id=97923,name="Camping 101: Mining",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96046,97907,97935,97948,97959,97970},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=186,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=5513,name="Gelman Stonehand",kind="npc",zoneId=1519,x=59.2,y=37.8},objectives={{zoneId=1519,x=59.2,y=37.8,label="Gelman Stonehand"}},features={skinningValue=0}}
+quests[97925]={id=97925,name="Camping 101: Tailoring",zoneId=12,zoneName="Elwynn Forest",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96057,96102,97937,97950,97961,97972,97973},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=197,minSkill=1},starter={id=263399,name="Sam Sarsaparilla",kind="npc",zoneId=12,x=44.9,y=63.4},turnin={id=1103,name="Eldrin",kind="npc",zoneId=12,x=79.2,y=69},objectives={{zoneId=12,x=79.2,y=69,label="Eldrin"}},features={skinningValue=0}}
+quests[97927]={id=97927,name="Camping 101: Alchemy",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96045,97899,97915,97938,97951,97963},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=171,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.1,y=67.4},turnin={id=11047,name="Kray",kind="npc",zoneId=1638,x=46.7,y=34.4},objectives={{zoneId=1638,x=46.7,y=34.4,label="Kray"}},features={skinningValue=0}}
+quests[97928]={id=97928,name="Camping 101: Blacksmithing",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96044,97900,97916,97939,97952,97964},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.1,y=67.4},turnin={id=10278,name="Thrag Stonehoof",kind="npc",zoneId=1638,x=39.4,y=56.7},objectives={{zoneId=1638,x=39.4,y=56.7,label="Thrag Stonehoof"}},features={skinningValue=0}}
+quests[97929]={id=97929,name="Camping 101: Enchanting",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96059,97901,97917,97940,97953,98284,98286},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=333,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.1,y=67.4},turnin={id=11071,name="Mot Dawnstrider",kind="npc",zoneId=1638,x=44.6,y=38.5},objectives={{zoneId=1638,x=44.6,y=38.5,label="Mot Dawnstrider"}},features={skinningValue=0}}
+quests[97930]={id=97930,name="Camping 101: Engineering",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96058,97902,97918,97941,97954,98285,98287},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.1,y=67.4},turnin={id=10993,name="Twizwick Sprocketgrind",kind="npc",zoneId=215,x=58.6,y=39.4},objectives={{zoneId=215,x=58.6,y=39.4,label="Twizwick Sprocketgrind"}},features={skinningValue=0}}
+quests[97933]={id=97933,name="Camping 101: Herbalism",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96055,97905,97921,97944,97957,97968},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=182,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.1,y=67.4},turnin={id=3013,name="Komin Winterhoof",kind="npc",zoneId=1638,x=50,y=40.4},objectives={{zoneId=1638,x=50,y=40.4,label="Komin Winterhoof"}},features={skinningValue=0}}
+quests[97935]={id=97935,name="Camping 101: Mining",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96046,97907,97923,97948,97959,97970},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=186,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.1,y=67.4},turnin={id=3001,name="Brek Stonehoof",kind="npc",zoneId=1638,x=34.4,y=57.9},objectives={{zoneId=1638,x=34.4,y=57.9,label="Brek Stonehoof"}},features={skinningValue=0}}
+quests[97937]={id=97937,name="Camping 101: Tailoring",zoneId=215,zoneName="Mulgore",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96057,96102,97925,97950,97961,97972,97973},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=197,minSkill=1},starter={id=265810,name="Kaga Wildhoof",kind="npc",zoneId=215,x=46.1,y=67.4},turnin={id=11051,name="Vhan",kind="npc",zoneId=1638,x=44.3,y=44.3},objectives={{zoneId=1638,x=44.3,y=44.3,label="Vhan"}},features={skinningValue=0}}
+quests[97938]={id=97938,name="Camping 101: Alchemy",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96045,97899,97915,97927,97951,97963},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=171,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=3603,name="Cyndra Kindwhisper",kind="npc",zoneId=141,x=57.6,y=60.8},objectives={{zoneId=141,x=57.6,y=60.8,label="Cyndra Kindwhisper"}},features={skinningValue=0}}
+quests[97939]={id=97939,name="Camping 101: Blacksmithing",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96044,97900,97916,97928,97952,97964},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=164,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=6300,name="Elisa Steelhand",kind="npc",zoneId=148,x=38.1,y=41.1},objectives={{zoneId=148,x=38.1,y=41.1,label="Elisa Steelhand"}},features={skinningValue=0}}
+quests[97940]={id=97940,name="Camping 101: Enchanting",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96059,97901,97917,97929,97953,98284,98286},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=3606,name="Alanna Raveneye",kind="npc",zoneId=141,x=36.7,y=34.2},objectives={{zoneId=141,x=36.7,y=34.2,label="Alanna Raveneye"}},features={skinningValue=0}}
+quests[97941]={id=97941,name="Camping 101: Engineering",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96058,97902,97918,97930,97954,98285,98287},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=202,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=11037,name="Jenna Lemkenilli",kind="npc",zoneId=148,x=38.3,y=41.1},objectives={{zoneId=148,x=38.3,y=41.1,label="Jenna Lemkenilli"}},features={skinningValue=0}}
+quests[97944]={id=97944,name="Camping 101: Herbalism",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96055,97905,97921,97933,97957,97968},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=182,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=3604,name="Malorne Bladeleaf",kind="npc",zoneId=141,x=57.7,y=60.6},objectives={{zoneId=141,x=57.7,y=60.6,label="Malorne Bladeleaf"}},features={skinningValue=0}}
+quests[97948]={id=97948,name="Camping 101: Mining",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96046,97907,97923,97935,97959,97970},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=186,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=6297,name="Kurdram Stonehammer",kind="npc",zoneId=148,x=38.2,y=41},objectives={{zoneId=148,x=38.2,y=41,label="Kurdram Stonehammer"}},features={skinningValue=0}}
+quests[97950]={id=97950,name="Camping 101: Tailoring",zoneId=141,zoneName="Teldrassil",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96057,96102,97925,97937,97961,97972,97973},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=197,minSkill=1},starter={id=265811,name="Lyreena Duskblade",kind="npc",zoneId=141,x=57.6,y=56.6},turnin={id=11050,name="Trianna",kind="npc",zoneId=1657,x=63.5,y=21.2},objectives={{zoneId=1657,x=63.5,y=21.2,label="Trianna"}},features={skinningValue=0}}
+quests[97951]={id=97951,name="Camping 101: Alchemy",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96045,97899,97915,97927,97938,97963},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=171,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=2132,name="Carolai Anise",kind="npc",zoneId=85,x=59.4,y=52.2},objectives={{zoneId=85,x=59.4,y=52.2,label="Carolai Anise"}},features={skinningValue=0}}
+quests[97952]={id=97952,name="Camping 101: Blacksmithing",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96044,97900,97916,97928,97939,97964},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=164,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=4605,name="Basil Frye",kind="npc",zoneId=1497,x=60.2,y=29.1},objectives={{zoneId=1497,x=60.2,y=29.1,label="Basil Frye"}},features={skinningValue=0}}
+quests[97953]={id=97953,name="Camping 101: Enchanting",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96059,97901,97917,97929,97940,98284,98286},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=333,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=5695,name="Vance Undergloom",kind="npc",zoneId=85,x=61.8,y=51.6},objectives={{zoneId=85,x=61.8,y=51.6,label="Vance Undergloom"}},features={skinningValue=0}}
+quests[97954]={id=97954,name="Camping 101: Engineering",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96058,97902,97918,97930,97941,98285,98287},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=202,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=4586,name="Graham Van Talen",kind="npc",zoneId=1497,x=75.3,y=73.1},objectives={{zoneId=1497,x=75.3,y=73.1,label="Graham Van Talen"}},features={skinningValue=0}}
+quests[97957]={id=97957,name="Camping 101: Herbalism",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96055,97905,97921,97933,97944,97968},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=182,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=2114,name="Faruza",kind="npc",zoneId=85,x=59.8,y=52.1},objectives={{zoneId=85,x=59.8,y=52.1,label="Faruza"}},features={skinningValue=0}}
+quests[97959]={id=97959,name="Camping 101: Mining",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96046,97907,97923,97935,97948,97970},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=186,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=4598,name="Brom Killian",kind="npc",zoneId=1497,x=56,y=37.5},objectives={{zoneId=1497,x=56,y=37.5,label="Brom Killian"}},features={skinningValue=0}}
+quests[97961]={id=97961,name="Camping 101: Tailoring",zoneId=85,zoneName="Tirisfal Glades",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96057,96102,97925,97937,97950,97972,97973},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=197,minSkill=1},starter={id=265812,name="Eleanor Shackleton",kind="npc",zoneId=85,x=57.3,y=55.5},turnin={id=3523,name="Bowen Brisboise",kind="npc",zoneId=85,x=52.6,y=55.5},objectives={{zoneId=85,x=52.6,y=55.5,label="Bowen Brisboise"}},features={skinningValue=0}}
+quests[97963]={id=97963,name="Camping 101: Alchemy",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96045,97899,97915,97927,97938,97951},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=171,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257019,name="Nyassa Swiftdraught",kind="npc",zoneId=16593,x=43.7,y=43.4},objectives={{zoneId=16593,x=43.7,y=43.4,label="Nyassa Swiftdraught"}},features={skinningValue=0}}
+quests[97964]={id=97964,name="Camping 101: Blacksmithing",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96044,97900,97916,97928,97939,97952},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=164,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=251913,name="Aedi Thriceforged",kind="npc",zoneId=16593,x=44.9,y=44.4},objectives={{zoneId=16593,x=44.9,y=44.4,label="Aedi Thriceforged"}},features={skinningValue=0}}
+quests[97968]={id=97968,name="Camping 101: Herbalism",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96055,97905,97921,97933,97944,97957},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=182,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257021,name="Halassa Fernbreeze",kind="npc",zoneId=16593,x=43,y=43.5},objectives={{zoneId=16593,x=57.9,y=75.5,label="Syriel Nightrain"}},features={skinningValue=0}}
+quests[97970]={id=97970,name="Camping 101: Mining",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96046,97907,97923,97935,97948,97959},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=186,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257022,name="Messana Crestwind",kind="npc",zoneId=16593,x=44.8,y=44.6},objectives={{zoneId=16593,x=44.8,y=44.6,label="Messana Crestwind"}},features={skinningValue=0}}
+quests[97972]={id=97972,name="Camping 101: Tailoring",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96057,96102,97925,97937,97950,97961,97973},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=197,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=251991,name="Taleen Shimmerthread",kind="npc",zoneId=16593,x=44.9,y=44.2},objectives={{zoneId=16593,x=44.9,y=44.2,label="Taleen Shimmerthread"}},features={skinningValue=0}}
+quests[97973]={id=97973,name="Camping 101: Tailoring",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96057,96102,97925,97937,97950,97961,97972},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=197,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=251991,name="Taleen Shimmerthread",kind="npc",zoneId=16593,x=44.9,y=44.2},objectives={{zoneId=16593,x=44.9,y=44.2,label="Taleen Shimmerthread"}},features={skinningValue=0}}
+quests[98284]={id=98284,name="Camping 101: Enchanting",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={96101,96604,96605,96607},exclusiveTo={96059,97901,97917,97929,97940,97953,98286},faction="Horde",side=2,factionMask=2,raceMask=8589934770,requiredSkill={skillId=333,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257020,name="Nasalanna Windsinger",kind="npc",zoneId=16593,x=43.2,y=43.1},objectives={{zoneId=16593,x=43.2,y=43.1,label="Nasalanna Windsinger"}},features={skinningValue=0}}
+quests[98285]={id=98285,name="Camping 101: Engineering",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96058,97902,97918,97930,97941,97954,98287},faction="Both",side=3,factionMask=3,raceMask=0,requiredSkill={skillId=202,minSkill=1},starter={id=251684,name="Strange Hermit",kind="npc",zoneId=16593,x=54,y=38.9},turnin={id=251684,name="Strange Hermit",kind="npc",zoneId=16593,x=54,y=38.9},objectives={{zoneId=16593,x=54,y=38.9,label="Strange Hermit"}},features={skinningValue=0}}
+quests[98286]={id=98286,name="Camping 101: Enchanting",zoneId=16593,zoneName="Zephras Isle",minLevel=4,questLevel=6,xp=270,prereqIds={95998,96101,96606,96608},exclusiveTo={96059,97901,97917,97929,97940,97953,98284},faction="Alliance",side=1,factionMask=1,raceMask=4294967373,requiredSkill={skillId=333,minSkill=1},starter={id=263664,name="Raan Wildwind",kind="npc",zoneId=16593,x=41.7,y=44.8},turnin={id=257020,name="Nasalanna Windsinger",kind="npc",zoneId=16593,x=43.2,y=43.1},objectives={{zoneId=1519,x=60.6,y=75.1,label="Raise enchanting skill to 20"},{zoneId=16593,x=43.2,y=43.1,label="Nasalanna Windsinger"}},features={skinningValue=0}}
 end)(quests, zones)
 
 if data.indexes and data.indexes.byZone and data.indexes.byFaction then
@@ -180,7 +190,7 @@ if data.indexes and data.indexes.byZone and data.indexes.byFaction then
     end
     if not sk[qid] then sk[qid] = true; b[#b + 1] = qid end
   end
-  local extraIds = {866, 1369, 1370, 1559, 1578, 1581, 1618, 2203, 2501, 2751, 2752, 2753, 2754, 2755, 2756, 2757, 2758, 2759, 2760, 2761, 2762, 2763, 2764, 2765, 2771, 2772, 2773, 3321, 3379, 3385, 3402, 3526, 3629, 3630, 3632, 3633, 3634, 3635, 3637, 3638, 3639, 3640, 3641, 3642, 3643, 4181, 5103, 5124, 5126, 5283, 5284, 5301, 5302, 5305, 5306, 5307, 5883, 5884, 5886, 6032, 7490, 7491, 7493, 7652, 7653, 7654, 7655, 7656, 7657, 7658, 7659, 8288, 8301, 8303, 8305, 8519, 8555, 8575, 8576, 8584, 8585, 8586, 8746, 8762, 8763, 8798, 8799, 86776, 91753, 92109, 92110, 92754, 92755, 92814, 92817, 92818, 92910, 92911, 95217, 96044, 96045, 96046, 96055, 96057, 96058, 96059, 96102, 96873, 96874, 97899, 97900, 97901, 97902, 97905, 97907, 97915, 97916, 97917, 97918, 97921, 97923, 97925, 97927, 97928, 97929, 97930, 97933, 97935, 97937, 97938, 97939, 97940, 97941, 97944, 97948, 97950, 97951, 97952, 97953, 97954, 97957, 97959, 97961, 97963, 97964, 97968, 97970, 97972, 97973, 98284, 98285, 98286}
+  local extraIds = {866, 1369, 1370, 1371, 1559, 1578, 1581, 1618, 2203, 2501, 2751, 2752, 2753, 2754, 2755, 2756, 2757, 2758, 2759, 2760, 2761, 2762, 2763, 2764, 2765, 2771, 2772, 2773, 3321, 3379, 3385, 3402, 3526, 3629, 3630, 3632, 3633, 3634, 3635, 3637, 3638, 3639, 3640, 3641, 3642, 3643, 4181, 5103, 5124, 5126, 5283, 5284, 5301, 5302, 5305, 5306, 5307, 5883, 5884, 5886, 7490, 7491, 7493, 7652, 7653, 7654, 7655, 7656, 7657, 7658, 7659, 8288, 8301, 8303, 8305, 8519, 8555, 8575, 8576, 8584, 8585, 8586, 8746, 8762, 8763, 8798, 8799, 80241, 86776, 91564, 91753, 92109, 92110, 92189, 92754, 92755, 92814, 92817, 92818, 92910, 92911, 95217, 95769, 96044, 96045, 96046, 96055, 96057, 96058, 96059, 96102, 96404, 96405, 96414, 96415, 96422, 96423, 96873, 96874, 97899, 97900, 97901, 97902, 97905, 97907, 97915, 97916, 97917, 97918, 97921, 97923, 97925, 97927, 97928, 97929, 97930, 97933, 97935, 97937, 97938, 97939, 97940, 97941, 97944, 97948, 97950, 97951, 97952, 97953, 97954, 97957, 97959, 97961, 97963, 97964, 97968, 97970, 97972, 97973, 98284, 98285, 98286}
   for i = 1, #extraIds do
     local qid = extraIds[i]
     local q = quests[qid]
@@ -198,160 +208,170 @@ end
 
 if qa then
   ;(function(qa)
-  qa[866]={s={217,28.3,218,45.2,224,78.9},o={232,43.6,243,87.6,248,94.3}}
-  qa[1369]={s={785,37.8,778,79.1,796,86.7},o={774,21.0,793,75.9,784,103.2}}
-  qa[1370]={s={793,12.7,784,83.0,771,86.7},o={785,47.2,798,64.1,773,66.2}}
-  qa[1559]={s={33,39.9,35,69.0,25,72.0},o={}}
-  qa[1578]={s={975,12.1,977,27.4,979,37.0},o={},t={345,19.8,334,50.6,348,58.2}}
-  qa[1581]={s={564,63.7,580,83.0,574,104.0},o={}}
-  qa[1618]={s={975,12.1,977,27.4,979,37.0},o={},t={378,25.7,377,33.8,379,47.7}}
-  qa[2203]={s={24,11.2,39,70.7,28,81.7},o={41,31.0,29,33.4,36,43.3}}
-  qa[2501]={s={332,10.8,348,57.6,346,59.0},o={41,31.0,29,33.4,36,43.3}}
-  qa[2751]={s={988,25.3,991,29.9,992,41.8},o={97,10.8,95,51.6,89,56.7}}
-  qa[2752]={s={988,25.3,991,29.9,992,41.8},o={}}
-  qa[2753]={s={988,25.3,991,29.9,992,41.8},o={}}
-  qa[2754]={s={988,25.3,991,29.9,992,41.8},o={}}
-  qa[2755]={s={988,25.3,991,29.9,992,41.8},o={988,25.3,991,29.9,992,41.8}}
-  qa[2756]={s={988,25.5,991,27.2,992,44.4},o={}}
-  qa[2757]={s={988,25.5,991,27.1,992,44.3},o={},t={280,24.0,279,27.5,282,40.7}}
-  qa[2758]={s={965,15.4,974,49.0,963,51.7},o={}}
-  qa[2759]={s={965,15.4,974,49.0,963,51.7},o={},t={280,24.0,279,27.5,282,40.7}}
-  qa[2760]={s={280,24.0,279,27.5,282,40.7},o={},t={296,39.2,302,110.8,285,118.0}}
-  qa[2761]={s={296,39.2,302,110.8,285,118.0},o={}}
-  qa[2762]={s={296,39.2,302,110.8,285,118.0},o={280,86.1,295,95.7,279,98.1}}
-  qa[2763]={s={296,39.2,302,110.8,285,118.0},o={220,0.2,227,4.4,249,99.3}}
-  qa[2764]={s={296,39.2,302,110.8,285,118.0},o={},t={821,17.3,822,28.6,825,86.4}}
-  qa[2765]={s={296,39.2,302,110.8,285,118.0},o={296,39.2,302,110.8,285,118.0}}
-  qa[2771]={s={821,17.3,822,28.6,825,86.4},o={}}
-  qa[2772]={s={821,17.3,822,28.6,825,86.4},o={}}
-  qa[2773]={s={821,17.3,822,28.6,825,86.4},o={}}
-  qa[3321]={s={821,17.3,822,28.6,825,86.4},o={821,17.3,822,28.6,825,86.4}}
-  qa[3379]={s={461,32.9,468,45.9,472,47.7},o={465,34.8,467,44.4,473,50.0}}
-  qa[3385]={s={461,32.9,468,45.9,472,47.7},o={472,17.4,460,43.1,459,49.1}}
-  qa[3402]={s={461,32.9,468,45.9,472,47.7},o={},t={822,18.0,821,20.0,825,75.9}}
-  qa[3526]={s={958,23.3,952,37.7,954,43.7},o={},t={822,13.6,821,27.7,825,71.5}}
-  qa[3629]={s={976,12.0,975,17.6,982,37.9},o={},t={822,13.6,821,27.7,825,71.5}}
-  qa[3630]={s={965,12.5,963,40.5,974,50.1},o={},t={976,8.3,975,18.3,982,43.0}}
-  qa[3632]={s={976,12.0,975,17.6,982,37.9},o={},t={976,8.3,975,18.3,982,43.0}}
-  qa[3633]={s={217,9.4,218,39.5,224,58.6},o={},t={822,13.6,821,27.7,825,71.5}}
-  qa[3634]={s={217,9.4,218,39.5,224,58.6},o={},t={976,8.3,975,18.3,982,43.0}}
-  qa[3635]={s={958,23.3,952,37.7,954,43.7},o={},t={280,10.5,279,14.0,282,36.3}}
+  qa[866]={s={217,28.3,218,45.2,224,78.9},o={233,38.0,247,84.9,242,97.7}}
+  qa[1369]={s={775,42.2,781,73.6,770,86.6},o={763,20.0,788,55.3,784,80.8}}
+  qa[1370]={s={784,10.9,763,80.7,773,84.8},o={781,49.3,762,62.8,779,81.1}}
+  qa[1371]={s={775,42.2,781,73.6,770,86.6},o={}}
+  qa[1559]={s={41,20.8,32,39.9,33,69.0},o={}}
+  qa[1578]={s={968,12.1,970,27.4,972,37.0},o={},t={333,33.3,335,50.5,344,57.2}}
+  qa[1581]={s={559,63.7,575,83.0,569,104.0},o={}}
+  qa[1618]={s={968,12.1,970,27.4,972,37.0},o={},t={377,25.7,376,33.8,389,44.6}}
+  qa[2203]={s={22,11.2,26,23.1,38,64.6},o={40,31.0,27,33.4,34,43.3}}
+  qa[2501]={s={331,10.8,347,57.6,345,59.3},o={40,31.0,27,33.4,34,43.3}}
+  qa[2751]={s={981,25.3,984,29.9,985,41.8},o={94,34.8,88,43.9,82,57.3}}
+  qa[2752]={s={981,25.3,984,29.9,985,41.8},o={}}
+  qa[2753]={s={981,25.3,984,29.9,985,41.8},o={}}
+  qa[2754]={s={981,25.3,984,29.9,985,41.8},o={}}
+  qa[2755]={s={981,25.3,984,29.9,985,41.8},o={981,25.3,984,29.9,985,41.8}}
+  qa[2756]={s={981,25.5,984,27.2,985,44.4},o={}}
+  qa[2757]={s={981,25.5,984,27.1,985,44.3},o={},t={280,24.0,279,27.5,282,40.7}}
+  qa[2758]={s={965,13.8,959,39.2,963,62.5},o={}}
+  qa[2759]={s={965,13.8,959,39.2,963,62.5},o={},t={280,24.0,279,27.5,282,40.7}}
+  qa[2760]={s={280,24.0,279,27.5,282,40.7},o={},t={294,37.0,298,77.0,288,129.4}}
+  qa[2761]={s={294,37.0,298,77.0,288,129.4},o={}}
+  qa[2762]={s={294,37.0,298,77.0,288,129.4},o={280,86.1,293,95.7,279,98.1}}
+  qa[2763]={s={294,37.0,298,77.0,288,129.4},o={220,0.2,227,4.4,248,99.3}}
+  qa[2764]={s={294,37.0,298,77.0,288,129.4},o={},t={810,17.3,811,28.6,814,86.4}}
+  qa[2765]={s={294,37.0,298,77.0,288,129.4},o={294,37.0,298,77.0,288,129.4}}
+  qa[2771]={s={810,17.3,811,28.6,814,86.4},o={}}
+  qa[2772]={s={810,17.3,811,28.6,814,86.4},o={}}
+  qa[2773]={s={810,17.3,811,28.6,814,86.4},o={}}
+  qa[3321]={s={810,17.3,811,28.6,814,86.4},o={810,17.3,811,28.6,814,86.4}}
+  qa[3379]={s={459,32.9,472,47.7,462,49.7},o={469,21.9,465,44.4,473,57.7}}
+  qa[3385]={s={459,32.9,472,47.7,462,49.7},o={472,17.4,458,43.1,457,49.1}}
+  qa[3402]={s={459,32.9,472,47.7,462,49.7},o={},t={811,18.0,810,20.0,814,75.9}}
+  qa[3526]={s={950,23.3,944,37.7,946,43.7},o={},t={811,13.6,810,27.7,814,71.5}}
+  qa[3629]={s={969,12.0,968,17.6,975,37.9},o={},t={811,13.6,810,27.7,814,71.5}}
+  qa[3630]={s={965,22.4,959,34.6,963,56.8},o={},t={969,8.3,968,18.3,975,43.0}}
+  qa[3632]={s={969,12.0,968,17.6,975,37.9},o={},t={969,8.3,968,18.3,975,43.0}}
+  qa[3633]={s={217,9.4,218,39.5,224,58.6},o={},t={811,13.6,810,27.7,814,71.5}}
+  qa[3634]={s={217,9.4,218,39.5,224,58.6},o={},t={969,8.3,968,18.3,975,43.0}}
+  qa[3635]={s={950,23.3,944,37.7,946,43.7},o={},t={280,10.5,279,14.0,282,36.3}}
   qa[3637]={s={217,9.4,218,39.5,224,58.6},o={},t={280,10.5,279,14.0,282,36.3}}
-  qa[3638]={s={822,13.6,821,27.7,825,71.5},o={}}
-  qa[3639]={s={822,13.6,821,27.7,825,71.5},o={378,33.1,377,41.5,379,46.1}}
-  qa[3640]={s={976,8.3,975,18.3,982,43.0},o={}}
-  qa[3641]={s={976,8.3,975,18.3,982,43.0},o={}}
+  qa[3638]={s={811,13.6,810,27.7,814,71.5},o={}}
+  qa[3639]={s={811,13.6,810,27.7,814,71.5},o={377,33.1,376,41.5,389,47.3}}
+  qa[3640]={s={969,8.3,968,18.3,975,43.0},o={}}
+  qa[3641]={s={969,8.3,968,18.3,975,43.0},o={}}
   qa[3642]={s={280,10.5,279,14.0,282,36.3},o={}}
   qa[3643]={s={280,10.5,279,14.0,282,36.3},o={}}
-  qa[4181]={s={965,12.5,963,40.5,974,50.1},o={},t={822,13.6,821,27.7,825,71.5}}
-  qa[5103]={s={420,0.2,421,38.7,435,62.5},o={},t={913,24.0,914,24.3,930,74.0}}
-  qa[5124]={s={913,24.0,914,24.3,930,74.0},o={916,35.1,931,85.4,926,97.5}}
-  qa[5126]={s={916,36.5,931,55.3,924,103.3},o={916,36.5,931,55.3,924,103.3}}
-  qa[5283]={s={975,10.1,977,28.6,976,35.8},o={}}
-  qa[5284]={s={975,8.2,977,30.0,976,33.9},o={}}
-  qa[5301]={s={991,27.1,988,28.5,992,43.1},o={}}
-  qa[5302]={s={988,26.9,991,28.6,992,42.4},o={}}
-  qa[5305]={s={913,9.1,914,21.8,930,81.6},o={527,0.2,523,76.0,553,78.1}}
-  qa[5306]={s={913,9.2,914,21.9,930,81.8},o={420,0.2,421,38.7,435,62.5}}
-  qa[5307]={s={913,9.1,914,21.9,930,81.7},o={527,0.2,523,76.0,553,78.1}}
-  qa[5883]={s={727,42.6,741,55.5,742,60.6},o={725,40.8,740,56.8,738,61.3}}
-  qa[5884]={s={727,42.6,741,55.5,742,60.6},o={726,9.7,743,82.3,737,101.8}}
-  qa[5886]={s={727,42.6,741,55.5,742,60.6},o={}}
-  qa[6032]={s={728,14.5,729,14.5,744,61.8},o={}}
-  qa[7490]={s={},o={},t={993,20.4,990,31.7,986,43.8}}
-  qa[7491]={s={993,20.4,990,31.7,986,43.8},o={},t={985,12.5,984,20.2,987,29.7}}
-  qa[7493]={s={985,12.5,984,20.2,987,29.7},o={}}
-  qa[7652]={s={821,19.5,822,20.8,825,78.6},o={}}
-  qa[7653]={s={821,19.5,822,20.8,825,78.6},o={}}
-  qa[7654]={s={821,19.5,822,20.8,825,78.6},o={}}
-  qa[7655]={s={821,19.5,822,20.8,825,78.6},o={}}
-  qa[7656]={s={821,19.5,822,20.8,825,78.6},o={}}
-  qa[7657]={s={821,19.5,822,20.8,825,78.6},o={}}
-  qa[7658]={s={821,19.5,822,20.8,825,78.6},o={}}
-  qa[7659]={s={821,19.5,822,20.8,825,78.6},o={}}
-  qa[8288]={s={933,3.0,934,12.2,948,74.6},o={}}
-  qa[8301]={s={933,3.0,934,12.2,948,74.6},o={934,46.9,933,51.6,942,58.5}}
-  qa[8303]={s={933,3.0,934,12.2,948,74.6},o={},t={848,52.4,836,67.2,829,85.7}}
-  qa[8305]={s={848,52.4,836,67.2,829,85.7},o={},t={945,53.7,936,68.1,941,84.6}}
-  qa[8519]={s={945,53.7,936,68.1,941,84.6},o={945,63.3,936,71.4,941,84.7},t={848,52.4,836,67.2,829,85.7}}
-  qa[8555]={s={848,52.4,836,67.2,829,85.7},o={}}
-  qa[8575]={s={202,72.2,194,79.0,196,97.2},o={},t={823,45.5,825,124.1,822,140.2}}
-  qa[8576]={s={823,45.5,825,124.1,822,140.2},o={}}
-  qa[8584]={s={823,45.5,825,124.1,822,140.2},o={},t={822,25.6,821,29.8,825,71.7}}
-  qa[8585]={s={822,25.6,821,29.8,825,71.7},o={719,71.8,707,103.7,698,110.7}}
-  qa[8586]={s={822,25.6,821,29.8,825,71.7},o={948,35.3,940,55.5,946,62.8}}
-  qa[8746]={s={985,0.2,984,15.5,986,22.5},o={475,25.6,465,38.8,468,40.5}}
-  qa[8762]={s={977,19.7,980,32.6,978,33.0},o={475,25.6,465,38.8,468,40.5}}
-  qa[8763]={s={977,19.7,980,32.6,978,33.0},o={309,55.8,326,61.2,320,78.5},t={954,12.7,952,14.6,953,33.9}}
-  qa[8798]={s={913,17.8,914,18.1,930,78.6},o={}}
-  qa[8799]={s={985,0.2,984,15.5,986,22.5},o={309,55.8,326,61.2,320,78.5},t={954,12.7,952,14.6,953,33.9}}
-  qa[86776]={s={332,10.8,346,61.8,344,65.2},o={}}
-  qa[91753]={s={137,41.5,126,58.7,140,61.5},o={}}
-  qa[92109]={s={351,5.6,364,84.0,363,88.1},o={365,15.6,352,75.2,361,83.4}}
-  qa[92110]={s={351,5.6,364,84.0,363,88.1},o={362,39.6,359,62.8,351,72.2}}
-  qa[92754]={s={785,10.0,796,81.9,798,86.7},o={}}
-  qa[92755]={s={785,27.0,798,62.9,773,89.9},o={}}
-  qa[92814]={s={774,38.5,793,49.5,784,110.0},o={}}
-  qa[92817]={s={793,25.2,774,61.2,770,92.6},o={}}
-  qa[92818]={s={785,27.1,798,62.9,773,90.0},o={}}
-  qa[92910]={s={351,22.9,350,73.5,363,75.4},o={},t={365,32.5,352,57.0,350,80.7}}
-  qa[92911]={s={365,32.5,352,57.0,350,80.7},o={351,57.3,361,57.8,350,67.8}}
-  qa[95217]={s={10,48.8,16,58.3,4,117.1},o={16,49.9,10,59.0,3,111.9}}
-  qa[96044]={s={1,8.0,23,73.3,20,84.4},o={1,11.7,20,69.4,23,87.2},t={1,11.7,20,69.4,23,87.2}}
-  qa[96045]={s={976,12.9,975,16.7,981,41.1},o={976,12.9,975,16.7,981,41.1}}
-  qa[96046]={s={1,8.0,23,73.3,20,84.4},o={1,31.0,4,83.2,20,99.9},t={1,31.0,4,83.2,20,99.9}}
-  qa[96055]={s={1,8.0,23,73.3,20,84.4},o={975,10.0,976,27.6,978,36.9},t={975,10.0,976,27.6,978,36.9}}
-  qa[96057]={s={1,8.0,23,73.3,20,84.4},o={979,23.0,975,25.0,977,28.3},t={979,23.0,975,25.0,977,28.3}}
-  qa[96058]={s={1,8.0,23,73.3,20,84.4},o={1,29.9,4,82.1,20,98.7},t={1,29.9,4,82.1,20,98.7}}
-  qa[96059]={s={975,7.5,976,20.7,977,42.2},o={975,7.5,976,20.7,977,42.2}}
-  qa[96102]={s={144,25.7,160,85.7,156,89.2},o={986,19.1,985,31.4,991,34.6},t={986,19.1,985,31.4,991,34.6}}
-  qa[96873]={s={156,58.5,153,65.5,149,108.5},o={}}
-  qa[96874]={s={988,25.6,991,27.3,992,44.5},o={161,31.8,159,68.8,146,77.0}}
-  qa[97899]={s={144,25.7,160,85.7,156,89.2},o={986,22.9,992,24.8,985,44.6},t={986,22.9,992,24.8,985,44.6}}
-  qa[97900]={s={144,25.7,160,85.7,156,89.2},o={144,7.0,161,83.5,160,93.4},t={144,7.0,161,83.5,160,93.4}}
-  qa[97901]={s={144,25.7,160,85.7,156,89.2},o={986,14.8,992,33.8,985,36.6},t={986,14.8,992,33.8,985,36.6}}
-  qa[97902]={s={144,25.7,160,85.7,156,89.2},o={144,8.2,161,84.6,160,94.5},t={144,8.2,161,84.6,160,94.5}}
-  qa[97905]={s={144,25.7,160,85.7,156,89.2},o={986,14.9,992,32.1,985,36.5},t={986,14.9,992,32.1,985,36.5}}
-  qa[97907]={s={144,25.7,160,85.7,156,89.2},o={144,7.2,161,83.6,160,93.6},t={144,7.2,161,83.6,160,93.6}}
-  qa[97915]={s={122,9.1,137,72.4,140,76.6},o={132,38.7,122,60.7,130,72.1},t={132,38.7,122,60.7,130,72.1}}
-  qa[97916]={s={122,9.1,137,72.4,140,76.6},o={122,10.7,140,73.7,135,74.0},t={122,10.7,140,73.7,135,74.0}}
-  qa[97917]={s={122,9.1,137,72.4,140,76.6},o={964,13.8,972,43.1,961,47.1},t={964,13.8,972,43.1,961,47.1}}
-  qa[97918]={s={122,9.1,137,72.4,140,76.6},o={965,11.9,963,39.9,974,49.5},t={965,11.9,963,39.9,974,49.5}}
-  qa[97921]={s={122,9.1,137,72.4,140,76.6},o={132,39.3,122,61.3,130,72.7},t={132,39.3,122,61.3,130,72.7}}
-  qa[97923]={s={122,9.1,137,72.4,140,76.6},o={965,22.6,974,39.5,963,55.3},t={965,22.6,974,39.5,963,55.3}}
-  qa[97925]={s={122,9.1,137,72.4,140,76.6},o={133,21.1,138,74.1,142,76.9},t={133,21.1,138,74.1,142,76.9}}
-  qa[97927]={s={605,40.5,627,75.2,616,75.3},o={994,13.8,1000,34.5,995,40.5},t={994,13.8,1000,34.5,995,40.5}}
-  qa[97928]={s={605,40.5,627,75.2,616,75.3},o={994,12.4,995,25.8,997,53.8},t={994,12.4,995,25.8,997,53.8}}
-  qa[97929]={s={605,40.5,627,75.2,616,75.3},o={994,12.3,995,39.1,1000,39.7},t={994,12.3,995,39.1,1000,39.7}}
-  qa[97930]={s={605,40.5,627,75.2,616,75.3},o={622,43.2,615,63.3,626,80.1},t={622,43.2,615,63.3,626,80.1}}
-  qa[97933]={s={605,40.5,627,75.2,616,75.3},o={994,10.3,995,33.7,1000,39.2},t={994,10.3,995,33.7,1000,39.2}}
-  qa[97935]={s={605,40.5,627,75.2,616,75.3},o={994,19.4,995,31.1,997,46.7},t={994,19.4,995,31.1,997,46.7}}
-  qa[97937]={s={605,40.5,627,75.2,616,75.3},o={994,6.3,995,33.1,1000,45.1},t={994,6.3,995,33.1,1000,45.1}}
-  qa[97938]={s={564,67.4,580,79.8,574,85.5},o={580,62.3,564,83.9,574,90.2},t={580,62.3,564,83.9,574,90.2}}
-  qa[97939]={s={564,67.4,580,79.8,574,85.5},o={583,37.8,584,53.1,585,64.1},t={583,37.8,584,53.1,585,64.1}}
-  qa[97940]={s={564,67.4,580,79.8,574,85.5},o={572,11.7,566,116.3,581,117.3},t={572,11.7,566,116.3,581,117.3}}
-  qa[97941]={s={564,67.4,580,79.8,574,85.5},o={583,38.3,584,53.6,585,64.5},t={583,38.3,584,53.6,585,64.5}}
-  qa[97944]={s={564,67.4,580,79.8,574,85.5},o={580,61.7,564,83.3,574,89.5},t={580,61.7,564,83.3,574,89.5}}
-  qa[97948]={s={564,67.4,580,79.8,574,85.5},o={583,37.5,584,52.8,585,63.7},t={583,37.5,584,52.8,585,63.7}}
-  qa[97950]={s={564,67.4,580,79.8,574,85.5},o={1001,8.3,1002,40.6,1008,41.1},t={1001,8.3,1002,40.6,1008,41.1}}
-  qa[97951]={s={478,30.0,477,39.2,498,93.7},o={478,8.9,477,45.1,498,85.9},t={478,8.9,477,45.1,498,85.9}}
-  qa[97952]={s={478,30.0,477,39.2,498,93.7},o={954,16.4,952,22.4,953,30.2},t={954,16.4,952,22.4,953,30.2}}
-  qa[97953]={s={478,30.0,477,39.2,498,93.7},o={478,9.1,477,37.1,498,94.2},t={478,9.1,477,37.1,498,94.2}}
-  qa[97954]={s={478,30.0,477,39.2,498,93.7},o={958,23.3,952,37.7,954,43.7},t={958,23.3,952,37.7,954,43.7}}
-  qa[97957]={s={478,30.0,477,39.2,498,93.7},o={478,10.3,477,46.5,498,87.3},t={478,10.3,477,46.5,498,87.3}}
-  qa[97959]={s={478,30.0,477,39.2,498,93.7},o={954,12.9,952,18.9,953,42.5},t={954,12.9,952,18.9,953,42.5}}
-  qa[97961]={s={478,30.0,477,39.2,498,93.7},o={478,53.7,477,62.9,498,82.3},t={478,53.7,477,62.9,498,82.3}}
-  qa[97963]={s={1046,14.3,1074,101.1,1076,105.6},o={1046,5.5,1074,91.5,1076,96.1},t={1046,5.5,1074,91.5,1076,96.1}}
-  qa[97964]={s={1046,14.3,1074,101.1,1076,105.6},o={1046,15.6,1076,87.5,1074,92.0},t={1046,15.6,1076,87.5,1074,92.0}}
-  qa[97968]={s={1046,14.3,1074,101.1,1076,105.6},o={1045,27.8,1072,68.0,1044,71.9},t={1046,1.8,1074,89.4,1076,93.9}}
-  qa[97970]={s={1046,14.3,1074,101.1,1076,105.6},o={1046,14.8,1076,86.8,1074,91.3},t={1046,14.8,1076,86.8,1074,91.3}}
-  qa[97972]={s={1046,14.3,1074,101.1,1076,105.6},o={1046,15.7,1076,87.6,1074,92.2},t={1046,15.7,1076,87.6,1074,92.2}}
-  qa[97973]={s={1046,14.3,1074,101.1,1076,105.6},o={1046,15.7,1076,87.6,1074,92.2},t={1046,15.7,1076,87.6,1074,92.2}}
-  qa[98284]={s={1046,14.3,1074,101.1,1076,105.6},o={1046,1.9,1074,87.8,1076,92.3},t={1046,1.9,1074,87.8,1076,92.3}}
+  qa[4181]={s={965,22.4,959,34.6,963,56.8},o={},t={811,13.6,810,27.7,814,71.5}}
+  qa[5103]={s={419,0.2,420,38.7,434,62.5},o={},t={904,24.0,905,24.3,920,74.0}}
+  qa[5124]={s={904,24.0,905,24.3,920,74.0},o={907,35.1,921,85.4,916,97.5}}
+  qa[5126]={s={907,36.5,921,55.3,914,103.3},o={907,36.5,921,55.3,914,103.3}}
+  qa[5283]={s={968,10.1,970,28.6,969,35.8},o={}}
+  qa[5284]={s={968,8.2,970,30.0,969,33.9},o={}}
+  qa[5301]={s={984,27.1,981,28.5,985,43.1},o={}}
+  qa[5302]={s={981,26.9,984,28.6,985,42.4},o={}}
+  qa[5305]={s={904,9.1,905,21.8,920,81.6},o={521,0.2,551,78.1,543,93.6}}
+  qa[5306]={s={904,9.2,905,21.9,920,81.8},o={419,0.2,420,38.7,434,62.5}}
+  qa[5307]={s={904,9.1,905,21.9,920,81.7},o={521,0.2,551,78.1,543,93.6}}
+  qa[5883]={s={718,42.6,733,60.6,732,69.0},o={716,40.8,735,43.3,728,61.3}}
+  qa[5884]={s={718,42.6,733,60.6,732,69.0},o={717,9.7,737,64.1,734,85.0}}
+  qa[5886]={s={718,42.6,733,60.6,732,69.0},o={}}
+  qa[7490]={s={},o={},t={986,20.4,983,31.7,979,43.8}}
+  qa[7491]={s={986,20.4,983,31.7,979,43.8},o={},t={978,12.5,977,20.2,980,29.7}}
+  qa[7493]={s={978,12.5,977,20.2,980,29.7},o={}}
+  qa[7652]={s={810,19.5,811,20.8,814,78.6},o={}}
+  qa[7653]={s={810,19.5,811,20.8,814,78.6},o={}}
+  qa[7654]={s={810,19.5,811,20.8,814,78.6},o={}}
+  qa[7655]={s={810,19.5,811,20.8,814,78.6},o={}}
+  qa[7656]={s={810,19.5,811,20.8,814,78.6},o={}}
+  qa[7657]={s={810,19.5,811,20.8,814,78.6},o={}}
+  qa[7658]={s={810,19.5,811,20.8,814,78.6},o={}}
+  qa[7659]={s={810,19.5,811,20.8,814,78.6},o={}}
+  qa[8288]={s={923,3.0,924,12.2,939,80.2},o={}}
+  qa[8301]={s={923,3.0,924,12.2,939,80.2},o={924,46.9,923,51.6,934,58.5}}
+  qa[8303]={s={923,3.0,924,12.2,939,80.2},o={},t={830,77.2,823,86.3,818,88.3}}
+  qa[8305]={s={830,77.2,823,86.3,818,88.3},o={},t={943,13.6,941,60.3,928,68.1}}
+  qa[8519]={s={943,13.6,941,60.3,928,68.1},o={943,1.7,941,69.8,928,71.4},t={830,77.2,823,86.3,818,88.3}}
+  qa[8555]={s={830,77.2,823,86.3,818,88.3},o={}}
+  qa[8575]={s={195,60.4,210,82.6,200,83.2},o={},t={812,45.5,838,85.3,834,109.6}}
+  qa[8576]={s={812,45.5,838,85.3,834,109.6},o={}}
+  qa[8584]={s={812,45.5,838,85.3,834,109.6},o={},t={811,25.6,810,29.8,814,71.7}}
+  qa[8585]={s={811,25.6,810,29.8,814,71.7},o={709,71.8,707,83.7,697,103.7}}
+  qa[8586]={s={811,25.6,810,29.8,814,71.7},o={937,37.8,933,50.9,939,62.8}}
+  qa[8746]={s={978,0.2,977,15.5,979,22.5},o={469,21.2,461,46.1,470,53.4}}
+  qa[8762]={s={970,19.7,973,32.6,971,33.0},o={469,21.2,461,46.1,470,53.4}}
+  qa[8763]={s={970,19.7,973,32.6,971,33.0},o={308,55.8,325,61.2,319,78.5},t={946,12.7,944,14.6,945,33.9}}
+  qa[8798]={s={904,17.8,905,18.1,920,78.6},o={}}
+  qa[8799]={s={978,0.2,977,15.5,979,22.5},o={308,55.8,325,61.2,319,78.5},t={946,12.7,944,14.6,945,33.9}}
+  qa[80241]={s={965,13.8,959,39.2,963,62.5},o={}}
+  qa[86776]={s={331,10.8,345,64.6,343,67.6},o={}}
+  qa[91564]={s={897,36.6,892,60.2,878,67.5},o={472,17.3,458,43.1,457,49.0}}
+  qa[91753]={s={136,41.5,126,55.3,140,61.5},o={}}
+  qa[92109]={s={350,5.6,363,84.0,362,88.1},o={364,15.6,351,75.2,360,83.4}}
+  qa[92110]={s={350,5.6,363,84.0,362,88.1},o={361,39.6,358,62.8,350,72.2}}
+  qa[92189]={s={897,39.8,892,54.1,878,67.9},o={}}
+  qa[92754]={s={781,46.2,775,61.9,770,101.8},o={}}
+  qa[92755]={s={763,29.7,784,54.6,788,82.7},o={}}
+  qa[92814]={s={763,29.5,784,54.3,788,82.4},o={}}
+  qa[92817]={s={784,30.1,763,52.2,759,92.6},o={}}
+  qa[92818]={s={781,52.4,779,79.9,762,86.0},o={}}
+  qa[92910]={s={350,22.9,349,73.5,362,75.4},o={},t={364,32.5,351,57.0,349,80.7}}
+  qa[92911]={s={364,32.5,351,57.0,349,80.7},o={350,57.3,360,57.8,349,67.8}}
+  qa[95217]={s={14,48.9,8,52.9,3,108.8},o={14,40.5,8,63.2,3,103.1}}
+  qa[95769]={s={892,43.6,897,55.5,878,74.0},o={}}
+  qa[96044]={s={1,7.6,21,72.9,18,84.0},o={1,11.7,18,69.4,21,87.2},t={1,11.7,18,69.4,21,87.2}}
+  qa[96045]={s={969,12.9,968,16.7,974,41.1},o={969,12.9,968,16.7,974,41.1}}
+  qa[96046]={s={1,7.6,21,72.9,18,84.0},o={1,31.0,4,83.2,18,99.9},t={1,31.0,4,83.2,18,99.9}}
+  qa[96055]={s={1,7.6,21,72.9,18,84.0},o={968,10.0,969,27.6,971,36.9},t={968,10.0,969,27.6,971,36.9}}
+  qa[96057]={s={1,7.6,21,72.9,18,84.0},o={972,23.0,968,25.0,970,28.3},t={972,23.0,968,25.0,970,28.3}}
+  qa[96058]={s={1,7.6,21,72.9,18,84.0},o={1,29.9,4,82.1,18,98.7},t={1,29.9,4,82.1,18,98.7}}
+  qa[96059]={s={968,7.5,969,20.7,970,42.2},o={968,7.5,969,20.7,970,42.2}}
+  qa[96102]={s={144,25.7,160,85.6,157,89.2},o={979,19.1,978,31.4,984,34.6},t={979,19.1,978,31.4,984,34.6}}
+  qa[96404]={s={876,33.5,902,50.2,901,53.8},o={}}
+  qa[96405]={s={876,33.5,902,50.2,901,53.8},o={}}
+  qa[96414]={s={876,33.5,902,50.2,901,53.8},o={}}
+  qa[96415]={s={876,33.5,902,50.2,901,53.8},o={}}
+  qa[96422]={s={876,33.5,902,50.2,901,53.8},o={}}
+  qa[96423]={s={876,33.5,902,50.2,901,53.8},o={}}
+  qa[96873]={s={157,58.5,153,65.5,149,108.5},o={}}
+  qa[96874]={s={981,25.6,984,27.3,985,44.5},o={161,31.8,159,68.8,146,77.0}}
+  qa[97899]={s={144,25.7,160,85.6,157,89.2},o={979,22.9,985,24.8,978,44.6},t={979,22.9,985,24.8,978,44.6}}
+  qa[97900]={s={144,25.7,160,85.6,157,89.2},o={144,7.0,161,83.5,160,93.4},t={144,7.0,161,83.5,160,93.4}}
+  qa[97901]={s={144,25.7,160,85.6,157,89.2},o={979,14.8,985,33.8,978,36.6},t={979,14.8,985,33.8,978,36.6}}
+  qa[97902]={s={144,25.7,160,85.6,157,89.2},o={144,8.2,161,84.6,160,94.5},t={144,8.2,161,84.6,160,94.5}}
+  qa[97905]={s={144,25.7,160,85.6,157,89.2},o={979,14.9,985,32.1,978,36.5},t={979,14.9,985,32.1,978,36.5}}
+  qa[97907]={s={144,25.7,160,85.6,157,89.2},o={144,7.2,161,83.6,160,93.6},t={144,7.2,161,83.6,160,93.6}}
+  qa[97915]={s={122,9.1,142,58.0,141,68.0},o={142,5.4,122,60.7,124,66.5},t={142,5.4,122,60.7,124,66.5}}
+  qa[97916]={s={122,9.1,142,58.0,141,68.0},o={122,10.7,141,54.4,142,57.8},t={122,10.7,141,54.4,142,57.8}}
+  qa[97917]={s={122,9.1,142,58.0,141,68.0},o={956,13.8,957,31.8,953,47.1},t={956,13.8,957,31.8,953,47.1}}
+  qa[97918]={s={122,9.1,142,58.0,141,68.0},o={965,21.8,959,33.9,963,56.2},t={965,21.8,959,33.9,963,56.2}}
+  qa[97921]={s={122,9.1,142,58.0,141,68.0},o={142,6.0,122,61.3,124,67.1},t={142,6.0,122,61.3,124,67.1}}
+  qa[97923]={s={122,9.1,142,58.0,141,68.0},o={965,10.1,959,46.3,963,54.2},t={965,10.1,959,46.3,963,54.2}}
+  qa[97925]={s={122,9.1,142,58.0,141,68.0},o={132,21.1,126,74.1,138,74.1},t={132,21.1,126,74.1,138,74.1}}
+  qa[97927]={s={599,40.5,620,64.0,610,72.6},o={987,13.8,993,34.5,988,40.5},t={987,13.8,993,34.5,988,40.5}}
+  qa[97928]={s={599,40.5,620,64.0,610,72.6},o={987,12.4,988,25.8,990,53.8},t={987,12.4,988,25.8,990,53.8}}
+  qa[97929]={s={599,40.5,620,64.0,610,72.6},o={987,12.3,988,39.1,993,39.7},t={987,12.3,988,39.1,993,39.7}}
+  qa[97930]={s={599,40.5,620,64.0,610,72.6},o={614,43.2,607,63.3,619,80.1},t={614,43.2,607,63.3,619,80.1}}
+  qa[97933]={s={599,40.5,620,64.0,610,72.6},o={987,10.3,988,33.7,993,39.2},t={987,10.3,988,33.7,993,39.2}}
+  qa[97935]={s={599,40.5,620,64.0,610,72.6},o={987,19.4,988,31.1,990,46.7},t={987,19.4,988,31.1,990,46.7}}
+  qa[97937]={s={599,40.5,620,64.0,610,72.6},o={987,6.3,988,33.1,993,45.1},t={987,6.3,988,33.1,993,45.1}}
+  qa[97938]={s={559,67.4,575,79.8,569,85.5},o={575,62.3,559,83.9,569,90.2},t={575,62.3,559,83.9,569,90.2}}
+  qa[97939]={s={559,67.4,575,79.8,569,85.5},o={578,37.8,579,53.1,580,64.1},t={578,37.8,579,53.1,580,64.1}}
+  qa[97940]={s={559,67.4,575,79.8,569,85.5},o={567,11.7,561,116.3,576,117.3},t={567,11.7,561,116.3,576,117.3}}
+  qa[97941]={s={559,67.4,575,79.8,569,85.5},o={578,38.3,579,53.6,580,64.5},t={578,38.3,579,53.6,580,64.5}}
+  qa[97944]={s={559,67.4,575,79.8,569,85.5},o={575,61.7,559,83.3,569,89.5},t={575,61.7,559,83.3,569,89.5}}
+  qa[97948]={s={559,67.4,575,79.8,569,85.5},o={578,37.5,579,52.8,580,63.7},t={578,37.5,579,52.8,580,63.7}}
+  qa[97950]={s={559,67.4,575,79.8,569,85.5},o={994,8.3,995,40.6,1001,41.1},t={994,8.3,995,40.6,1001,41.1}}
+  qa[97951]={s={476,30.0,475,39.2,496,92.1},o={476,8.9,475,45.1,496,83.8},t={476,8.9,475,45.1,496,83.8}}
+  qa[97952]={s={476,30.0,475,39.2,496,92.1},o={946,16.4,944,22.4,945,30.2},t={946,16.4,944,22.4,945,30.2}}
+  qa[97953]={s={476,30.0,475,39.2,496,92.1},o={476,9.1,475,37.1,496,92.1},t={476,9.1,475,37.1,496,92.1}}
+  qa[97954]={s={476,30.0,475,39.2,496,92.1},o={950,23.3,944,37.7,946,43.7},t={950,23.3,944,37.7,946,43.7}}
   end)(qa)
   ;(function(qa)
-  qa[98285]={s={1076,10.6,1057,84.5,1074,87.1},o={1076,10.6,1057,84.5,1074,87.1}}
-  qa[98286]={s={1046,14.3,1074,101.1,1076,105.6},o={1046,1.9,1074,87.8,1076,92.3},t={1046,1.9,1074,87.8,1076,92.3}}
+  qa[97957]={s={476,30.0,475,39.2,496,92.1},o={476,10.3,475,46.5,496,85.2},t={476,10.3,475,46.5,496,85.2}}
+  qa[97959]={s={476,30.0,475,39.2,496,92.1},o={946,12.9,944,18.9,945,42.5},t={946,12.9,944,18.9,945,42.5}}
+  qa[97961]={s={476,30.0,475,39.2,496,92.1},o={476,53.7,475,62.9,496,88.8},t={476,53.7,475,62.9,496,88.8}}
+  qa[97963]={s={1039,14.4,1067,101.3,1069,105.8},o={1039,5.5,1067,91.5,1069,96.1},t={1039,5.5,1067,91.5,1069,96.1}}
+  qa[97964]={s={1039,14.4,1067,101.3,1069,105.8},o={1039,15.6,1069,87.5,1067,92.0},t={1039,15.6,1069,87.5,1067,92.0}}
+  qa[97968]={s={1039,14.4,1067,101.3,1069,105.8},o={1038,27.7,1065,67.9,1037,71.9},t={1039,1.8,1067,89.4,1069,93.9}}
+  qa[97970]={s={1039,14.4,1067,101.3,1069,105.8},o={1039,14.8,1069,86.8,1067,91.3},t={1039,14.8,1069,86.8,1067,91.3}}
+  qa[97972]={s={1039,14.4,1067,101.3,1069,105.8},o={1039,15.7,1069,87.6,1067,92.2},t={1039,15.7,1069,87.6,1067,92.2}}
+  qa[97973]={s={1039,14.4,1067,101.3,1069,105.8},o={1039,15.7,1069,87.6,1067,92.2},t={1039,15.7,1069,87.6,1067,92.2}}
+  qa[98284]={s={1039,14.4,1067,101.3,1069,105.8},o={1039,1.9,1067,87.8,1069,92.3},t={1039,1.9,1067,87.8,1069,92.3}}
+  qa[98285]={s={1069,10.6,1050,84.5,1067,87.1},o={1069,10.6,1050,84.5,1067,87.1}}
+  qa[98286]={s={1039,14.4,1067,101.3,1069,105.8},o={1039,1.9,1067,87.8,1069,92.3},t={1039,1.9,1067,87.8,1069,92.3}}
   end)(qa)
 end
 
@@ -380,6 +400,7 @@ if quests[715] then quests[715].profRewards={{itemId=4624,name="Recipe: Lesser S
 if quests[769] then quests[769].profRewards={{itemId=5083,name="Pattern: Kodo Hide Bag",skillId=165}} end
 if quests[862] then quests[862].profRewards={{itemId=5487,name="Recipe: Dig Rat Stew",skillId=185}} end
 if quests[1141] then quests[1141].profRewards={{itemId=12225,name="Blump Family Fishing Pole",skillId=356}} end
+if quests[1371] then quests[1371].profRewards={{itemId=269903,name="Schematic: Hoof-Shaped Foot Pedal",skillId=202}} end
 if quests[1487] then quests[1487].profRewards={{itemId=6476,name="Pattern: Deviate Scale Belt",skillId=165}} end
 if quests[1559] then quests[1559].profRewards={{itemId=6672,name="Schematic: Flash Bomb",skillId=202}} end
 if quests[1578] then quests[1578].profRewards={{itemId=3609,name="Plans: Copper Chain Vest",skillId=164}} end
@@ -428,10 +449,17 @@ if quests[7658] then quests[7658].profRewards={{itemId=12715,name="Plans: Imperi
 if quests[7659] then quests[7659].profRewards={{itemId=12687,name="Plans: Imperial Plate Shoulders",skillId=164}} end
 if quests[7815] then quests[7815].profRewards={{itemId=19022,name="Nat Pagle's Extreme Angler FC-5000",skillId=356}} end
 if quests[8586] then quests[8586].profRewards={{itemId=21025,name="Recipe: Dirge's Kickin' Chimaerok Chops",skillId=185}} end
+if quests[80241] then quests[80241].profRewards={{itemId=217274,name="Plans: Golden Scale Gauntlets",skillId=164}} end
+if quests[82656] then quests[82656].profRewards={{itemId=8404,name="Pattern: Wild Leather Vest",skillId=165}} end
+if quests[86812] then quests[86812].profRewards={{itemId=255731,name="Manual: Powerful Poultice",skillId=129}} end
+if quests[86927] then quests[86927].profRewards={{itemId=236754,name="Recipe: Distilled Firewater",skillId=171}} end
+if quests[89013] then quests[89013].profRewards={{itemId=250999,name="Recipe: Potion of Beast Slaying",skillId=171}} end
 if quests[90854] then quests[90854].profRewards={{itemId=252877,name="Pattern: Tooled Leather Armor",skillId=165},{itemId=252933,name="Pattern: Supple Scorpid Vest",skillId=165}} end
+if quests[91564] then quests[91564].profRewards={{itemId=264233,name="Schematic: Dimensional Transporter: Mt. Hyjal",skillId=202}} end
 if quests[91608] then quests[91608].profRewards={{itemId=250999,name="Recipe: Potion of Beast Slaying",skillId=171}} end
 if quests[91920] then quests[91920].profRewards={{itemId=4597,name="Recipe: Discolored Healing Potion",skillId=171}} end
 if quests[92110] then quests[92110].profRewards={{itemId=4597,name="Recipe: Discolored Healing Potion",skillId=171}} end
+if quests[92189] then quests[92189].profRewards={{itemId=251468,name="Plans: Bold Dirk",skillId=164}} end
 if quests[92433] then quests[92433].profRewards={{itemId=250179,name="Recipe: Steaming Stag Steak",skillId=185}} end
 if quests[92553] then quests[92553].profRewards={{itemId=263511,name="Recipe: Skywall Souffle",skillId=185}} end
 if quests[92754] then quests[92754].profRewards={{itemId=250979,name="Recipe: Greater Spellblasting Potion",skillId=171},{itemId=250985,name="Recipe: Greater Frenzy Potion",skillId=171}} end
@@ -543,7 +571,7 @@ if quests[217] then quests[217].profScores={[333]=52} end
 if quests[219] then quests[219].profScores={[333]=52} end
 if quests[220] then quests[220].profScores={[171]=52,[182]=65} end
 if quests[223] then quests[223].profScores={[333]=52} end
-if quests[224] then quests[224].profScores={[129]=45,[197]=48} end
+if quests[224] then quests[224].profScores={[129]=45,[197]=48,[333]=52} end
 if quests[226] then quests[226].profScores={[165]=58,[185]=55,[393]=89} end
 if quests[231] then quests[231].profScores={[333]=52} end
 if quests[240] then quests[240].profScores={[185]=55} end
@@ -606,7 +634,7 @@ if quests[417] then quests[417].profScores={[165]=26,[333]=52,[393]=40} end
 if quests[418] then quests[418].profScores={[165]=41,[171]=57,[182]=70,[185]=90,[393]=64} end
 if quests[426] then quests[426].profScores={[185]=55} end
 if quests[427] then quests[427].profScores={[129]=45,[197]=48} end
-if quests[429] then quests[429].profScores={[165]=44,[171]=90,[393]=67} end
+if quests[429] then quests[429].profScores={[165]=34,[171]=90,[393]=53} end
 if quests[430] then quests[430].profScores={[171]=52,[182]=65} end
 if quests[432] then quests[432].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[433] then quests[433].profScores={[164]=48,[186]=68,[202]=48} end
@@ -624,7 +652,7 @@ if quests[471] then quests[471].profScores={[165]=44,[185]=90,[333]=52,[393]=67}
 if quests[474] then quests[474].profScores={[333]=52} end
 if quests[480] then quests[480].profScores={[333]=52} end
 if quests[483] then quests[483].profScores={[333]=52} end
-if quests[484] then quests[484].profScores={[165]=38,[393]=58} end
+if quests[484] then quests[484].profScores={[165]=44,[393]=67} end
 if quests[486] then quests[486].profScores={[333]=52} end
 if quests[488] then quests[488].profScores={[129]=62,[165]=41,[197]=72,[393]=64} end
 if quests[491] then quests[491].profScores={[333]=52} end
@@ -880,7 +908,7 @@ if quests[1144] then quests[1144].profScores={[333]=52} end
 if quests[1153] then quests[1153].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[1164] then quests[1164].profScores={[333]=52} end
 if quests[1166] then quests[1166].profScores={[333]=52} end
-if quests[1168] then quests[1168].profScores={[165]=63,[333]=52,[393]=97} end
+if quests[1168] then quests[1168].profScores={[165]=65,[333]=52,[393]=100} end
 if quests[1169] then quests[1169].profScores={[165]=65,[333]=52,[393]=100} end
 if quests[1172] then quests[1172].profScores={[185]=55,[333]=52} end
 if quests[1173] then quests[1173].profScores={[333]=52} end
@@ -909,6 +937,7 @@ if quests[1267] then quests[1267].profScores={[333]=52} end
 if quests[1273] then quests[1273].profScores={[333]=52} end
 if quests[1275] then quests[1275].profScores={[333]=52} end
 if quests[1276] then quests[1276].profScores={[164]=48,[186]=68,[202]=48} end
+if quests[1318] then quests[1318].profScores={[333]=68} end
 if quests[1319] then quests[1319].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[1321] then quests[1321].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[1322] then quests[1322].profScores={[171]=52,[182]=65} end
@@ -917,6 +946,7 @@ if quests[1359] then quests[1359].profScores={[185]=55} end
 if quests[1364] then quests[1364].profScores={[171]=52,[182]=65,[333]=52} end
 if quests[1366] then quests[1366].profScores={[333]=52} end
 if quests[1370] then quests[1370].profScores={[185]=55,[333]=52} end
+if quests[1371] then quests[1371].profScores={[202]=90} end
 if quests[1383] then quests[1383].profScores={[165]=37,[185]=55,[333]=68,[393]=56} end
 if quests[1387] then quests[1387].profScores={[333]=52} end
 if quests[1393] then quests[1393].profScores={[333]=52} end
@@ -1058,10 +1088,10 @@ if quests[2854] then quests[2854].profScores={[165]=88} end
 if quests[2855] then quests[2855].profScores={[165]=90} end
 if quests[2856] then quests[2856].profScores={[165]=90,[185]=55} end
 if quests[2857] then quests[2857].profScores={[165]=90} end
-if quests[2858] then quests[2858].profScores={[165]=90} end
-if quests[2859] then quests[2859].profScores={[165]=90,[185]=55} end
 end)(quests)
 ;(function(quests)
+if quests[2858] then quests[2858].profScores={[165]=90} end
+if quests[2859] then quests[2859].profScores={[165]=90,[185]=55} end
 if quests[2860] then quests[2860].profScores={[165]=90} end
 if quests[2862] then quests[2862].profScores={[129]=45,[197]=48} end
 if quests[2865] then quests[2865].profScores={[165]=41,[393]=63} end
@@ -1177,6 +1207,7 @@ if quests[4120] then quests[4120].profScores={[165]=58,[393]=89} end
 if quests[4121] then quests[4121].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[4122] then quests[4122].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[4126] then quests[4126].profScores={[333]=52} end
+if quests[4132] then quests[4132].profScores={[333]=68} end
 if quests[4134] then quests[4134].profScores={[333]=52} end
 if quests[4136] then quests[4136].profScores={[333]=52} end
 if quests[4144] then quests[4144].profScores={[165]=41,[393]=63} end
@@ -1209,6 +1240,7 @@ if quests[4450] then quests[4450].profScores={[333]=52} end
 if quests[4491] then quests[4491].profScores={[333]=52} end
 if quests[4501] then quests[4501].profScores={[165]=56,[333]=52,[393]=86} end
 if quests[4503] then quests[4503].profScores={[165]=57,[333]=52,[393]=88} end
+if quests[4506] then quests[4506].profScores={[165]=25,[393]=38} end
 if quests[4510] then quests[4510].profScores={[333]=52} end
 if quests[4511] then quests[4511].profScores={[333]=52} end
 if quests[4513] then quests[4513].profScores={[333]=52} end
@@ -1221,6 +1253,7 @@ if quests[4722] then quests[4722].profScores={[185]=55} end
 if quests[4724] then quests[4724].profScores={[165]=25,[333]=52,[393]=38} end
 if quests[4725] then quests[4725].profScores={[185]=55} end
 if quests[4727] then quests[4727].profScores={[185]=55} end
+if quests[4729] then quests[4729].profScores={[165]=26,[393]=40} end
 if quests[4731] then quests[4731].profScores={[185]=55} end
 if quests[4732] then quests[4732].profScores={[185]=55} end
 if quests[4734] then quests[4734].profScores={[185]=55} end
@@ -1232,6 +1265,7 @@ if quests[4763] then quests[4763].profScores={[333]=52} end
 if quests[4765] then quests[4765].profScores={[333]=52} end
 if quests[4767] then quests[4767].profScores={[185]=55} end
 if quests[4768] then quests[4768].profScores={[333]=52} end
+if quests[4771] then quests[4771].profScores={[333]=68} end
 if quests[4783] then quests[4783].profScores={[164]=48,[171]=52,[182]=65,[186]=68,[202]=48} end
 if quests[4786] then quests[4786].profScores={[333]=68} end
 if quests[4787] then quests[4787].profScores={[185]=55} end
@@ -1250,20 +1284,20 @@ if quests[4904] then quests[4904].profScores={[333]=52} end
 if quests[4906] then quests[4906].profScores={[333]=52} end
 if quests[4964] then quests[4964].profScores={[333]=52} end
 if quests[4966] then quests[4966].profScores={[333]=52} end
-if quests[4971] then quests[4971].profScores={[165]=47,[333]=52,[393]=72} end
+if quests[4971] then quests[4971].profScores={[165]=53,[333]=52,[393]=81} end
 if quests[4974] then quests[4974].profScores={[333]=68} end
 if quests[4975] then quests[4975].profScores={[333]=52} end
 if quests[4983] then quests[4983].profScores={[333]=52} end
 if quests[4984] then quests[4984].profScores={[165]=43,[185]=55,[393]=67} end
 if quests[4985] then quests[4985].profScores={[165]=43,[393]=67} end
+end)(quests)
+;(function(quests)
 if quests[4986] then quests[4986].profScores={[333]=52} end
 if quests[4987] then quests[4987].profScores={[333]=52} end
 if quests[5051] then quests[5051].profScores={[333]=52} end
 if quests[5052] then quests[5052].profScores={[164]=58,[186]=78,[202]=58} end
 if quests[5054] then quests[5054].profScores={[165]=25,[393]=38} end
 if quests[5055] then quests[5055].profScores={[165]=25,[393]=38} end
-end)(quests)
-;(function(quests)
 if quests[5056] then quests[5056].profScores={[165]=25,[333]=52,[393]=38} end
 if quests[5057] then quests[5057].profScores={[333]=52} end
 if quests[5060] then quests[5060].profScores={[333]=52} end
@@ -1287,8 +1321,8 @@ if quests[5147] then quests[5147].profScores={[333]=52} end
 if quests[5148] then quests[5148].profScores={[165]=88} end
 if quests[5151] then quests[5151].profScores={[165]=26,[202]=62,[333]=52,[393]=40} end
 if quests[5163] then quests[5163].profScores={[202]=62} end
-if quests[5166] then quests[5166].profScores={[165]=54,[171]=52,[182]=65,[393]=83} end
-if quests[5167] then quests[5167].profScores={[165]=54,[393]=83} end
+if quests[5166] then quests[5166].profScores={[165]=54,[171]=52,[182]=65,[333]=68,[393]=83} end
+if quests[5167] then quests[5167].profScores={[165]=54,[333]=68,[393]=83} end
 if quests[5213] then quests[5213].profScores={[333]=68} end
 if quests[5214] then quests[5214].profScores={[333]=52} end
 if quests[5237] then quests[5237].profScores={[333]=52} end
@@ -1306,13 +1340,16 @@ if quests[5305] then quests[5305].profScores={[164]=90} end
 if quests[5306] then quests[5306].profScores={[164]=90} end
 if quests[5307] then quests[5307].profScores={[164]=90} end
 if quests[5321] then quests[5321].profScores={[333]=52} end
+if quests[5342] then quests[5342].profScores={[333]=68} end
 if quests[5344] then quests[5344].profScores={[333]=68} end
 if quests[5384] then quests[5384].profScores={[333]=68} end
 if quests[5385] then quests[5385].profScores={[333]=52} end
 if quests[5386] then quests[5386].profScores={[356]=52} end
+if quests[5466] then quests[5466].profScores={[333]=68} end
 if quests[5501] then quests[5501].profScores={[333]=52} end
 if quests[5518] then quests[5518].profScores={[129]=62,[197]=72} end
 if quests[5519] then quests[5519].profScores={[129]=62,[197]=72} end
+if quests[5526] then quests[5526].profScores={[333]=68} end
 if quests[5529] then quests[5529].profScores={[165]=61,[393]=94} end
 if quests[5543] then quests[5543].profScores={[165]=60,[393]=92} end
 if quests[5544] then quests[5544].profScores={[185]=55,[202]=62} end
@@ -1338,11 +1375,13 @@ if quests[5929] then quests[5929].profScores={[165]=25,[185]=55,[393]=38} end
 if quests[5930] then quests[5930].profScores={[165]=25,[185]=55,[393]=38} end
 if quests[5942] then quests[5942].profScores={[333]=68} end
 if quests[5943] then quests[5943].profScores={[333]=52} end
+if quests[5944] then quests[5944].profScores={[333]=68} end
 if quests[6001] then quests[6001].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[6002] then quests[6002].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[6024] then quests[6024].profScores={[333]=52} end
 if quests[6026] then quests[6026].profScores={[164]=48,[186]=68,[202]=62} end
 if quests[6027] then quests[6027].profScores={[333]=52} end
+if quests[6031] then quests[6031].profScores={[129]=62,[197]=72,[333]=52} end
 if quests[6032] then quests[6032].profScores={[129]=62,[197]=88} end
 if quests[6041] then quests[6041].profScores={[333]=52} end
 if quests[6042] then quests[6042].profScores={[165]=61,[393]=94} end
@@ -1416,13 +1455,19 @@ if quests[7462] then quests[7462].profScores={[333]=68} end
 if quests[7483] then quests[7483].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[7484] then quests[7484].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[7485] then quests[7485].profScores={[164]=48,[171]=52,[182]=65,[186]=68,[202]=48} end
-if quests[7486] then quests[7486].profScores={[333]=68} end
 if quests[7488] then quests[7488].profScores={[333]=68} end
 if quests[7489] then quests[7489].profScores={[333]=68} end
-if quests[7491] then quests[7491].profScores={[333]=68} end
 if quests[7493] then quests[7493].profScores={[165]=88} end
-if quests[7496] then quests[7496].profScores={[333]=68} end
 if quests[7497] then quests[7497].profScores={[165]=88} end
+if quests[7498] then quests[7498].profScores={[333]=68} end
+if quests[7499] then quests[7499].profScores={[333]=68} end
+if quests[7500] then quests[7500].profScores={[333]=68} end
+if quests[7501] then quests[7501].profScores={[333]=68} end
+if quests[7502] then quests[7502].profScores={[333]=68} end
+if quests[7503] then quests[7503].profScores={[333]=68} end
+if quests[7504] then quests[7504].profScores={[333]=68} end
+if quests[7505] then quests[7505].profScores={[333]=68} end
+if quests[7506] then quests[7506].profScores={[333]=68} end
 if quests[7541] then quests[7541].profScores={[333]=68} end
 if quests[7604] then quests[7604].profScores={[164]=90,[186]=68,[202]=48} end
 if quests[7626] then quests[7626].profScores={[171]=52,[182]=65} end
@@ -1430,8 +1475,6 @@ if quests[7627] then quests[7627].profScores={[164]=53,[186]=73,[202]=53} end
 if quests[7628] then quests[7628].profScores={[165]=65,[393]=100} end
 if quests[7634] then quests[7634].profScores={[165]=45,[393]=70} end
 if quests[7635] then quests[7635].profScores={[165]=31,[393]=47} end
-if quests[7642] then quests[7642].profScores={[129]=62,[197]=72} end
-if quests[7646] then quests[7646].profScores={[164]=58,[186]=78,[202]=58} end
 if quests[7652] then quests[7652].profScores={[164]=88} end
 if quests[7653] then quests[7653].profScores={[164]=90,[186]=68,[202]=48} end
 if quests[7654] then quests[7654].profScores={[164]=90,[186]=68,[202]=48} end
@@ -1441,6 +1484,7 @@ if quests[7657] then quests[7657].profScores={[164]=90,[186]=68,[202]=48} end
 if quests[7658] then quests[7658].profScores={[164]=90,[186]=68,[202]=48} end
 if quests[7659] then quests[7659].profScores={[164]=90,[186]=68,[202]=48} end
 if quests[7701] then quests[7701].profScores={[164]=48,[186]=68,[202]=48,[333]=52} end
+if quests[7703] then quests[7703].profScores={[333]=68} end
 if quests[7704] then quests[7704].profScores={[333]=52} end
 if quests[7721] then quests[7721].profScores={[333]=52} end
 if quests[7723] then quests[7723].profScores={[164]=48,[186]=68,[202]=48,[333]=52} end
@@ -1448,12 +1492,11 @@ if quests[7724] then quests[7724].profScores={[333]=52} end
 if quests[7727] then quests[7727].profScores={[165]=56,[333]=52,[393]=86} end
 if quests[7728] then quests[7728].profScores={[164]=48,[186]=68,[202]=48,[333]=52} end
 if quests[7729] then quests[7729].profScores={[164]=48,[186]=68,[202]=48} end
+end)(quests)
+;(function(quests)
 if quests[7732] then quests[7732].profScores={[333]=52} end
 if quests[7733] then quests[7733].profScores={[333]=52} end
 if quests[7734] then quests[7734].profScores={[333]=52} end
-if quests[7782] then quests[7782].profScores={[333]=68} end
-if quests[7784] then quests[7784].profScores={[333]=68} end
-if quests[7787] then quests[7787].profScores={[333]=68} end
 if quests[7791] then quests[7791].profScores={[129]=62,[197]=72} end
 if quests[7792] then quests[7792].profScores={[129]=62,[197]=72} end
 if quests[7793] then quests[7793].profScores={[129]=62,[197]=72} end
@@ -1464,8 +1507,6 @@ if quests[7799] then quests[7799].profScores={[129]=62,[197]=72} end
 if quests[7800] then quests[7800].profScores={[129]=62,[197]=72} end
 if quests[7802] then quests[7802].profScores={[129]=62,[197]=72} end
 if quests[7803] then quests[7803].profScores={[129]=62,[197]=72} end
-end)(quests)
-;(function(quests)
 if quests[7804] then quests[7804].profScores={[129]=62,[197]=72} end
 if quests[7805] then quests[7805].profScores={[129]=62,[197]=72} end
 if quests[7807] then quests[7807].profScores={[129]=62,[197]=72} end
@@ -1485,13 +1526,14 @@ if quests[7823] then quests[7823].profScores={[129]=62,[197]=72} end
 if quests[7824] then quests[7824].profScores={[129]=62,[197]=72} end
 if quests[7826] then quests[7826].profScores={[129]=62,[197]=72} end
 if quests[7827] then quests[7827].profScores={[129]=62,[197]=72} end
-if quests[7828] then quests[7828].profScores={[165]=56,[393]=86} end
+if quests[7828] then quests[7828].profScores={[165]=60,[393]=92} end
 if quests[7830] then quests[7830].profScores={[165]=26,[393]=40} end
 if quests[7831] then quests[7831].profScores={[129]=62,[197]=72} end
 if quests[7833] then quests[7833].profScores={[129]=62,[197]=72} end
 if quests[7834] then quests[7834].profScores={[129]=62,[197]=72} end
 if quests[7835] then quests[7835].profScores={[129]=62,[197]=72} end
 if quests[7836] then quests[7836].profScores={[129]=62,[197]=72} end
+if quests[7840] then quests[7840].profScores={[333]=52} end
 if quests[7842] then quests[7842].profScores={[165]=51,[393]=79} end
 if quests[7843] then quests[7843].profScores={[333]=52} end
 if quests[7847] then quests[7847].profScores={[333]=52} end
@@ -1501,12 +1543,12 @@ if quests[7861] then quests[7861].profScores={[333]=68} end
 if quests[7862] then quests[7862].profScores={[333]=52} end
 if quests[7877] then quests[7877].profScores={[333]=68} end
 if quests[8153] then quests[8153].profScores={[165]=26,[393]=40} end
-if quests[8232] then quests[8232].profScores={[165]=31,[393]=47} end
-if quests[8236] then quests[8236].profScores={[165]=31,[393]=47} end
-if quests[8253] then quests[8253].profScores={[165]=31,[393]=47} end
+if quests[8232] then quests[8232].profScores={[165]=31,[333]=68,[393]=47} end
+if quests[8236] then quests[8236].profScores={[165]=31,[333]=68,[393]=47} end
+if quests[8253] then quests[8253].profScores={[165]=31,[333]=68,[393]=47} end
 if quests[8255] then quests[8255].profScores={[165]=38,[393]=58} end
 if quests[8256] then quests[8256].profScores={[171]=52,[182]=65} end
-if quests[8257] then quests[8257].profScores={[165]=31,[393]=47} end
+if quests[8257] then quests[8257].profScores={[165]=31,[333]=68,[393]=47} end
 if quests[8273] then quests[8273].profScores={[333]=52} end
 if quests[8277] then quests[8277].profScores={[165]=45,[171]=52,[182]=65,[393]=69} end
 if quests[8278] then quests[8278].profScores={[165]=41,[393]=64} end
@@ -1519,25 +1561,19 @@ if quests[8306] then quests[8306].profScores={[333]=52} end
 if quests[8307] then quests[8307].profScores={[185]=88} end
 if quests[8308] then quests[8308].profScores={[333]=52} end
 if quests[8313] then quests[8313].profScores={[185]=88} end
-if quests[8316] then quests[8316].profScores={[333]=68} end
 if quests[8317] then quests[8317].profScores={[185]=88} end
 if quests[8321] then quests[8321].profScores={[333]=52} end
 if quests[8365] then quests[8365].profScores={[129]=45,[197]=48} end
 if quests[8366] then quests[8366].profScores={[129]=45,[197]=48,[333]=52} end
-if quests[8376] then quests[8376].profScores={[333]=68} end
-if quests[8377] then quests[8377].profScores={[333]=68} end
-if quests[8378] then quests[8378].profScores={[333]=68} end
-if quests[8379] then quests[8379].profScores={[333]=68} end
-if quests[8380] then quests[8380].profScores={[333]=68} end
-if quests[8381] then quests[8381].profScores={[333]=68} end
-if quests[8382] then quests[8382].profScores={[333]=68} end
 if quests[8410] then quests[8410].profScores={[164]=53,[186]=73,[202]=53} end
 if quests[8411] then quests[8411].profScores={[164]=53,[186]=73,[202]=53} end
 if quests[8412] then quests[8412].profScores={[165]=38,[171]=52,[182]=65,[185]=55,[393]=58} end
+if quests[8413] then quests[8413].profScores={[333]=68} end
+if quests[8418] then quests[8418].profScores={[333]=68} end
 if quests[8419] then quests[8419].profScores={[129]=62,[197]=72} end
 if quests[8420] then quests[8420].profScores={[129]=62,[197]=72} end
 if quests[8422] then quests[8422].profScores={[333]=68} end
-if quests[8447] then quests[8447].profScores={[333]=68} end
+if quests[8425] then quests[8425].profScores={[333]=68} end
 if quests[8460] then quests[8460].profScores={[333]=52} end
 if quests[8461] then quests[8461].profScores={[333]=52} end
 if quests[8464] then quests[8464].profScores={[333]=52} end
@@ -1546,88 +1582,56 @@ if quests[8554] then quests[8554].profScores={[333]=52} end
 if quests[8585] then quests[8585].profScores={[165]=62,[393]=95} end
 if quests[8586] then quests[8586].profScores={[129]=45,[164]=48,[185]=90,[186]=68,[197]=48,[202]=62} end
 if quests[8746] then quests[8746].profScores={[393]=33} end
-if quests[8747] then quests[8747].profScores={[333]=68} end
-if quests[8752] then quests[8752].profScores={[333]=68} end
-if quests[8757] then quests[8757].profScores={[333]=68} end
 if quests[8762] then quests[8762].profScores={[393]=33} end
 if quests[8763] then quests[8763].profScores={[164]=48,[185]=88,[186]=68,[202]=48} end
 if quests[8798] then quests[8798].profScores={[202]=88} end
 if quests[8799] then quests[8799].profScores={[164]=48,[185]=88,[186]=68,[202]=48} end
 if quests[8856] then quests[8856].profScores={[171]=52,[182]=65} end
-if quests[8905] then quests[8905].profScores={[165]=53,[333]=68,[393]=82} end
-if quests[8906] then quests[8906].profScores={[165]=53,[333]=68,[393]=82} end
-if quests[8907] then quests[8907].profScores={[165]=53,[333]=68,[393]=82} end
-if quests[8908] then quests[8908].profScores={[165]=53,[333]=68,[393]=82} end
-if quests[8909] then quests[8909].profScores={[165]=53,[333]=68,[393]=82} end
-if quests[8910] then quests[8910].profScores={[165]=53,[333]=68,[393]=82} end
-if quests[8911] then quests[8911].profScores={[165]=53,[333]=68,[393]=82} end
-if quests[8912] then quests[8912].profScores={[165]=53,[333]=68,[393]=82} end
-if quests[8913] then quests[8913].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
-if quests[8914] then quests[8914].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
-if quests[8915] then quests[8915].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
-if quests[8916] then quests[8916].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
-if quests[8917] then quests[8917].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
-if quests[8918] then quests[8918].profScores={[165]=53,[171]=52,[182]=65,[185]=55,[333]=68,[393]=82} end
-if quests[8919] then quests[8919].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
-if quests[8920] then quests[8920].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
+if quests[8905] then quests[8905].profScores={[165]=53,[393]=82} end
+if quests[8906] then quests[8906].profScores={[165]=53,[393]=82} end
+if quests[8907] then quests[8907].profScores={[165]=53,[393]=82} end
+if quests[8908] then quests[8908].profScores={[165]=53,[393]=82} end
+if quests[8909] then quests[8909].profScores={[165]=53,[393]=82} end
+if quests[8910] then quests[8910].profScores={[165]=53,[393]=82} end
+if quests[8911] then quests[8911].profScores={[165]=53,[393]=82} end
+if quests[8912] then quests[8912].profScores={[165]=53,[393]=82} end
+if quests[8913] then quests[8913].profScores={[165]=53,[171]=52,[182]=65,[393]=82} end
+if quests[8914] then quests[8914].profScores={[165]=53,[171]=52,[182]=65,[393]=82} end
+if quests[8915] then quests[8915].profScores={[165]=53,[171]=52,[182]=65,[393]=82} end
+if quests[8916] then quests[8916].profScores={[165]=53,[171]=52,[182]=65,[393]=82} end
+if quests[8917] then quests[8917].profScores={[165]=53,[171]=52,[182]=65,[393]=82} end
+if quests[8918] then quests[8918].profScores={[165]=53,[171]=52,[182]=65,[185]=55,[393]=82} end
+if quests[8919] then quests[8919].profScores={[165]=53,[171]=52,[182]=65,[393]=82} end
+if quests[8920] then quests[8920].profScores={[165]=53,[171]=52,[182]=65,[393]=82} end
 if quests[8923] then quests[8923].profScores={[171]=52,[182]=65} end
-if quests[8926] then quests[8926].profScores={[333]=68} end
-if quests[8927] then quests[8927].profScores={[333]=68} end
-if quests[8931] then quests[8931].profScores={[333]=68} end
-if quests[8932] then quests[8932].profScores={[333]=68} end
-if quests[8933] then quests[8933].profScores={[333]=68} end
-if quests[8934] then quests[8934].profScores={[333]=68} end
-if quests[8935] then quests[8935].profScores={[333]=68} end
-if quests[8936] then quests[8936].profScores={[333]=68} end
-if quests[8937] then quests[8937].profScores={[333]=68} end
-if quests[8938] then quests[8938].profScores={[333]=68} end
-if quests[8939] then quests[8939].profScores={[333]=68} end
-if quests[8940] then quests[8940].profScores={[333]=68} end
-if quests[8941] then quests[8941].profScores={[333]=68} end
-if quests[8942] then quests[8942].profScores={[333]=68} end
-if quests[8943] then quests[8943].profScores={[333]=68} end
-if quests[8944] then quests[8944].profScores={[333]=68} end
 if quests[8947] then quests[8947].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[8949] then quests[8949].profScores={[129]=45,[197]=48,[333]=68} end
-if quests[8951] then quests[8951].profScores={[165]=28,[333]=68,[393]=44} end
-if quests[8952] then quests[8952].profScores={[165]=26,[333]=68,[393]=40} end
-if quests[8953] then quests[8953].profScores={[333]=68} end
-if quests[8954] then quests[8954].profScores={[333]=68,[393]=33} end
-if quests[8955] then quests[8955].profScores={[165]=26,[333]=68,[393]=40} end
-if quests[8956] then quests[8956].profScores={[333]=68} end
-if quests[8957] then quests[8957].profScores={[165]=26,[333]=68,[393]=40} end
-if quests[8958] then quests[8958].profScores={[333]=68} end
-if quests[8959] then quests[8959].profScores={[333]=68} end
+if quests[8951] then quests[8951].profScores={[165]=28,[393]=44} end
+if quests[8952] then quests[8952].profScores={[165]=26,[393]=40} end
+if quests[8954] then quests[8954].profScores={[393]=33} end
+if quests[8955] then quests[8955].profScores={[165]=26,[393]=40} end
+if quests[8957] then quests[8957].profScores={[165]=26,[393]=40} end
 if quests[8961] then quests[8961].profScores={[164]=48,[186]=68,[202]=48} end
-if quests[8999] then quests[8999].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9000] then quests[9000].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9001] then quests[9001].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9002] then quests[9002].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9003] then quests[9003].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9004] then quests[9004].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9005] then quests[9005].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9006] then quests[9006].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9007] then quests[9007].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9008] then quests[9008].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9009] then quests[9009].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9010] then quests[9010].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9011] then quests[9011].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9012] then quests[9012].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9013] then quests[9013].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9014] then quests[9014].profScores={[165]=27,[333]=68,[393]=42} end
-if quests[9016] then quests[9016].profScores={[165]=28,[333]=68,[393]=44} end
-if quests[9017] then quests[9017].profScores={[165]=26,[333]=68,[393]=40} end
-if quests[9018] then quests[9018].profScores={[333]=68} end
-if quests[9019] then quests[9019].profScores={[165]=26,[333]=68,[393]=40} end
-if quests[9020] then quests[9020].profScores={[333]=68} end
-if quests[9021] then quests[9021].profScores={[333]=68} end
-if quests[9022] then quests[9022].profScores={[333]=68} end
-if quests[9023] then quests[9023].profScores={[171]=52,[182]=65,[333]=68} end
-if quests[9248] then quests[9248].profScores={[333]=68} end
-if quests[9257] then quests[9257].profScores={[333]=68} end
-if quests[9269] then quests[9269].profScores={[333]=68} end
-if quests[9270] then quests[9270].profScores={[333]=68} end
-if quests[9271] then quests[9271].profScores={[333]=68} end
+if quests[8999] then quests[8999].profScores={[165]=27,[393]=42} end
+if quests[9000] then quests[9000].profScores={[165]=27,[393]=42} end
+if quests[9001] then quests[9001].profScores={[165]=27,[393]=42} end
+if quests[9002] then quests[9002].profScores={[165]=27,[393]=42} end
+if quests[9003] then quests[9003].profScores={[165]=27,[393]=42} end
+if quests[9004] then quests[9004].profScores={[165]=27,[393]=42} end
+if quests[9005] then quests[9005].profScores={[165]=27,[393]=42} end
+if quests[9006] then quests[9006].profScores={[165]=27,[393]=42} end
+if quests[9007] then quests[9007].profScores={[165]=27,[393]=42} end
+if quests[9008] then quests[9008].profScores={[165]=27,[393]=42} end
+if quests[9009] then quests[9009].profScores={[165]=27,[393]=42} end
+if quests[9010] then quests[9010].profScores={[165]=27,[393]=42} end
+if quests[9011] then quests[9011].profScores={[165]=27,[393]=42} end
+if quests[9012] then quests[9012].profScores={[165]=27,[393]=42} end
+if quests[9013] then quests[9013].profScores={[165]=27,[393]=42} end
+if quests[9014] then quests[9014].profScores={[165]=27,[393]=42} end
+if quests[9016] then quests[9016].profScores={[165]=28,[393]=44} end
+if quests[9017] then quests[9017].profScores={[165]=26,[393]=40} end
+if quests[9019] then quests[9019].profScores={[165]=26,[393]=40} end
+if quests[9023] then quests[9023].profScores={[171]=52,[182]=65} end
 if quests[9362] then quests[9362].profScores={[165]=41,[393]=63} end
 if quests[65610] then quests[65610].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[76156] then quests[76156].profScores={[164]=48,[186]=68,[202]=62} end
@@ -1644,16 +1648,81 @@ if quests[79242] then quests[79242].profScores={[333]=52} end
 if quests[79442] then quests[79442].profScores={[333]=68} end
 if quests[79677] then quests[79677].profScores={[165]=38,[393]=58} end
 if quests[79980] then quests[79980].profScores={[333]=52} end
-if quests[81765] then quests[81765].profScores={[164]=48,[186]=68,[202]=48} end
-if quests[84147] then quests[84147].profScores={[165]=53,[393]=82} end
-if quests[84155] then quests[84155].profScores={[171]=52,[182]=65} end
-if quests[84156] then quests[84156].profScores={[171]=52,[182]=65} end
-if quests[84157] then quests[84157].profScores={[171]=52,[182]=65} end
-if quests[84158] then quests[84158].profScores={[171]=52,[182]=65} end
-if quests[84159] then quests[84159].profScores={[171]=52,[182]=65} end
-if quests[84160] then quests[84160].profScores={[171]=52,[182]=65} end
-if quests[84161] then quests[84161].profScores={[171]=52,[182]=65} end
-if quests[84162] then quests[84162].profScores={[171]=52,[182]=65} end
+if quests[80241] then quests[80241].profScores={[164]=90} end
+if quests[80455] then quests[80455].profScores={[333]=68} end
+if quests[81570] then quests[81570].profScores={[333]=52} end
+if quests[81786] then quests[81786].profScores={[165]=25,[393]=38} end
+if quests[81787] then quests[81787].profScores={[165]=25,[393]=38} end
+if quests[81788] then quests[81788].profScores={[165]=33,[393]=50} end
+if quests[81817] then quests[81817].profScores={[185]=55} end
+if quests[81826] then quests[81826].profScores={[185]=55} end
+if quests[81834] then quests[81834].profScores={[164]=48,[186]=68,[202]=48} end
+if quests[81835] then quests[81835].profScores={[165]=26,[393]=40} end
+if quests[81837] then quests[81837].profScores={[165]=29,[393]=45} end
+if quests[81838] then quests[81838].profScores={[165]=25,[393]=38} end
+if quests[81839] then quests[81839].profScores={[165]=25,[393]=38} end
+if quests[81857] then quests[81857].profScores={[165]=33,[393]=50} end
+if quests[81861] then quests[81861].profScores={[185]=55} end
+if quests[81867] then quests[81867].profScores={[165]=45,[393]=70} end
+if quests[81868] then quests[81868].profScores={[165]=29,[393]=45} end
+if quests[81924] then quests[81924].profScores={[393]=31} end
+if quests[82656] then quests[82656].profScores={[165]=90,[185]=55} end
+if quests[82657] then quests[82657].profScores={[165]=88,[185]=55} end
+if quests[84137] then quests[84137].profScores={[202]=62} end
+if quests[84147] then quests[84147].profScores={[165]=53,[333]=68,[393]=82} end
+if quests[84150] then quests[84150].profScores={[165]=53,[333]=68,[393]=82} end
+if quests[84151] then quests[84151].profScores={[165]=53,[333]=68,[393]=82} end
+if quests[84152] then quests[84152].profScores={[165]=53,[333]=68,[393]=82} end
+if quests[84153] then quests[84153].profScores={[165]=53,[333]=68,[393]=82} end
+if quests[84155] then quests[84155].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
+if quests[84156] then quests[84156].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
+if quests[84157] then quests[84157].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
+if quests[84158] then quests[84158].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
+if quests[84159] then quests[84159].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
+if quests[84160] then quests[84160].profScores={[165]=53,[171]=52,[182]=65,[185]=55,[333]=68,[393]=82} end
+if quests[84161] then quests[84161].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
+if quests[84162] then quests[84162].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
+if quests[84164] then quests[84164].profScores={[333]=68} end
+if quests[84165] then quests[84165].profScores={[333]=68} end
+if quests[84168] then quests[84168].profScores={[333]=68} end
+if quests[84169] then quests[84169].profScores={[333]=68} end
+if quests[84172] then quests[84172].profScores={[333]=68} end
+if quests[84173] then quests[84173].profScores={[333]=68} end
+if quests[84175] then quests[84175].profScores={[333]=68} end
+if quests[84177] then quests[84177].profScores={[333]=68} end
+if quests[84179] then quests[84179].profScores={[165]=28,[393]=44} end
+if quests[84180] then quests[84180].profScores={[165]=26,[333]=68,[393]=40} end
+if quests[84181] then quests[84181].profScores={[333]=68} end
+if quests[84182] then quests[84182].profScores={[393]=33} end
+end)(quests)
+;(function(quests)
+if quests[84183] then quests[84183].profScores={[165]=26,[393]=40} end
+if quests[84184] then quests[84184].profScores={[333]=68} end
+if quests[84185] then quests[84185].profScores={[333]=68} end
+if quests[84187] then quests[84187].profScores={[165]=28,[393]=44} end
+if quests[84188] then quests[84188].profScores={[165]=26,[333]=68,[393]=40} end
+if quests[84189] then quests[84189].profScores={[333]=68} end
+if quests[84190] then quests[84190].profScores={[165]=26,[393]=40} end
+if quests[84191] then quests[84191].profScores={[333]=68} end
+if quests[84192] then quests[84192].profScores={[165]=26,[393]=40} end
+if quests[84193] then quests[84193].profScores={[333]=68} end
+if quests[84195] then quests[84195].profScores={[165]=27,[393]=42} end
+if quests[84196] then quests[84196].profScores={[165]=27,[333]=68,[393]=42} end
+if quests[84197] then quests[84197].profScores={[165]=27,[333]=68,[393]=42} end
+if quests[84198] then quests[84198].profScores={[165]=27,[393]=42} end
+if quests[84199] then quests[84199].profScores={[165]=27,[393]=42} end
+if quests[84200] then quests[84200].profScores={[165]=27,[333]=68,[393]=42} end
+if quests[84201] then quests[84201].profScores={[165]=27,[393]=42} end
+if quests[84202] then quests[84202].profScores={[165]=27,[393]=42} end
+if quests[84203] then quests[84203].profScores={[165]=27,[393]=42} end
+if quests[84204] then quests[84204].profScores={[165]=27,[333]=68,[393]=42} end
+if quests[84205] then quests[84205].profScores={[165]=27,[333]=68,[393]=42} end
+if quests[84206] then quests[84206].profScores={[165]=27,[393]=42} end
+if quests[84207] then quests[84207].profScores={[165]=27,[333]=68,[393]=42} end
+if quests[84208] then quests[84208].profScores={[165]=27,[393]=42} end
+if quests[84209] then quests[84209].profScores={[165]=27,[333]=68,[393]=42} end
+if quests[84210] then quests[84210].profScores={[165]=27,[393]=42} end
+if quests[84213] then quests[84213].profScores={[164]=48,[186]=68,[202]=62} end
 if quests[86574] then quests[86574].profScores={[165]=44,[333]=52,[393]=67} end
 if quests[86576] then quests[86576].profScores={[333]=52} end
 if quests[86577] then quests[86577].profScores={[165]=57,[185]=60,[393]=88} end
@@ -1662,29 +1731,37 @@ if quests[86614] then quests[86614].profScores={[164]=48,[186]=68,[202]=48,[333]
 if quests[86620] then quests[86620].profScores={[185]=55} end
 if quests[86758] then quests[86758].profScores={[165]=26,[333]=52,[393]=40} end
 if quests[86776] then quests[86776].profScores={[186]=88} end
+if quests[86777] then quests[86777].profScores={[333]=52} end
+if quests[86812] then quests[86812].profScores={[129]=90,[165]=31,[393]=48} end
+if quests[86813] then quests[86813].profScores={[333]=52} end
+if quests[86814] then quests[86814].profScores={[333]=68} end
+if quests[86927] then quests[86927].profScores={[171]=90} end
 if quests[87288] then quests[87288].profScores={[165]=44,[393]=67} end
 if quests[87295] then quests[87295].profScores={[165]=51,[393]=79} end
-if quests[87451] then quests[87451].profScores={[164]=48,[186]=68,[202]=48} end
-if quests[87494] then quests[87494].profScores={[165]=41,[393]=63} end
-end)(quests)
-;(function(quests)
+if quests[87451] then quests[87451].profScores={[164]=48,[186]=68,[202]=48,[333]=52} end
+if quests[87494] then quests[87494].profScores={[165]=41,[333]=52,[393]=63} end
 if quests[88756] then quests[88756].profScores={[164]=48,[186]=68,[202]=48} end
-if quests[88758] then quests[88758].profScores={[333]=52} end
+if quests[88813] then quests[88813].profScores={[333]=52} end
 if quests[89001] then quests[89001].profScores={[165]=41,[393]=63} end
-if quests[89013] then quests[89013].profScores={[333]=52} end
-if quests[89015] then quests[89015].profScores={[333]=68} end
-if quests[89228] then quests[89228].profScores={[356]=52} end
-if quests[90854] then quests[90854].profScores={[165]=90} end
+if quests[89013] then quests[89013].profScores={[171]=90,[333]=52} end
+if quests[89015] then quests[89015].profScores={[333]=68,[356]=88} end
+if quests[89037] then quests[89037].profScores={[333]=52} end
+if quests[89053] then quests[89053].profScores={[333]=52} end
+if quests[89228] then quests[89228].profScores={[356]=88} end
+if quests[90789] then quests[90789].profScores={[165]=41,[393]=63} end
+if quests[90854] then quests[90854].profScores={[165]=90,[333]=52} end
 if quests[91285] then quests[91285].profScores={[333]=52} end
 if quests[91316] then quests[91316].profScores={[333]=52} end
 if quests[91488] then quests[91488].profScores={[165]=41,[393]=63} end
 if quests[91500] then quests[91500].profScores={[202]=62} end
 if quests[91531] then quests[91531].profScores={[333]=52} end
 if quests[91548] then quests[91548].profScores={[333]=52} end
+if quests[91564] then quests[91564].profScores={[164]=48,[186]=68,[202]=90} end
 if quests[91608] then quests[91608].profScores={[171]=90,[333]=52} end
-if quests[91610] then quests[91610].profScores={[333]=52,[356]=52} end
-if quests[91611] then quests[91611].profScores={[333]=68} end
+if quests[91610] then quests[91610].profScores={[333]=52,[356]=88} end
+if quests[91611] then quests[91611].profScores={[333]=68,[356]=88} end
 if quests[91685] then quests[91685].profScores={[165]=31,[333]=52,[393]=47} end
+if quests[91696] then quests[91696].profScores={[333]=52} end
 if quests[91723] then quests[91723].profScores={[129]=45,[164]=48,[186]=68,[197]=48,[202]=48} end
 if quests[91724] then quests[91724].profScores={[129]=45,[164]=48,[186]=68,[197]=48,[202]=48} end
 if quests[91725] then quests[91725].profScores={[164]=48,[186]=68,[202]=48} end
@@ -1694,21 +1771,28 @@ if quests[91745] then quests[91745].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[91751] then quests[91751].profScores={[165]=46,[185]=55,[393]=88} end
 if quests[91753] then quests[91753].profScores={[333]=88} end
 if quests[91777] then quests[91777].profScores={[333]=52} end
+if quests[91794] then quests[91794].profScores={[333]=52} end
 if quests[91920] then quests[91920].profScores={[171]=90} end
 if quests[91921] then quests[91921].profScores={[171]=52,[182]=65} end
 if quests[91923] then quests[91923].profScores={[333]=52} end
 if quests[92014] then quests[92014].profScores={[165]=50,[393]=76} end
 if quests[92017] then quests[92017].profScores={[165]=51,[393]=79} end
+if quests[92065] then quests[92065].profScores={[333]=68} end
+if quests[92066] then quests[92066].profScores={[333]=52} end
 if quests[92069] then quests[92069].profScores={[165]=23,[185]=55,[333]=52,[393]=35} end
+if quests[92070] then quests[92070].profScores={[333]=52} end
 if quests[92109] then quests[92109].profScores={[164]=53,[171]=88,[182]=65,[186]=73,[202]=62} end
 if quests[92110] then quests[92110].profScores={[171]=90,[182]=65} end
+if quests[92189] then quests[92189].profScores={[164]=90,[186]=68,[202]=48,[333]=52} end
+if quests[92329] then quests[92329].profScores={[165]=25,[333]=52,[393]=38} end
 if quests[92343] then quests[92343].profScores={[171]=52,[182]=65} end
 if quests[92344] then quests[92344].profScores={[171]=52,[182]=65} end
 if quests[92401] then quests[92401].profScores={[333]=52} end
 if quests[92421] then quests[92421].profScores={[333]=52} end
 if quests[92422] then quests[92422].profScores={[333]=68} end
 if quests[92433] then quests[92433].profScores={[185]=90} end
-if quests[92446] then quests[92446].profScores={[165]=26,[393]=40} end
+if quests[92446] then quests[92446].profScores={[165]=26,[333]=68,[393]=40} end
+if quests[92449] then quests[92449].profScores={[333]=52} end
 if quests[92456] then quests[92456].profScores={[171]=52,[182]=65,[333]=52} end
 if quests[92457] then quests[92457].profScores={[333]=52} end
 if quests[92458] then quests[92458].profScores={[333]=68} end
@@ -1721,8 +1805,11 @@ if quests[92489] then quests[92489].profScores={[333]=52} end
 if quests[92515] then quests[92515].profScores={[165]=51,[393]=79} end
 if quests[92516] then quests[92516].profScores={[165]=56,[393]=86} end
 if quests[92517] then quests[92517].profScores={[129]=45,[197]=48} end
+if quests[92533] then quests[92533].profScores={[333]=52} end
 if quests[92553] then quests[92553].profScores={[165]=44,[185]=90,[393]=67} end
-if quests[92609] then quests[92609].profScores={[165]=50,[393]=76} end
+if quests[92591] then quests[92591].profScores={[333]=52} end
+if quests[92592] then quests[92592].profScores={[333]=52} end
+if quests[92609] then quests[92609].profScores={[165]=50,[333]=52,[393]=76} end
 if quests[92640] then quests[92640].profScores={[333]=52} end
 if quests[92643] then quests[92643].profScores={[129]=45,[197]=48} end
 if quests[92644] then quests[92644].profScores={[333]=52} end
@@ -1754,6 +1841,8 @@ if quests[92880] then quests[92880].profScores={[333]=52} end
 if quests[92909] then quests[92909].profScores={[164]=48,[186]=68,[202]=62} end
 if quests[92910] then quests[92910].profScores={[202]=88} end
 if quests[92911] then quests[92911].profScores={[129]=45,[164]=53,[186]=73,[197]=48,[202]=90} end
+if quests[92959] then quests[92959].profScores={[333]=68} end
+if quests[93127] then quests[93127].profScores={[164]=48,[186]=68,[202]=48,[333]=52} end
 if quests[93165] then quests[93165].profScores={[333]=52} end
 if quests[93172] then quests[93172].profScores={[333]=52} end
 if quests[93269] then quests[93269].profScores={[333]=52} end
@@ -1761,21 +1850,28 @@ if quests[93317] then quests[93317].profScores={[185]=90} end
 if quests[93318] then quests[93318].profScores={[165]=26,[333]=52,[393]=40} end
 if quests[93319] then quests[93319].profScores={[129]=45,[197]=48} end
 if quests[93320] then quests[93320].profScores={[333]=52} end
+if quests[93383] then quests[93383].profScores={[333]=52} end
 if quests[93404] then quests[93404].profScores={[171]=52,[182]=65,[333]=68} end
+if quests[93406] then quests[93406].profScores={[165]=38,[393]=58} end
+if quests[93444] then quests[93444].profScores={[165]=23,[171]=52,[182]=65,[333]=68,[393]=35} end
 if quests[93546] then quests[93546].profScores={[164]=53,[186]=73,[202]=53} end
+if quests[93547] then quests[93547].profScores={[333]=52} end
 if quests[93568] then quests[93568].profScores={[165]=26,[393]=40} end
 if quests[93574] then quests[93574].profScores={[165]=26,[333]=68,[393]=40} end
 if quests[93584] then quests[93584].profScores={[129]=45,[197]=48} end
 if quests[93585] then quests[93585].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[93609] then quests[93609].profScores={[333]=52} end
-if quests[93617] then quests[93617].profScores={[165]=25,[393]=38} end
+if quests[93615] then quests[93615].profScores={[165]=31,[333]=52,[393]=48} end
+if quests[93617] then quests[93617].profScores={[165]=25,[333]=52,[393]=38} end
 if quests[93739] then quests[93739].profScores={[333]=52} end
 if quests[93746] then quests[93746].profScores={[333]=52} end
 if quests[93759] then quests[93759].profScores={[165]=27,[393]=42} end
 if quests[93797] then quests[93797].profScores={[333]=52} end
 if quests[93825] then quests[93825].profScores={[171]=52,[182]=65} end
 if quests[93831] then quests[93831].profScores={[185]=55} end
+if quests[93833] then quests[93833].profScores={[165]=41,[393]=63} end
 if quests[93835] then quests[93835].profScores={[333]=52} end
+if quests[93848] then quests[93848].profScores={[333]=68} end
 if quests[93949] then quests[93949].profScores={[165]=43,[393]=67} end
 if quests[93963] then quests[93963].profScores={[333]=52} end
 if quests[93971] then quests[93971].profScores={[333]=52} end
@@ -1784,7 +1880,6 @@ if quests[94003] then quests[94003].profScores={[333]=52} end
 if quests[94013] then quests[94013].profScores={[165]=25,[393]=38} end
 if quests[94373] then quests[94373].profScores={[185]=55} end
 if quests[94374] then quests[94374].profScores={[164]=48,[186]=68,[202]=48} end
-if quests[94399] then quests[94399].profScores={[165]=51,[185]=55,[393]=79} end
 if quests[94411] then quests[94411].profScores={[333]=52} end
 if quests[94434] then quests[94434].profScores={[129]=62,[197]=72} end
 if quests[94468] then quests[94468].profScores={[333]=52} end
@@ -1797,9 +1892,12 @@ if quests[94535] then quests[94535].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[94556] then quests[94556].profScores={[333]=52} end
 if quests[94617] then quests[94617].profScores={[165]=26,[393]=40} end
 if quests[94638] then quests[94638].profScores={[165]=25,[393]=38} end
+if quests[94670] then quests[94670].profScores={[165]=25,[393]=38} end
 if quests[94678] then quests[94678].profScores={[129]=45,[197]=48} end
 if quests[94679] then quests[94679].profScores={[333]=52} end
 if quests[94734] then quests[94734].profScores={[185]=55} end
+end)(quests)
+;(function(quests)
 if quests[94768] then quests[94768].profScores={[333]=52} end
 if quests[94792] then quests[94792].profScores={[165]=25,[185]=55,[393]=38} end
 if quests[94861] then quests[94861].profScores={[333]=52} end
@@ -1807,10 +1905,12 @@ if quests[94863] then quests[94863].profScores={[165]=25,[185]=55,[393]=38} end
 if quests[94864] then quests[94864].profScores={[165]=25,[185]=55,[393]=38} end
 if quests[94877] then quests[94877].profScores={[333]=52} end
 if quests[94890] then quests[94890].profScores={[333]=52} end
+if quests[94923] then quests[94923].profScores={[185]=55,[356]=52} end
 if quests[94925] then quests[94925].profScores={[165]=48,[393]=74} end
 if quests[94926] then quests[94926].profScores={[333]=52} end
 if quests[94927] then quests[94927].profScores={[333]=68} end
 if quests[94931] then quests[94931].profScores={[129]=45,[197]=48} end
+if quests[94965] then quests[94965].profScores={[165]=25,[393]=38} end
 if quests[94968] then quests[94968].profScores={[333]=68} end
 if quests[94972] then quests[94972].profScores={[333]=52} end
 if quests[94974] then quests[94974].profScores={[164]=48,[186]=68,[202]=48} end
@@ -1822,8 +1922,9 @@ if quests[94982] then quests[94982].profScores={[333]=68} end
 if quests[94983] then quests[94983].profScores={[129]=45,[197]=48} end
 if quests[94984] then quests[94984].profScores={[333]=52} end
 if quests[94998] then quests[94998].profScores={[333]=68} end
-if quests[95027] then quests[95027].profScores={[165]=26,[393]=40} end
-if quests[95036] then quests[95036].profScores={[202]=62} end
+if quests[95026] then quests[95026].profScores={[333]=52} end
+if quests[95027] then quests[95027].profScores={[165]=41,[333]=52,[393]=63} end
+if quests[95036] then quests[95036].profScores={[164]=48,[186]=68,[202]=62} end
 if quests[95063] then quests[95063].profScores={[333]=68} end
 if quests[95064] then quests[95064].profScores={[333]=52} end
 if quests[95066] then quests[95066].profScores={[333]=52} end
@@ -1844,32 +1945,37 @@ if quests[95216] then quests[95216].profScores={[165]=26,[333]=52,[393]=40} end
 if quests[95217] then quests[95217].profScores={[164]=90,[165]=50,[185]=55,[186]=73,[202]=53,[393]=78} end
 if quests[95250] then quests[95250].profScores={[333]=52} end
 if quests[95261] then quests[95261].profScores={[165]=53,[185]=55,[393]=82} end
+if quests[95262] then quests[95262].profScores={[165]=26,[393]=40} end
 if quests[95264] then quests[95264].profScores={[333]=68} end
 if quests[95267] then quests[95267].profScores={[165]=26,[333]=52,[393]=40} end
 if quests[95312] then quests[95312].profScores={[164]=48,[186]=68,[202]=48} end
 if quests[95314] then quests[95314].profScores={[171]=52,[182]=65} end
+if quests[95316] then quests[95316].profScores={[333]=52} end
+if quests[95318] then quests[95318].profScores={[333]=52} end
 if quests[95384] then quests[95384].profScores={[333]=52} end
 if quests[95385] then quests[95385].profScores={[333]=52} end
 if quests[95433] then quests[95433].profScores={[333]=52} end
+if quests[95454] then quests[95454].profScores={[165]=26,[393]=40} end
 if quests[95483] then quests[95483].profScores={[333]=68} end
 if quests[95494] then quests[95494].profScores={[165]=44,[393]=67} end
 if quests[95508] then quests[95508].profScores={[333]=52,[393]=90} end
+if quests[95511] then quests[95511].profScores={[165]=34,[393]=53} end
 if quests[95534] then quests[95534].profScores={[333]=52} end
-if quests[95568] then quests[95568].profScores={[165]=51,[393]=79} end
+if quests[95568] then quests[95568].profScores={[165]=51,[171]=52,[182]=65,[393]=79} end
 if quests[95569] then quests[95569].profScores={[185]=55} end
 if quests[95603] then quests[95603].profScores={[165]=37,[393]=57} end
+if quests[95611] then quests[95611].profScores={[333]=52} end
 if quests[95615] then quests[95615].profScores={[333]=52} end
 if quests[95646] then quests[95646].profScores={[171]=52,[182]=65,[333]=52} end
 if quests[95682] then quests[95682].profScores={[333]=52} end
 if quests[95697] then quests[95697].profScores={[165]=41,[185]=90,[333]=52,[393]=63} end
 if quests[95753] then quests[95753].profScores={[185]=55} end
-if quests[95769] then quests[95769].profScores={[129]=62,[197]=90} end
+if quests[95769] then quests[95769].profScores={[129]=62,[197]=90,[333]=52} end
 if quests[95776] then quests[95776].profScores={[333]=52} end
-if quests[95789] then quests[95789].profScores={[333]=52} end
+if quests[95789] then quests[95789].profScores={[129]=45,[197]=48,[333]=52} end
+if quests[95790] then quests[95790].profScores={[165]=56,[333]=68,[393]=87} end
 if quests[95791] then quests[95791].profScores={[333]=52} end
 if quests[95792] then quests[95792].profScores={[165]=58,[393]=89} end
-end)(quests)
-;(function(quests)
 if quests[95795] then quests[95795].profScores={[333]=52} end
 if quests[95798] then quests[95798].profScores={[333]=68} end
 if quests[95799] then quests[95799].profScores={[333]=68} end
@@ -1882,6 +1988,7 @@ if quests[95913] then quests[95913].profScores={[165]=34,[333]=52,[393]=53} end
 if quests[95924] then quests[95924].profScores={[165]=57,[333]=68,[393]=87} end
 if quests[95925] then quests[95925].profScores={[333]=68} end
 if quests[95926] then quests[95926].profScores={[333]=68} end
+if quests[95928] then quests[95928].profScores={[333]=68} end
 if quests[95935] then quests[95935].profScores={[165]=31,[393]=47} end
 if quests[95936] then quests[95936].profScores={[165]=31,[393]=47} end
 if quests[95955] then quests[95955].profScores={[165]=47,[393]=72} end
@@ -1896,6 +2003,7 @@ if quests[96009] then quests[96009].profScores={[333]=52} end
 if quests[96015] then quests[96015].profScores={[333]=52} end
 if quests[96016] then quests[96016].profScores={[333]=68} end
 if quests[96026] then quests[96026].profScores={[164]=90} end
+if quests[96028] then quests[96028].profScores={[165]=47,[393]=72} end
 if quests[96031] then quests[96031].profScores={[165]=88} end
 if quests[96044] then quests[96044].profScores={[164]=88} end
 if quests[96045] then quests[96045].profScores={[171]=88} end
@@ -1907,10 +2015,12 @@ if quests[96056] then quests[96056].profScores={[393]=88} end
 if quests[96057] then quests[96057].profScores={[197]=88} end
 if quests[96058] then quests[96058].profScores={[202]=88} end
 if quests[96059] then quests[96059].profScores={[333]=88} end
-if quests[96060] then quests[96060].profScores={[333]=52} end
+if quests[96060] then quests[96060].profScores={[165]=43,[333]=52,[393]=67} end
 if quests[96063] then quests[96063].profScores={[171]=52,[182]=65} end
+if quests[96077] then quests[96077].profScores={[333]=52} end
 if quests[96078] then quests[96078].profScores={[333]=68} end
 if quests[96081] then quests[96081].profScores={[129]=62,[197]=72} end
+if quests[96085] then quests[96085].profScores={[165]=25,[393]=38} end
 if quests[96102] then quests[96102].profScores={[197]=88} end
 if quests[96104] then quests[96104].profScores={[165]=26,[185]=55,[393]=40} end
 if quests[96105] then quests[96105].profScores={[165]=26,[393]=40} end
@@ -1920,9 +2030,11 @@ if quests[96109] then quests[96109].profScores={[165]=44,[393]=67} end
 if quests[96130] then quests[96130].profScores={[165]=26,[393]=40} end
 if quests[96137] then quests[96137].profScores={[165]=56,[393]=86} end
 if quests[96222] then quests[96222].profScores={[333]=52} end
+if quests[96252] then quests[96252].profScores={[333]=52} end
 if quests[96260] then quests[96260].profScores={[129]=62,[197]=72,[333]=52} end
 if quests[96261] then quests[96261].profScores={[333]=52} end
 if quests[96301] then quests[96301].profScores={[171]=52,[182]=65} end
+if quests[96322] then quests[96322].profScores={[333]=52} end
 if quests[96332] then quests[96332].profScores={[333]=52} end
 if quests[96334] then quests[96334].profScores={[129]=62,[197]=72,[333]=52} end
 if quests[96335] then quests[96335].profScores={[164]=48,[186]=68,[202]=48} end
@@ -1934,10 +2046,18 @@ if quests[96393] then quests[96393].profScores={[333]=68} end
 if quests[96394] then quests[96394].profScores={[333]=52} end
 if quests[96395] then quests[96395].profScores={[333]=52} end
 if quests[96403] then quests[96403].profScores={[333]=52} end
+if quests[96404] then quests[96404].profScores={[171]=88} end
+if quests[96405] then quests[96405].profScores={[171]=88} end
 if quests[96408] then quests[96408].profScores={[164]=48,[186]=68,[202]=48} end
+if quests[96414] then quests[96414].profScores={[202]=88} end
+if quests[96415] then quests[96415].profScores={[202]=88} end
+if quests[96422] then quests[96422].profScores={[333]=88} end
+if quests[96423] then quests[96423].profScores={[333]=88} end
+if quests[96558] then quests[96558].profScores={[333]=52} end
 if quests[96609] then quests[96609].profScores={[333]=52} end
 if quests[96622] then quests[96622].profScores={[129]=90} end
-if quests[96674] then quests[96674].profScores={[165]=39,[393]=60} end
+if quests[96674] then quests[96674].profScores={[165]=39,[333]=52,[393]=60} end
+if quests[96676] then quests[96676].profScores={[333]=52} end
 if quests[96772] then quests[96772].profScores={[165]=31,[393]=47} end
 if quests[96800] then quests[96800].profScores={[333]=68} end
 if quests[96812] then quests[96812].profScores={[333]=52} end
@@ -1946,6 +2066,7 @@ if quests[96873] then quests[96873].profScores={[333]=88} end
 if quests[96874] then quests[96874].profScores={[164]=90,[165]=38,[186]=68,[202]=48,[393]=58} end
 if quests[96875] then quests[96875].profScores={[165]=90,[393]=58} end
 if quests[96982] then quests[96982].profScores={[165]=31,[393]=48} end
+if quests[96983] then quests[96983].profScores={[333]=52} end
 if quests[96984] then quests[96984].profScores={[333]=68} end
 if quests[96986] then quests[96986].profScores={[333]=52} end
 if quests[96987] then quests[96987].profScores={[333]=52} end
@@ -1957,20 +2078,28 @@ if quests[96999] then quests[96999].profScores={[333]=52} end
 if quests[97003] then quests[97003].profScores={[333]=52} end
 if quests[97005] then quests[97005].profScores={[333]=52} end
 if quests[97007] then quests[97007].profScores={[333]=52} end
-if quests[97010] then quests[97010].profScores={[202]=62} end
+if quests[97010] then quests[97010].profScores={[202]=62,[333]=52} end
 if quests[97017] then quests[97017].profScores={[165]=31,[393]=48} end
+if quests[97045] then quests[97045].profScores={[165]=31,[393]=48} end
 if quests[97048] then quests[97048].profScores={[333]=52} end
 if quests[97049] then quests[97049].profScores={[333]=68} end
 if quests[97119] then quests[97119].profScores={[185]=90} end
+if quests[97168] then quests[97168].profScores={[164]=58,[186]=78,[202]=58} end
+if quests[97169] then quests[97169].profScores={[333]=68} end
 if quests[97173] then quests[97173].profScores={[165]=26,[393]=40} end
+if quests[97179] then quests[97179].profScores={[129]=62,[197]=72} end
+if quests[97184] then quests[97184].profScores={[164]=58,[186]=78,[202]=58} end
 if quests[97198] then quests[97198].profScores={[165]=26,[393]=40} end
 if quests[97223] then quests[97223].profScores={[165]=26,[333]=52,[393]=40} end
 if quests[97250] then quests[97250].profScores={[333]=52} end
 if quests[97257] then quests[97257].profScores={[333]=52} end
 if quests[97264] then quests[97264].profScores={[165]=49,[393]=76} end
 if quests[97265] then quests[97265].profScores={[333]=52} end
+if quests[97271] then quests[97271].profScores={[165]=37,[333]=68,[393]=56} end
 if quests[97275] then quests[97275].profScores={[171]=52,[182]=65} end
 if quests[97277] then quests[97277].profScores={[393]=33} end
+end)(quests)
+;(function(quests)
 if quests[97282] then quests[97282].profScores={[165]=41,[333]=52,[393]=63} end
 if quests[97290] then quests[97290].profScores={[333]=52} end
 if quests[97326] then quests[97326].profScores={[333]=52} end
@@ -1980,8 +2109,13 @@ if quests[97386] then quests[97386].profScores={[333]=52} end
 if quests[97403] then quests[97403].profScores={[165]=53,[393]=81} end
 if quests[97404] then quests[97404].profScores={[165]=30,[185]=55,[333]=52,[393]=47} end
 if quests[97405] then quests[97405].profScores={[333]=52} end
-if quests[97411] then quests[97411].profScores={[171]=52,[182]=65,[333]=68} end
+if quests[97411] then quests[97411].profScores={[165]=53,[171]=52,[182]=65,[333]=68,[393]=82} end
+if quests[97413] then quests[97413].profScores={[393]=33} end
+if quests[97414] then quests[97414].profScores={[165]=27,[393]=42} end
+if quests[97449] then quests[97449].profScores={[165]=26,[393]=40} end
+if quests[97450] then quests[97450].profScores={[165]=27,[393]=42} end
 if quests[97490] then quests[97490].profScores={[171]=52,[182]=65,[333]=52} end
+if quests[97534] then quests[97534].profScores={[202]=62} end
 if quests[97536] then quests[97536].profScores={[202]=62} end
 if quests[97558] then quests[97558].profScores={[165]=43,[333]=52,[393]=67} end
 if quests[97663] then quests[97663].profScores={[164]=48,[186]=68,[202]=48} end
@@ -2052,6 +2186,7 @@ if quests[97971] then quests[97971].profScores={[393]=88} end
 if quests[97972] then quests[97972].profScores={[197]=88} end
 if quests[97973] then quests[97973].profScores={[197]=88} end
 if quests[97985] then quests[97985].profScores={[165]=26,[393]=40} end
+if quests[97987] then quests[97987].profScores={[333]=52} end
 if quests[97988] then quests[97988].profScores={[333]=52} end
 if quests[98025] then quests[98025].profScores={[165]=26,[333]=52,[393]=40} end
 if quests[98027] then quests[98027].profScores={[333]=52} end
@@ -2059,9 +2194,10 @@ if quests[98067] then quests[98067].profScores={[165]=34,[393]=53} end
 if quests[98071] then quests[98071].profScores={[333]=52} end
 if quests[98072] then quests[98072].profScores={[165]=52,[393]=81} end
 if quests[98093] then quests[98093].profScores={[165]=52,[333]=52,[393]=80} end
-if quests[98095] then quests[98095].profScores={[333]=52} end
+if quests[98095] then quests[98095].profScores={[165]=31,[333]=52,[393]=48} end
 if quests[98155] then quests[98155].profScores={[165]=41,[393]=63} end
 if quests[98156] then quests[98156].profScores={[333]=52} end
+if quests[98166] then quests[98166].profScores={[165]=31,[393]=48} end
 if quests[98191] then quests[98191].profScores={[333]=52} end
 if quests[98192] then quests[98192].profScores={[165]=48,[185]=55,[393]=74} end
 if quests[98197] then quests[98197].profScores={[164]=48,[186]=68,[202]=48} end
@@ -2070,8 +2206,6 @@ if quests[98205] then quests[98205].profScores={[165]=58,[333]=52,[393]=89} end
 if quests[98215] then quests[98215].profScores={[165]=64,[393]=98} end
 if quests[98216] then quests[98216].profScores={[164]=48,[186]=68,[202]=48,[333]=52} end
 if quests[98223] then quests[98223].profScores={[333]=52} end
-end)(quests)
-;(function(quests)
 if quests[98233] then quests[98233].profScores={[333]=52} end
 if quests[98245] then quests[98245].profScores={[165]=51,[393]=79} end
 if quests[98246] then quests[98246].profScores={[185]=55} end
@@ -2085,33 +2219,58 @@ if quests[98298] then quests[98298].profScores={[333]=52} end
 if quests[98310] then quests[98310].profScores={[164]=48,[186]=68,[202]=48,[333]=68} end
 if quests[98326] then quests[98326].profScores={[356]=52} end
 if quests[98386] then quests[98386].profScores={[185]=55} end
+if quests[98387] then quests[98387].profScores={[185]=55} end
 if quests[98403] then quests[98403].profScores={[171]=52,[182]=65,[333]=52} end
 if quests[98424] then quests[98424].profScores={[164]=48,[186]=68,[202]=62} end
 if quests[98545] then quests[98545].profScores={[333]=52} end
+if quests[98685] then quests[98685].profScores={[164]=58,[186]=78,[202]=58} end
 if quests[98815] then quests[98815].profScores={[165]=38,[185]=55,[393]=58} end
 if quests[98823] then quests[98823].profScores={[333]=68} end
 if quests[98824] then quests[98824].profScores={[333]=68} end
+if quests[98904] then quests[98904].profScores={[165]=25,[393]=38} end
+if quests[98905] then quests[98905].profScores={[165]=25,[393]=38} end
+if quests[98906] then quests[98906].profScores={[165]=25,[393]=38} end
+if quests[98907] then quests[98907].profScores={[165]=25,[393]=38} end
+if quests[98908] then quests[98908].profScores={[165]=25,[393]=38} end
+if quests[98969] then quests[98969].profScores={[165]=33,[393]=51} end
+if quests[98970] then quests[98970].profScores={[165]=33,[393]=51} end
+if quests[98974] then quests[98974].profScores={[165]=33,[393]=51} end
+if quests[99019] then quests[99019].profScores={[164]=48,[186]=68,[202]=48,[393]=33} end
+if quests[99020] then quests[99020].profScores={[164]=48,[186]=68,[202]=48,[393]=33} end
+if quests[99025] then quests[99025].profScores={[164]=48,[186]=68,[202]=48,[393]=33} end
 if quests[99050] then quests[99050].profScores={[171]=52,[182]=65} end
 if quests[99052] then quests[99052].profScores={[333]=52} end
 if quests[99127] then quests[99127].profScores={[356]=52} end
 if quests[99130] then quests[99130].profScores={[165]=40,[171]=57,[182]=70,[185]=60,[393]=62} end
 if quests[99156] then quests[99156].profScores={[333]=52} end
+if quests[99187] then quests[99187].profScores={[165]=26,[333]=68,[393]=40} end
+if quests[99210] then quests[99210].profScores={[165]=31,[393]=48} end
+if quests[99213] then quests[99213].profScores={[165]=31,[393]=48} end
+if quests[99214] then quests[99214].profScores={[165]=31,[393]=48} end
+if quests[99215] then quests[99215].profScores={[165]=31,[185]=55,[393]=48} end
+if quests[99216] then quests[99216].profScores={[165]=31,[393]=48} end
+if quests[99217] then quests[99217].profScores={[165]=31,[393]=48} end
+if quests[99218] then quests[99218].profScores={[165]=31,[185]=55,[393]=48} end
+if quests[99326] then quests[99326].profScores={[165]=31,[393]=48} end
+if quests[99366] then quests[99366].profScores={[165]=31,[393]=48} end
+if quests[99367] then quests[99367].profScores={[165]=31,[393]=48} end
 if quests[99411] then quests[99411].profScores={[165]=25,[185]=60,[393]=38} end
+if quests[99670] then quests[99670].profScores={[333]=68} end
 end)(quests)
 
 -- 4. Per-profession sorted quest index
 data.indexes = data.indexes or {}
 data.indexes.professionQuestIds = {
-  [171] = {429,91920,92110,92754,715,91608,1581,96045,97899,97915,97927,97938,97951,97963,92109,2203,2501,496,4201,99130,418,866,1073,101,509,515,459,934,3521,916,358,98403,99050,112,927,369,95314,94485,447,451,97275,97891,430,443,444,91921,1066,6123,6128,92,278,93,245,1134,499,156,220,1701,1838,2609,94501,501,502,513,517,524,92456,95646,335,1135,1104,2948,2950,204,1322,1459,1712,4783,93404,96063,96108,1364,3375,3842,2933,2934,2937,2938,3122,7029,7041,2662,3568,3569,92343,92344,3909,3912,3883,4101,4102,5884,4441,8256,8412,5247,8277,93825,96833,96301,97490,5166,7485,8913,8914,8915,8916,8917,8918,8919,8920,8923,84155,84156,84157,84158,84159,84160,84161,84162,97411,7626,8856,9023},
-  [164] = {1578,1618,96874,95217,92818,2751,2752,2753,2754,2755,96026,2758,2761,2762,2763,5305,5306,5307,7653,7654,7655,7656,7657,7658,7659,5124,5127,7604,96044,97900,97916,97928,97939,97952,97964,2756,2757,2759,2760,2764,2765,2771,2772,2773,3321,5283,5284,5301,5302,7652,5103,5126,347,466,4083,5052,2948,2950,1948,5883,7646,92911,307,92745,92109,345,1194,627,93546,3443,4201,8410,8411,1193,7627,4161,91745,771,62,76,76156,94374,97930,432,98424,433,91723,91724,91725,91732,95213,95214,92909,38,109,924,3281,96390,96391,96392,96408,103,267,971,1503,1681,1682,1686,1689,6001,6002,297,982,86614,89,943,250,1080,1090,1092,1026,1027,98197,529,321,346,1708,1838,65610,95884,95885,6921,98216,98310,303,1153,2951,4601,4602,88756,1108,503,544,556,605,651,671,704,1251,1253,1276,1319,1321,2418,3639,3641,3643,6161,93585,4783,578,611,97663,673,710,711,715,716,94535,95184,95312,2199,94974,94981,50,2278,3442,5144,5146,8763,8799,2942,4295,4449,2954,7701,7723,7728,7729,81765,87451,3444,3961,4005,4084,3801,3802,3906,4081,4244,4262,7201,96335,4082,4282,4286,4063,4121,4122,5247,6026,5801,5802,7483,7484,7485,8947,8961,8586},
-  [333] = {92755,96059,97901,97917,97929,97940,97953,98284,98286,91753,96873,5886,78307,5730,96393,914,166,92422,396,1014,1200,6561,1740,1782,1848,95140,6922,6571,78093,92458,96984,98297,98310,98823,98824,378,2841,2929,78699,1049,1050,2948,2950,1101,1102,1792,1952,7541,79442,95798,95799,96016,96078,96800,4786,1048,1053,1958,93404,93574,95063,1383,2361,3341,1446,94927,94998,3636,2341,2768,3528,94968,94982,7064,7065,7861,3962,4004,4242,95264,95483,4201,4363,5942,6502,8422,89015,91611,5344,7488,7489,4866,4903,4974,5081,5102,5125,5213,5265,5384,6602,95924,95925,95926,97049,6148,6163,6187,7462,7877,4743,8316,8376,8377,8378,8379,8380,8381,8382,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8915,8916,8917,8918,8919,8920,8926,8927,8931,8932,8933,8934,8935,8936,8937,8938,8939,8940,8941,8942,8943,8944,8949,8951,8952,8953,8954,8955,8956,8957,8958,8959,8999,9000,9001,9002,9003,9004,9005,9006,9007,9008,9009,9010,9011,9012,9013,9014,9016,9017,9018,9019,9020,9021,9022,9248,97411,7486,7491,7496,7782,7784,7787,8447,8747,8752,8757,9023,9257,9269,9270,9271,91777,776,2561,483,486,827,76240,93318,93746,94411,98403,176,765,5621,5648,5650,92683,92703,92840,97223,97326,11,314,770,940,92640,92644,92645,92834,92880,93320,97558,99156,408,957,91285,92646,93739,93835,93963,97282,9,417,91316,93165,93172,14,99,307,451,855,866,872,888,3281,5724,5725,98298,140,153,217,309,442,480,530,853,873,902,913,971,994,995,1358,1503,1527,1667,1682,1693,1822,1858,1978,2139,2206,2239,2242,3301,3924,86585,93797,94003,94468,95981,96394,96395,96403,97257,98025,98545,99052,257,258,852,4681,116,452,491,876,947,951,2038,4813,86758,297,863,865,891,898,973,981,982,1486,86614,122,168,214,899,962,6481,79192,79980,95508,89,104,126,167,741,862,943,1138,1487,1941,1962,2040,3369,3370,3514,4740,4763,6284},
-  [202] = {92911,1559,96058,97902,97918,97930,97941,97954,98285,92910,3526,3629,3630,3632,3633,3634,3635,3637,3638,3639,3640,3641,3642,3643,4181,8798,863,78270,3904,825,76156,98424,95213,95214,9,92909,38,451,92748,92749,92752,103,92109,1062,2078,2098,2040,1096,1073,174,347,466,2609,2843,2928,95036,6504,5151,1178,1180,1181,1182,1183,198,1117,210,1121,93976,95988,95165,4083,97536,2605,91500,4101,4102,5163,5544,6026,97010,5124,8586,5052,2948,2950,1948,2762,2763,5883,7646,95217,307,92745,345,1194,627,93546,2761,3443,5284,5302,4201,8410,8411,1193,7627,1578,1618,4161,91745,771,62,76,94374,432,433,96874,91723,91724,91725,91732,109,924,3281,96390,96391,96392,96408,267,971,1503,1681,1682,1686,1689,6001,6002,297,982,86614,89,943,250,1080,1090,1092,1026,1027,98197,529,321,346,1708,1838,65610,95884,95885,6921,98216,98310,303,1153,2951,4601,4602,88756,1108,503,544,556,605,651,671,704,1251,1253,1276,1319,1321,2418,6161,92818,93585,4783,578,611,2752,2753,2754,97663,673,710,711,715,716,94535,95184,95312,2199,94974,94981,50,2278,2760,2771,2772,2773,3442,5144,5146,5283,5301,8763,8799,2942,4295,4449,2954,7701,7723,7728,7729,81765,87451,3444,3961,4005,4084,3801,3802,3906,4081,4244,4262,7201,96335,4082,4282,4286,7653,7654,7655,7656,7657,7658,7659,4063,4121,4122,5247,5801,5802,7483,7484,7485,8947,8961,7604},
-  [182] = {96055,97905,97921,97933,97944,97957,97968,866,5884,496,4201,99130,418,1073,101,509,515,459,934,3521,916,358,1581,98403,99050,112,927,369,95314,94485,447,451,97275,97891,430,443,444,91921,92109,92110,1066,6123,6128,92,278,93,245,1134,499,156,220,1701,1838,2609,94501,501,502,513,517,524,92456,95646,335,1135,1104,2948,2950,204,1322,1459,1712,4783,715,93404,96063,96108,1364,3375,3842,2933,2934,2937,2938,3122,7029,7041,2662,3568,3569,92343,92344,3909,3912,3883,4101,4102,4441,8256,8412,5247,8277,93825,96833,96301,97490,5166,7485,8913,8914,8915,8916,8917,8918,8919,8920,8923,84155,84156,84157,84158,84159,84160,84161,84162,97411,7626,8856,9023},
-  [165] = {769,96875,1582,1487,2848,2849,2850,2851,2852,2853,2855,2856,2857,2858,2859,2860,92817,90854,96031,97906,97922,97934,97946,97958,97969,2847,2854,5141,5143,5144,5145,5146,5148,7493,7497,1058,1169,4182,7628,98215,6569,1168,8585,1419,6042,5529,1175,5543,94486,1486,226,95792,98205,4120,780,319,766,570,4503,86577,95924,747,92470,92516,2138,96137,294,295,1116,1459,2973,7828,2581,2583,2585,7727,4501,8281,376,748,756,869,1134,701,2258,5166,5167,52,564,1396,568,95261,7815,8280,97403,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8915,8916,8917,8918,8919,8920,84147,456,457,821,98093,98072,3125,750,789,916,92515,385,501,98245,1135,672,1176,605,572,95162,3124,7842,2601,2603,87295,3783,92017,95568,92859,94399,95217,1105,1452,92014,92609,183,98251,6610,2500,4084,97264,33,179,317,759,761,92741,22,880,122,1078,90,496,555,7321,1204,698,94925,98192,4300,3882,4809,788,185,186,187,190,191,192,194,195,196,95955,95163,4971,91751,92684,844,903,565,8277,7634,92473,87288,92553,1002,95212,429,95494,471,86574,1104,699,96107,96109,4289,92461,92462,93949,97558,4984,4985,488,418,97282,2178,913,986,1498,865,92,95697,98155,606,577,2751,4297,2865,89001,91488,4144,4148,87494,8278,9362,99130,384,38,447,1701,257,96674,86,817,96874,375,1003,845,861,6128,943,484,98815,79677,703,96108,8255,8412,258,278,95603,1383,717,793,98067,907,589,95913,96994,4022,95935,95936,706,2203,2501,3520,96982,96989,96996,97017,91685,96772,6502,8232,8236,8253,8257,4023,6602,7635,8288,98283,575,4291,97404,98297,3441,3453,4185,5102,8286,8951,9016,93759,8999,9000,9001,9002,9003,9004,9005,9006,9007,9008,9009,9010,9011,9012,9013,9014,790,776,92850,93318,96130,97223,88,417,816,873,881,882,98025,86758,271,92706,95216,2381,34,1131,1844,296,5151,97985,78830,188,193,197,208},
-  [186] = {96046,97907,97923,97935,97948,97959,97970,86776,4083,5883,347,466,5124,5052,2948,2950,1948,2762,2763,7646,95217,92911,307,92745,92109,345,1194,627,93546,2761,3443,5284,5302,4201,8410,8411,1193,7627,1578,1618,4161,91745,771,62,76,76156,94374,97930,432,98424,433,96874,91723,91724,91725,91732,95213,95214,92909,38,109,924,3281,96390,96391,96392,96408,103,267,971,1503,1681,1682,1686,1689,6001,6002,297,982,86614,89,943,250,1080,1090,1092,1026,1027,98197,529,321,346,1708,1838,65610,95884,95885,6921,98216,98310,303,1153,2951,4601,4602,88756,1108,503,544,556,605,651,671,704,1251,1253,1276,1319,1321,2418,3639,3641,3643,6161,92818,93585,4783,578,611,2752,2753,2754,97663,673,710,711,715,716,94535,95184,95312,2199,94974,94981,50,2278,2760,2771,2772,2773,3442,5144,5146,5283,5301,8763,8799,2942,4295,4449,2954,7701,7723,7728,7729,81765,87451,3444,3961,4005,4084,3801,3802,3906,4081,4244,4262,7201,96335,4082,4282,4286,7653,7654,7655,7656,7657,7658,7659,4063,4121,4122,5247,6026,5801,5802,7483,7484,7485,8947,8961,7604,8586},
-  [393] = {95508,768,96056,97908,97924,97936,97949,97960,97971,91751,5885,5890,1058,1169,4182,7628,98215,6569,1168,8585,1419,6042,5529,1175,5543,94486,1486,226,95792,98205,4120,780,319,766,570,4503,86577,2581,2583,2585,95924,747,92516,2138,96137,294,295,1116,1459,2973,7828,7727,4501,8281,92470,1487,2258,5166,5167,376,748,756,52,869,1134,701,564,95261,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8915,8916,8917,8918,8919,8920,84147,821,98072,1396,568,3125,7815,8280,97403,456,457,98093,750,789,916,92515,385,501,98245,1135,672,1176,605,572,95162,3124,5141,5145,7842,2601,2603,87295,3783,92017,95568,92859,94399,95217,183,98251,1105,6610,1452,4084,92014,92609,97264,2500,33,179,317,759,761,92741,22,880,122,1078,90,496,555,7321,1204,698,94925,98192,4300,3882,4809,788,185,186,187,190,191,192,194,195,196,95955,95163,4971,565,92684,844,903,7634,8277,92461,92462,92473,87288,92553,93949,97558,1002,95212,429,95494,471,86574,1104,699,96107,96109,4289,4984,4985,488,418,92,8278,97282,2178,913,986,1498,865,95697,98155,606,577,2751,4297,2865,89001,91488,4144,4148,87494,9362,99130,384,38,447,1701,257,96674,86,817,96874,96875,375,1003,845,861,6128,943,484,98815,79677,703,96108,8255,8412,258,95603,278,1383,717,793,98067,907,589,95913,96994,4022,3520,96982,96989,96996,97017,98283,575,95935,95936,706,2203,2501,91685,96772,4291,6502,8232,8236,8253,8257,4023,6602,97404,7635,8288,98297,3441,3453,4185,5102,8286,8951,9016,93759,8999,9000,9001,9002,9003,9004,9005,9006,9007,9008,9009,9010,9011,9012,9013,9014,790,776,92850,93318,96130,97223,88,417,816,873,881,882,98025,86758,271,92706,95216,2381,34,1131,1844,296,5151,97985,78830,188,193,197,208,552,1109,628,571,212,1205,93568,93574,94617,95984,95986,96104,96105,95267,95991,95992,348,2937,2944,7816},
-  [197] = {92814,3402,95769,96057,96102,97925,97937,97950,97961,97972,97973,3379,3385,6032,333,18,83,488,59,153,7791,7792,7802,7807,7813,7820,7826,7833,94434,214,1921,1961,2746,2609,388,96260,1940,7793,7798,7803,7808,7814,7821,7827,7834,565,716,96081,7794,7799,7804,7809,7817,7822,7831,7835,4449,96334,7795,7800,7805,7811,7818,7823,7824,7836,8419,8420,5518,5519,7642,7,15,21,182,757,91743,381,60,47,358,826,92517,93319,374,427,764,92682,11,92643,91723,91724,102,92911,12,13,14,5723,224,267,297,1062,899,549,1071,6462,276,546,387,505,6626,203,500,574,600,642,671,676,681,691,1113,213,640,569,261,94532,94678,94931,2975,94975,94983,2862,1690,3042,8365,8366,3823,93584,8949,8586},
-  [185] = {4161,92553,93317,384,418,22,38,2178,385,92,862,127,93,498,90,471,2359,2478,501,296,95697,555,7321,564,703,95121,95162,92433,97119,8586,6610,6611,6612,8763,8799,8307,8313,8317,317,86,6142,33,179,319,99130,99411,1138,672,1430,1452,86577,183,456,457,747,780,788,917,748,759,94373,766,818,91751,426,815,52,312,983,1003,95217,447,869,905,1358,1359,2118,2138,5929,5930,6062,6064,6083,6085,6662,94792,94863,94864,94978,258,4681,4722,4725,4727,865,4731,4732,2098,943,1069,98386,240,868,98251,226,496,133,98246,294,4821,98815,4767,194,195,196,197,674,701,702,847,607,609,613,705,1370,2849,2852,2856,2859,6161,2751,568,1258,698,94734,95984,95988,96104,1383,95753,1172,3843,4297,95261,98192,2874,3528,4787,96989,96994,2741,2581,2583,2585,7003,92069,7849,86620,4084,8412,4984,5544,93831,95569,4862,97404,4734,4735,8918,94399},
-  [129] = {96622,96047,97903,97919,97931,97942,97955,97965,6622,6623,6624,6625,333,18,83,488,59,153,7791,7792,7802,7807,7813,7820,7826,7833,94434,214,1921,1961,2746,2609,388,96260,1940,7793,7798,7803,7808,7814,7821,7827,7834,565,716,96081,7794,7799,7804,7809,7817,7822,7831,7835,4449,3379,96334,6032,7795,7800,7805,7811,7818,7823,7824,7836,8419,8420,95769,5518,5519,7642,7,15,21,182,757,91743,381,60,47,358,826,92517,93319,374,427,764,92682,11,92643,91723,91724,102,92911,12,13,14,5723,224,267,297,1062,899,549,1071,6462,276,546,387,505,6626,203,500,574,600,642,671,676,681,691,1113,213,640,569,261,94532,94678,94931,2975,94975,94983,2862,1690,3042,8365,8366,3823,93584,8949,8586},
-  [356] = {1141,1580,150,189,7815,96050,97904,97920,97932,97943,97956,97967,1579,6607,6608,6609,705,76240,99127,98326,46,127,78916,78917,6142,5386,6143,6610,7816,89228,91610},
+  [171] = {429,91920,92110,92754,715,89013,91608,86927,1581,96045,97899,97915,97927,97938,97951,97963,92109,2203,2501,96404,96405,496,4201,99130,418,866,1073,101,509,515,459,934,3521,916,358,98403,99050,112,927,369,95314,94485,447,451,97275,97891,430,443,444,91921,1066,6123,6128,92,278,93,245,1134,499,156,220,1701,1838,2609,94501,501,502,513,517,524,92456,95646,335,1135,1104,2948,2950,204,1322,1459,1712,4783,93404,96063,96108,1364,3375,3842,2933,2934,2937,2938,3122,7029,7041,2662,3568,3569,92343,92344,3909,3912,3883,4101,4102,5884,4441,8256,8412,5247,7485,8277,93825,95568,96301,96833,93444,97490,5166,8913,8914,8915,8916,8917,8918,8919,8920,8923,84155,84156,84157,84158,84159,84160,84161,84162,97411,7626,8856,9023},
+  [164] = {1578,1618,96874,95217,92818,2751,2752,2753,2754,2755,96026,2758,2761,2762,2763,80241,5305,5306,5307,7653,7654,7655,7656,7657,7658,7659,92189,5124,5127,7604,96044,97900,97916,97928,97939,97952,97964,2756,2757,2759,2760,2764,2765,2771,2772,2773,3321,5283,5284,5301,5302,7652,5103,5126,347,466,4083,5052,2948,2950,1948,5883,98685,97168,97184,92911,307,92745,92109,345,1194,627,93546,3443,4201,8410,8411,1193,7627,4161,91745,771,62,76,76156,94374,97930,432,98424,433,91723,91732,91724,91725,95213,95214,92909,38,109,924,3281,96390,96391,96392,96408,103,267,1503,1681,1682,1686,1689,6001,6002,297,982,86614,89,943,250,1080,1090,1092,971,1026,1027,98197,529,321,346,1708,1838,65610,95036,95884,95885,6921,303,98216,98310,1153,2951,4601,4602,88756,1108,503,544,556,605,651,671,704,1251,1253,1276,1319,1321,2418,3639,3641,3643,6161,93585,4783,578,611,97663,673,710,711,715,716,94535,95184,95312,2199,94974,94981,50,2278,3442,5144,5146,8763,8799,2942,4295,4449,2954,7701,7723,7728,7729,87451,3444,3961,4005,4084,81834,3801,3802,3906,4081,4244,4262,7201,96335,4082,4282,4286,4063,4121,4122,5247,6026,7483,7484,7485,91564,93127,5801,5802,8947,8961,84213,8586,99019,99020,99025},
+  [333] = {92755,96059,97901,97917,97929,97940,97953,98284,98286,91753,96873,5886,96422,96423,78307,5730,96393,914,166,92422,396,1014,1200,6561,1740,1782,1848,95140,6922,6571,78093,92458,96984,98297,98310,98823,98824,378,2841,2929,78699,1049,1050,2948,2950,1101,1102,1792,1952,7541,79442,95798,95799,96016,96078,96800,4786,1048,1053,1958,93404,93574,95063,1383,2361,3341,1446,94927,94998,3636,2341,2768,3528,94968,94982,7064,7065,80455,7861,3962,86814,92065,4004,4242,95264,95483,4201,4363,5942,6502,8232,8236,8253,8257,8413,8418,8422,8425,89015,91611,99187,4132,5342,5344,5944,7488,7489,7498,7499,7500,7501,7502,7503,7504,7505,7506,92446,93848,99670,4866,4903,4974,5081,5102,5125,5213,5265,5384,6602,92959,95790,95924,95925,95926,95928,97049,97271,1318,5526,6148,6163,6187,7462,7703,7877,93444,4743,4771,5166,5167,5466,8949,84147,84150,84151,84152,84153,84155,84156,84157,84158,84159,84160,84161,84162,84164,84165,84168,84169,84172,84173,84175,84177,84180,84181,84184,84185,84188,84189,84191,84193,84196,84197,84200,84204,84205,84207,84209,97169,97411,91777,776,2561,483,486,827,76240,93318,93746,94411,98403,176,765,5621,5648,5650,92683,92703,92840,97223,97326,11,314,770,940,92640,92644,92645,92834,92880,93320,97282,97558,99156,408,957,91285,92646,93739,93835,93963,9,417,91316,93165,93172,99052,14,99,307,451,855,866,872,888,3281,5724,5725,98298,140,153,217,224,309,442,480,530,853,873,902,913,994,995,1358,1503,1527,1667,1682,1693,1822,1858,1978,2139,2206,2239,2242,3301,3924,86585,93797,94003,94468,95981,96394,96395,96403,97257,98025,98545,257,258,852,4681,116,452,491,876,947,951,2038,4813,86758,297,863,865,891,898,973,981,982,1486,86614,122,168,214,899,962,6481,79192,79980,95508,89,104,126,167,741,862,943,1138,1487,1941,1962,2040,3369,3370,3514,4740,4763,6284,92401,92421,95161,95195,95216,95250,97003,97005,97290,31,283},
+  [202] = {92911,1371,1559,91564,96058,97902,97918,97930,97941,97954,98285,92910,3526,3629,3630,3632,3633,3634,3635,3637,3638,3639,3640,3641,3642,3643,4181,8798,96414,96415,863,78270,3904,825,76156,98424,95213,95214,9,92909,38,451,92748,92749,92752,103,92109,1062,2078,2098,2040,1096,1073,174,347,466,2609,2843,2928,95036,6504,5151,1178,1180,1181,1182,1183,198,1117,210,1121,93976,95988,95165,4083,97534,97536,2605,91500,4101,4102,5163,5544,6026,5124,84137,97010,84213,8586,5052,2948,2950,1948,2762,2763,5883,98685,97168,97184,95217,307,92745,345,1194,627,93546,2761,3443,5284,5302,4201,8410,8411,1193,7627,1578,1618,4161,91745,771,62,76,94374,432,433,91723,91732,96874,91724,91725,109,924,3281,96390,96391,96392,96408,267,1503,1681,1682,1686,1689,6001,6002,297,982,86614,89,943,250,1080,1090,1092,971,1026,1027,98197,529,321,346,1708,1838,65610,95884,95885,6921,303,98216,98310,1153,2951,4601,4602,88756,1108,503,544,556,605,651,671,704,1251,1253,1276,1319,1321,2418,6161,92818,93585,4783,578,611,2752,2753,2754,97663,673,710,711,715,716,94535,95184,95312,2199,94974,94981,50,2278,2760,2771,2772,2773,3442,5144,5146,5283,5301,8763,8799,2942,4295,4449,2954,7701,7723,7728,7729,87451,3444,3961,4005,4084,81834,3801,3802,3906,4081,4244,4262,7201,96335,4082,4282,4286,7653,7654,7655,7656,7657,7658,7659,4063,4121,4122,5247,7483,7484,7485,92189,93127,5801,5802,8947,8961,7604,99019,99020,99025},
+  [182] = {96055,97905,97921,97933,97944,97957,97968,866,5884,496,4201,99130,418,1073,101,509,515,459,934,3521,916,358,1581,98403,99050,112,927,369,95314,94485,447,451,97275,97891,430,443,444,91921,92109,92110,1066,6123,6128,92,278,93,245,1134,499,156,220,1701,1838,2609,94501,501,502,513,517,524,92456,95646,335,1135,1104,2948,2950,204,1322,1459,1712,4783,715,93404,96063,96108,1364,3375,3842,2933,2934,2937,2938,3122,7029,7041,2662,3568,3569,92343,92344,3909,3912,3883,4101,4102,4441,8256,8412,5247,7485,8277,93825,95568,96301,96833,93444,97490,5166,8913,8914,8915,8916,8917,8918,8919,8920,8923,84155,84156,84157,84158,84159,84160,84161,84162,97411,7626,8856,9023},
+  [165] = {769,96875,1582,1487,2848,2849,2850,2851,2852,2853,2855,2856,2857,2858,2859,2860,82656,92817,90854,96031,97906,97922,97934,97946,97958,97969,2847,2854,82657,5141,5143,5144,5145,5146,5148,7493,7497,1058,1168,1169,4182,7628,98215,6569,8585,1419,6042,5529,1175,7828,5543,94486,1486,226,95792,98205,4120,780,319,766,570,86577,4503,95924,747,92470,92516,2138,96137,294,295,1116,1459,2973,2581,2583,2585,7727,4501,8281,95790,376,748,756,869,1134,701,2258,5166,5167,52,564,1396,568,95261,7815,4971,8280,97403,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8915,8916,8917,8918,8919,8920,84147,84150,84151,84152,84153,84155,84156,84157,84158,84159,84160,84161,84162,97411,456,457,821,98093,98072,3125,750,789,916,92515,385,501,98245,1135,672,1176,605,572,95162,3124,7842,2601,2603,87295,3783,95568,92859,92017,95217,1105,1452,92014,92609,183,98251,6610,2500,4084,97264,33,179,317,759,761,92741,22,880,122,1078,90,496,555,7321,1204,698,94925,98192,4300,3882,4809,788,185,186,187,190,191,192,194,195,196,95955,95163,96028,91751,92684,844,903,565,81867,8277,7634,92473,87288,92553,1002,95212,95494,471,484,86574,1104,699,96107,96109,4289,92461,92462,93949,97558,96060,4984,4985,488,97282,418,2178,913,986,1498,865,92,95697,98155,606,577,2751,4297,2865,87494,89001,91488,4144,4148,8278,93833,95027,9362,90789,99130,384,38,447,1701,257,96674,86,817,96874,375,1003,845,861,6128,943,98815,79677,703,96108,8255,8412,93406,258,278,95603,1383,97271,717,793,98067,429,907,589,95913,95511,96994,4022,81788,81857,98969,98970,98974,98095,95935,95936,706,2203,2501,3520,96982,96989,96996,97017,97045,98166,99326,91685,96772,86812,6502,8232,8236,8253,8257,4023,93615,6602,7635,8288,99210,99213,99214,99215,99216,99217,99218,99366,99367,98283,575,4291,97404,98297,3441,3453,81837,81868,4185,5102,8286,8951,9016},
+  [186] = {96046,97907,97923,97935,97948,97959,97970,86776,4083,5883,347,466,5124,5052,2948,2950,1948,2762,2763,98685,97168,97184,95217,92911,307,92745,92109,345,1194,627,93546,2761,3443,5284,5302,4201,8410,8411,1193,7627,1578,1618,4161,91745,771,62,76,76156,94374,97930,432,98424,433,91723,91732,96874,91724,91725,95213,95214,92909,38,109,924,3281,96390,96391,96392,96408,103,267,1503,1681,1682,1686,1689,6001,6002,297,982,86614,89,943,250,1080,1090,1092,971,1026,1027,98197,529,321,346,1708,1838,65610,95036,95884,95885,6921,303,98216,98310,1153,2951,4601,4602,88756,1108,503,544,556,605,651,671,704,1251,1253,1276,1319,1321,2418,3639,3641,3643,6161,92818,93585,4783,578,611,2752,2753,2754,97663,673,710,711,715,716,94535,95184,95312,2199,94974,94981,50,2278,2760,2771,2772,2773,3442,5144,5146,5283,5301,8763,8799,2942,4295,4449,2954,7701,7723,7728,7729,87451,3444,3961,4005,4084,81834,3801,3802,3906,4081,4244,4262,7201,96335,4082,4282,4286,7653,7654,7655,7656,7657,7658,7659,4063,4121,4122,5247,6026,7483,7484,7485,91564,92189,93127,5801,5802,8947,8961,84213,7604,8586,99019,99020,99025},
+  [393] = {95508,768,96056,97908,97924,97936,97949,97960,97971,91751,5885,5890,1058,1168,1169,4182,7628,98215,6569,8585,1419,6042,5529,1175,7828,5543,94486,1486,226,95792,98205,4120,780,319,766,570,86577,4503,2581,2583,2585,95790,95924,747,92516,2138,96137,294,295,1116,1459,2973,7727,4501,8281,92470,1487,2258,5166,5167,376,748,756,52,869,1134,701,564,95261,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8915,8916,8917,8918,8919,8920,84147,84150,84151,84152,84153,84155,84156,84157,84158,84159,84160,84161,84162,97411,821,98072,1396,568,3125,7815,4971,8280,97403,456,457,98093,750,789,916,92515,385,501,98245,1135,672,1176,605,572,95162,3124,5141,5145,7842,2601,2603,87295,3783,95568,92859,92017,95217,183,98251,1105,6610,1452,4084,92014,92609,97264,2500,33,179,317,759,761,92741,22,880,122,1078,90,496,555,7321,1204,698,94925,98192,4300,3882,4809,788,185,186,187,190,191,192,194,195,196,95955,95163,96028,565,92684,844,903,81867,7634,8277,92461,92462,92473,87288,92553,93949,97558,1002,95212,95494,471,484,86574,1104,699,96060,96107,96109,4289,4984,4985,488,418,92,8278,97282,2178,913,986,1498,865,95697,98155,606,577,2751,4297,2865,87494,89001,91488,4144,4148,93833,95027,9362,90789,99130,384,38,447,1701,257,96674,86,817,96874,96875,375,1003,845,861,6128,943,98815,79677,703,96108,8255,8412,93406,258,95603,278,1383,97271,717,793,98067,429,907,589,95913,95511,96994,4022,98969,98970,98974,81788,81857,98095,3520,96982,96989,96996,97017,97045,98166,99326,86812,93615,99210,99213,99214,99215,99216,99217,99218,99366,99367,98283,575,95935,95936,706,2203,2501,91685,96772,4291,6502,8232,8236,8253,8257,4023,6602,97404,7635,8288,98297,3441,3453,81837,81868,4185,5102,8286,8951,9016,84179,84187,93759,8999,9000,9001,9002,9003,9004,9005,9006,9007,9008,9009,9010,9011,9012,9013,9014,84195,84196,84197},
+  [197] = {92814,3402,95769,96057,96102,97925,97937,97950,97961,97972,97973,3379,3385,6032,333,18,83,488,59,153,7791,7792,7802,7807,7813,7820,7826,7833,94434,214,1921,1961,2746,2609,388,96260,1940,7793,7798,7803,7808,7814,7821,7827,7834,565,716,96081,7794,7799,7804,7809,7817,7822,7831,7835,4449,96334,6031,7795,7800,7805,7811,7818,7823,7824,7836,8419,8420,5518,5519,97179,7,15,21,182,757,91743,381,60,47,358,826,92517,93319,374,427,764,92682,11,91723,92643,91724,102,92911,12,13,14,5723,224,267,297,1062,899,549,1071,6462,276,546,387,505,6626,203,500,574,600,642,671,676,681,691,1113,213,640,569,261,95789,94532,94678,94931,2975,94975,94983,2862,1690,3042,8365,8366,3823,93584,8949,8586},
+  [185] = {4161,92553,93317,384,418,22,38,2178,385,92,862,127,93,498,90,471,2359,2478,501,296,95697,555,7321,564,703,95121,95162,92433,97119,8586,6610,6611,6612,8763,8799,8307,8313,8317,317,86,6142,33,179,319,99130,99411,1138,672,1430,1452,86577,183,456,457,747,780,788,917,748,759,94373,766,818,91751,426,815,52,312,983,1003,95217,447,869,905,1358,1359,2118,2138,5929,5930,6062,6064,6083,6085,6662,94792,94863,94864,94978,258,4681,4722,4725,4727,865,4731,4732,2098,943,1069,98386,240,868,98251,98387,226,496,133,98246,294,4821,98815,4767,194,195,196,197,674,701,702,847,607,609,613,705,1370,2849,2852,2856,2859,6161,82656,82657,2751,568,1258,698,94734,94923,95984,95988,96104,1383,95753,1172,3843,4297,95261,98192,2874,3528,4787,86620,96989,96994,2741,2581,2583,2585,7003,92069,7849,4084,81817,81826,81861,8412,4984,5544,93831,95569,4862,97404,4734,4735,8918,84160,99215,99218},
+  [129] = {86812,96622,96047,97903,97919,97931,97942,97955,97965,6622,6623,6624,6625,333,18,83,488,59,153,7791,7792,7802,7807,7813,7820,7826,7833,94434,214,1921,1961,2746,2609,388,96260,1940,7793,7798,7803,7808,7814,7821,7827,7834,565,716,96081,7794,7799,7804,7809,7817,7822,7831,7835,4449,3379,96334,6031,6032,7795,7800,7805,7811,7818,7823,7824,7836,8419,8420,95769,5518,5519,97179,7,15,21,182,757,91743,381,60,47,358,826,92517,93319,374,427,764,92682,11,91723,92643,91724,102,92911,12,13,14,5723,224,267,297,1062,899,549,1071,6462,276,546,387,505,6626,203,500,574,600,642,671,676,681,691,1113,213,640,569,261,95789,94532,94678,94931,2975,94975,94983,2862,1690,3042,8365,8366,3823,93584,8949,8586},
+  [356] = {1141,1580,150,189,7815,96050,97904,97920,97932,97943,97956,97967,1579,6607,6608,6609,89228,91610,89015,91611,705,76240,99127,98326,46,127,78916,78917,6142,5386,6143,6610,94923,7816},
 }

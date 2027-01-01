@@ -2,9 +2,9 @@
   "meta": {
     "source": "WoW Forever 1.60.1: OpenMap FlightData/Places (30 yds/s) + Classic/Forever XP Curve",
     "build": "1.60.1",
-    "generatedAt": "2026-11-13T06:04:13Z",
+    "generatedAt": "2027-01-01T22:58:20Z",
     "totalNodes": 50,
-    "totalEdges": 407,
+    "totalEdges": 411,
     "totalRaces": 10,
     "totalClasses": 9
   },
@@ -1019,8 +1019,8 @@
       "hubName": "Gretchen Mayberry (Riverglades)",
       "hubCoords": {
         "zoneId": 16591,
-        "x": 58.45,
-        "y": 79.78
+        "x": 60.62,
+        "y": 81.51
       },
       "flightNodeId": 3276,
       "flightNodeIds": [
@@ -1584,11 +1584,14 @@
       "hubName": "Fayran Elthas (Mount Hyjal)",
       "hubCoords": {
         "zoneId": 616,
-        "x": 68.71,
-        "y": 46.8
+        "x": 68.6,
+        "y": 44.08
       },
-      "flightNodeId": null,
-      "flightNodeIds": [],
+      "flightNodeId": 559,
+      "flightNodeIds": [
+        559,
+        3242
+      ],
       "hasBoat": false,
       "hasTram": false,
       "hasZeppelin": false,
@@ -3446,6 +3449,24 @@
       "note": "Horde Flight Moonglade -> Thunder Bluff (15876 yds)"
     },
     {
+      "fromZoneId": 616,
+      "toZoneId": 618,
+      "mode": "flight",
+      "seconds": 123,
+      "costCopper": 1020,
+      "faction": "Alliance",
+      "note": "Alliance Flight Mount Hyjal -> Winterspring (3688 yds)"
+    },
+    {
+      "fromZoneId": 616,
+      "toZoneId": 618,
+      "mode": "flight",
+      "seconds": 131,
+      "costCopper": 1020,
+      "faction": "Horde",
+      "note": "Horde Flight Mount Hyjal -> Winterspring (3921 yds)"
+    },
+    {
       "fromZoneId": 618,
       "toZoneId": 16,
       "mode": "flight",
@@ -3498,6 +3519,24 @@
       "costCopper": 830,
       "faction": "Horde",
       "note": "Horde Flight Winterspring -> Moonglade (3882 yds)"
+    },
+    {
+      "fromZoneId": 618,
+      "toZoneId": 616,
+      "mode": "flight",
+      "seconds": 133,
+      "costCopper": 330,
+      "faction": "Alliance",
+      "note": "Alliance Flight Winterspring -> Mount Hyjal (3997 yds)"
+    },
+    {
+      "fromZoneId": 618,
+      "toZoneId": 616,
+      "mode": "flight",
+      "seconds": 134,
+      "costCopper": 330,
+      "faction": "Horde",
+      "note": "Horde Flight Winterspring -> Mount Hyjal (4029 yds)"
     },
     {
       "fromZoneId": 618,

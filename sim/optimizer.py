@@ -16,10 +16,10 @@ from .travel import TravelModel
 from .xp import MAX_LEVEL, XPModel
 
 
-# Rules: Represents a macro action choice (sub-zone quest cluster or dungeon run) evaluated during search.
+# Rules: Represents a macro action choice (sub-zone quest cluster, deferred turn-in hub, or dungeon run) evaluated during search.
 @dataclass
 class MacroDecision:
-    kind: str  # "cluster" | "dungeon"
+    kind: str  # "cluster" | "dungeon" | "turnin_hub"
     key: str
     quests: List[Quest] = field(default_factory=list)
     dungeon_info: Optional[DungeonReadiness] = None
@@ -214,10 +214,53 @@ class NaiveGreedyStrategy(BaseRoutingStrategy):
         return state, steps, metrics
 
 
-# Rules: Clusters eligible quests by terrain-component & sub-zone hub, warms NavGraph single-source
-# node distances once per state, evaluates 1-step zone/chain lookahead and dungeon readiness, and runs batched loops.
+# Rules: Clusters eligible quests by terrain-component & fixed-time sub-zone hub, separates outgoing
+# deliveries, schedules deferred turn-in hubs, warms NavGraph single-source node distances once per state,
+# evaluates 1-step zone/chain lookahead and faction-aware dungeon readiness, and runs batched loops.
 class HubClusterLookaheadStrategy(BaseRoutingStrategy):
     name = "hub_lookahead"
+
+    def _turnin_hub_decisions(
+        self,
+        state: CharacterState,
+        profile: ProfileConfig,
+        eff_off: Optional[int],
+    ) -> List[MacroDecision]:
+        ready = self.simulator.ready_turnin_quests(state)
+        if not ready:
+            return []
+        by_zone: Dict[int, List[Quest]] = {}
+        for q in ready:
+            tz = self.travel_model.resolve_zone_id(self.travel_model.quest_turnin_coord(q).zone_id)
+            by_zone.setdefault(tz, []).append(q)
+
+        out: List[MacroDecision] = []
+        for tz, z_qs in sorted(by_zone.items()):
+            # Sub-group same-zone turn-ins within 110s of each other
+            groups: List[List[Quest]] = []
+            for q in sorted(z_qs, key=lambda x: x.quest_id):
+                tc = self.travel_model.quest_turnin_coord(q)
+                placed = False
+                for g in groups:
+                    gc = self.travel_model.quest_turnin_coord(g[0])
+                    if self.travel_model.in_zone_run_seconds(tz, tc.x, tc.y, gc.x, gc.y, state.level) <= 110.0:
+                        g.append(q)
+                        placed = True
+                        break
+                if not placed:
+                    groups.append([q])
+            for idx, grp in enumerate(groups, start=1):
+                t_score, _ = self.scorer.score_turnin_hub(grp, state, profile)
+                out.append(
+                    MacroDecision(
+                        kind="turnin_hub",
+                        key=f"ti_{tz}_{idx}",
+                        quests=grp,
+                        score=t_score,
+                        max_level_offset=eff_off,
+                    )
+                )
+        return out
 
     def _candidate_macros(self, state: CharacterState, profile: ProfileConfig) -> List[MacroDecision]:
         if self.travel_model.nav is not None:
@@ -243,8 +286,17 @@ class HubClusterLookaheadStrategy(BaseRoutingStrategy):
 
         clusters = self.travel_model.cluster_quests_by_subzone(pool)
         decisions: List[MacroDecision] = []
+        has_non_delivery_cluster = any(
+            not self.travel_model.is_delivery_only_cluster(c_quests, self.xp_model.is_talk_or_breadcrumb, state.level)
+            for c_quests in clusters.values()
+        )
 
         for cid, c_quests in clusters.items():
+            # Skip pure delivery-only clusters while real quest hubs exist; deliveries are picked up opportunistically
+            if has_non_delivery_cluster and self.travel_model.is_delivery_only_cluster(
+                c_quests, self.xp_model.is_talk_or_breadcrumb, state.level
+            ):
+                continue
             # Cap single batch size to 6 so quest log & loop stay tight
             skin_weight = profile.weights.get("skinning", 0)
             batch = sorted(
@@ -275,6 +327,9 @@ class HubClusterLookaheadStrategy(BaseRoutingStrategy):
                     max_level_offset=eff_off,
                 )
             )
+
+        # Add deferred turn-in hub decisions (strongly prioritized when quest log nears capacity)
+        decisions.extend(self._turnin_hub_decisions(state, profile, eff_off))
 
         for d_info in d_cands:
             if self.dungeon_opt.should_run_dungeon_now(d_info, state, profile.weights["dungeon"]):
@@ -307,6 +362,10 @@ class HubClusterLookaheadStrategy(BaseRoutingStrategy):
             iters += 1
             macros = self._candidate_macros(state, profile)
             if not macros:
+                ready = self.simulator.ready_turnin_quests(state)
+                if ready:
+                    self.simulator.execute_turnin_hub(ready, state, steps)
+                    continue
                 d_cands = [d for d in self.dungeon_opt.candidate_dungeons(state, profile.weights["dungeon"]) if d.ready_quests or d.active_dungeon_quests]
                 if d_cands:
                     self.simulator.execute_dungeon_run(d_cands[0], state, steps, allow_remote_pickups=(profile.weights["dungeon"] >= 35))
@@ -323,6 +382,8 @@ class HubClusterLookaheadStrategy(BaseRoutingStrategy):
                     allow_remote_pickups=(profile.weights["dungeon"] >= 35),
                     max_level_offset=best.max_level_offset,
                 )
+            elif best.kind == "turnin_hub":
+                self.simulator.execute_turnin_hub(best.quests, state, steps, max_level_offset=best.max_level_offset)
             else:
                 self.simulator.execute_cluster_batch(best.quests, state, steps, max_level_offset=best.max_level_offset)
 
@@ -330,8 +391,9 @@ class HubClusterLookaheadStrategy(BaseRoutingStrategy):
         return state, steps, metrics
 
 
-# Rules: Multi-horizon Beam Search over sub-zone clusters and dungeon timing windows followed by
-# Simulated Annealing / local swap refinement on macro decision order under strict topological checks.
+# Rules: Multi-horizon Beam Search over sub-zone clusters, deferred turn-in hubs, and dungeon timing windows
+# followed by Simulated Annealing (swaps, zone-block consolidations, and dungeon shifts) plus guaranteed
+# comparison against HubClusterLookaheadStrategy under strict topological checks.
 class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
     name = "beam_optimizer"
     beam_width: int
@@ -348,9 +410,9 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
         dungeon_opt: DungeonOptimizer,
         scorer: MultiObjectiveScorer,
         simulator: RouteSimulator,
-        beam_width: int = 2,
-        branch_factor: int = 3,
-        sa_iterations: int = 8,
+        beam_width: int = 3,
+        branch_factor: int = 4,
+        sa_iterations: int = 16,
         seed: int = 42,
     ) -> None:
         super().__init__(dataset, dag, xp_model, travel_model, dungeon_opt, scorer, simulator)
@@ -376,6 +438,9 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
             )
             return ("dungeon", tuple(), macro.dungeon_info.dungeon.dungeon_id)
         qids = tuple(q.quest_id for q in macro.quests)
+        if macro.kind == "turnin_hub":
+            self.simulator.execute_turnin_hub(macro.quests, state, dummy_steps, max_level_offset=macro.max_level_offset)
+            return ("turnin_hub", qids, None)
         self.simulator.execute_cluster_batch(macro.quests, state, dummy_steps, max_level_offset=macro.max_level_offset)
         return ("cluster", qids, None)
 
@@ -388,12 +453,10 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
     ) -> Tuple[CharacterState, List[RouteStep], float]:
         state = initial_state.clone()
         steps: List[RouteStep] = []
-        used_idx: set[int] = set()
-        queue = list(decisions)
         allow_remote = profile.weights["dungeon"] >= 35
 
         # Replay given macro order whenever currently eligible; fill remaining with hub_lookahead
-        for idx, (kind, qids, did) in enumerate(queue):
+        for kind, qids, did in decisions:
             if state.level >= target_level:
                 break
             if kind == "dungeon" and did and did not in state.completed_dungeons:
@@ -402,7 +465,16 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
                     d_info = self.dungeon_opt.evaluate_dungeon(dungeon, state)
                     if d_info.ready_quests or d_info.active_dungeon_quests:
                         self.simulator.execute_dungeon_run(d_info, state, steps, allow_remote_pickups=allow_remote)
-                        used_idx.add(idx)
+            elif kind == "turnin_hub":
+                qs = [
+                    self.dataset.quests[qid]
+                    for qid in qids
+                    if qid in self.dataset.quests
+                    and qid in state.active_quests
+                    and (qid in state.cleared_objectives or self.xp_model.is_talk_or_breadcrumb(self.dataset.quests[qid]))
+                ]
+                if qs:
+                    self.simulator.execute_turnin_hub(qs, state, steps)
             elif kind == "cluster":
                 qs = [
                     self.dataset.quests[qid]
@@ -413,7 +485,6 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
                 ]
                 if qs:
                     self.simulator.execute_cluster_batch(qs, state, steps)
-                    used_idx.add(idx)
 
         # Top off if replay left level < target_level (e.g. swapped order unlocked more or changed XP)
         guard = 0
@@ -421,6 +492,10 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
             guard += 1
             macros = self._candidate_macros(state, profile)
             if not macros:
+                ready = self.simulator.ready_turnin_quests(state)
+                if ready:
+                    self.simulator.execute_turnin_hub(ready, state, steps)
+                    continue
                 d_cands = [d for d in self.dungeon_opt.candidate_dungeons(state, profile.weights["dungeon"]) if d.ready_quests or d.active_dungeon_quests]
                 if d_cands:
                     self.simulator.execute_dungeon_run(d_cands[0], state, steps, allow_remote_pickups=allow_remote)
@@ -436,11 +511,34 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
                     allow_remote_pickups=allow_remote,
                     max_level_offset=top.max_level_offset,
                 )
+            elif top.kind == "turnin_hub":
+                self.simulator.execute_turnin_hub(top.quests, state, steps, max_level_offset=top.max_level_offset)
             else:
                 self.simulator.execute_cluster_batch(top.quests, state, steps, max_level_offset=top.max_level_offset)
 
         obj = self._global_route_objective(initial_state.level, state, steps, profile)
         return state, steps, obj
+
+    @staticmethod
+    def _count_zone_switches(steps: Sequence[RouteStep]) -> int:
+        switches = 0
+        prev_z: Optional[int] = None
+        for st in steps:
+            if prev_z is not None and st.zone_id != prev_z:
+                switches += 1
+            prev_z = st.zone_id
+        return switches
+
+    def _decision_zone(self, rec: Tuple[str, Tuple[int, ...], Optional[str]]) -> Optional[int]:
+        kind, qids, did = rec
+        if kind == "dungeon" and did:
+            dg = self.dataset.dungeons.get(did)
+            return self.travel_model.resolve_zone_id(dg.entrance_zone_id) if dg else None
+        if qids and qids[0] in self.dataset.quests:
+            q = self.dataset.quests[qids[0]]
+            c = self.travel_model.quest_turnin_coord(q) if kind == "turnin_hub" else self.travel_model.quest_starter_coord(q)
+            return self.travel_model.resolve_zone_id(c.zone_id)
+        return None
 
     def _global_route_objective(
         self,
@@ -453,6 +551,8 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
         xph = state.total_xp_earned / hours
         travel_ratio = state.travel_seconds / max(1.0, state.elapsed_seconds)
         dungeons_count = len(state.completed_dungeons)
+        dungeon_term = math.log1p(dungeons_count) * 2.2
+        zone_switches = self._count_zone_switches(steps)
         reward_val = (
             (state.total_gold_copper / 10000.0) * 0.15
             + state.bags_earned * 1.4
@@ -470,11 +570,12 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
         w = profile.weights
         return (
             level_progress * 1.6
-            + (xph / 12000.0) * (w["xp"] / 35.0) * 3.4
-            - travel_ratio * (w["travel"] / 25.0) * 10.0
-            + dungeons_count * (w["dungeon"] / 20.0) * 1.8
-            + reward_val * (w["reward"] / 20.0) * 1.05
-            + skin_val * (w.get("skinning", 0) / 20.0) * profile.skinning_bonus * 0.9
+            + (xph / 12000.0) * (w["xp"] / 35.0) * 4.2
+            - travel_ratio * (w["travel"] / 25.0) * 11.5
+            - zone_switches * 0.015 * (w["travel"] / 25.0)
+            + dungeon_term * (w["dungeon"] / 20.0) * 1.35
+            + reward_val * (w["reward"] / 20.0) * 1.1
+            + skin_val * (w.get("skinning", 0) / 20.0) * profile.skinning_bonus * 0.95
         )
 
     def build_route(
@@ -499,13 +600,18 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
                 if not macros:
                     st_copy = node.state.clone()
                     dummy: List[RouteStep] = []
-                    d_cands = [d for d in self.dungeon_opt.candidate_dungeons(st_copy, profile.weights["dungeon"]) if d.ready_quests or d.active_dungeon_quests]
-                    if d_cands:
-                        self.simulator.execute_dungeon_run(d_cands[0], st_copy, dummy, allow_remote_pickups=allow_remote)
-                        rec = ("dungeon", tuple(), d_cands[0].dungeon.dungeon_id)
+                    ready = self.simulator.ready_turnin_quests(st_copy)
+                    if ready:
+                        self.simulator.execute_turnin_hub(ready, st_copy, dummy)
+                        rec: Tuple[str, Tuple[int, ...], Optional[str]] = ("turnin_hub", tuple(q.quest_id for q in ready), None)
                     else:
-                        self.simulator.execute_bridge_grind(st_copy, dummy)
-                        rec = ("grind", tuple(), None)
+                        d_cands = [d for d in self.dungeon_opt.candidate_dungeons(st_copy, profile.weights["dungeon"]) if d.ready_quests or d.active_dungeon_quests]
+                        if d_cands:
+                            self.simulator.execute_dungeon_run(d_cands[0], st_copy, dummy, allow_remote_pickups=allow_remote)
+                            rec = ("dungeon", tuple(), d_cands[0].dungeon.dungeon_id)
+                        else:
+                            self.simulator.execute_bridge_grind(st_copy, dummy)
+                            rec = ("grind", tuple(), None)
                     next_beam.append(
                         BeamNode(
                             state=st_copy,
@@ -524,13 +630,21 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
                     m
                     for m in macros
                     if node.state.level <= 6
-                    and m.kind == "cluster"
-                    and self.travel_model.resolve_zone_id(self.travel_model.quest_starter_coord(m.quests[0]).zone_id) == cur_z
+                    and m.kind in ("cluster", "turnin_hub")
+                    and m.quests
+                    and self.travel_model.resolve_zone_id(
+                        (self.travel_model.quest_turnin_coord(m.quests[0]) if m.kind == "turnin_hub" else self.travel_model.quest_starter_coord(m.quests[0])).zone_id
+                    ) == cur_z
                     and m.score > 0.0
                 ]
                 branch_source = local_starter_macros if local_starter_macros else macros
                 for m in branch_source:
-                    tag = m.key if m.kind == "dungeon" else f"z_{self.travel_model.resolve_zone_id(self.travel_model.quest_starter_coord(m.quests[0]).zone_id)}"
+                    if m.kind == "dungeon":
+                        tag = m.key
+                    elif m.kind == "turnin_hub" and m.quests:
+                        tag = f"t_{self.travel_model.resolve_zone_id(self.travel_model.quest_turnin_coord(m.quests[0]).zone_id)}"
+                    else:
+                        tag = f"z_{self.travel_model.resolve_zone_id(self.travel_model.quest_starter_coord(m.quests[0]).zone_id)}"
                     if tag not in seen_zones or len(chosen_macros) < 2:
                         chosen_macros.append(m)
                         seen_zones.add(tag)
@@ -575,8 +689,8 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
             key=lambda b: self._global_route_objective(initial_state.level, b.state, [], profile),
         )
 
-        # Phase 2: Simulated Annealing local swap refinement over macro decisions
-        best_decisions = [d for d in best_node.decisions if d[0] in ("cluster", "dungeon")]
+        # Phase 2: Simulated Annealing / local search (swaps, zone-block consolidation, dungeon shifts)
+        best_decisions = [d for d in best_node.decisions if d[0] in ("cluster", "dungeon", "turnin_hub")]
         best_state, best_steps, best_obj = self._replay_decisions(initial_state, best_decisions, profile, target_level)
 
         if len(best_decisions) >= 4 and self.sa_iterations > 0:
@@ -584,13 +698,57 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
             cur_decisions = list(best_decisions)
             cur_obj = best_obj
             temp = 1.2
-            for step_i in range(self.sa_iterations):
+            for _ in range(self.sa_iterations):
                 if len(cur_decisions) < 5:
                     break
-                i = rng.randint(1, len(cur_decisions) - 2)
-                j = min(len(cur_decisions) - 1, i + rng.randint(1, 3))
                 cand = list(cur_decisions)
-                cand[i], cand[j] = cand[j], cand[i]
+                move_roll = rng.random()
+                if move_roll < 0.45:
+                    # Local swap
+                    i = rng.randint(1, len(cand) - 2)
+                    j = min(len(cand) - 1, i + rng.randint(1, 4))
+                    cand[i], cand[j] = cand[j], cand[i]
+                elif move_roll < 0.80:
+                    # Zone-block consolidation: pull a later visit to zone Z adjacent to an earlier visit
+                    z_positions: Dict[int, List[int]] = {}
+                    for idx, rec in enumerate(cand):
+                        dz = self._decision_zone(rec)
+                        if dz is not None:
+                            z_positions.setdefault(dz, []).append(idx)
+                    split_zones = [
+                        (dz, pos)
+                        for dz, pos in z_positions.items()
+                        if len(pos) >= 2 and (pos[-1] - pos[0]) >= 2
+                    ]
+                    if split_zones:
+                        _, pos = rng.choice(split_zones)
+                        anchor_i = pos[0]
+                        src_j = pos[-1]
+                        if anchor_i > 0 and src_j > anchor_i + 1:
+                            moved = cand.pop(src_j)
+                            cand.insert(anchor_i + 1, moved)
+                        else:
+                            i = rng.randint(1, len(cand) - 2)
+                            j = min(len(cand) - 1, i + 1)
+                            cand[i], cand[j] = cand[j], cand[i]
+                    else:
+                        i = rng.randint(1, len(cand) - 2)
+                        j = min(len(cand) - 1, i + rng.randint(1, 3))
+                        cand[i], cand[j] = cand[j], cand[i]
+                else:
+                    # Dungeon deferral / advancement shift
+                    dg_idxs = [idx for idx, rec in enumerate(cand) if rec[0] == "dungeon" and idx >= 1]
+                    if dg_idxs:
+                        src_i = rng.choice(dg_idxs)
+                        dst_j = max(1, min(len(cand) - 1, src_i + rng.choice([-3, -2, -1, 1, 2, 3])))
+                        if dst_j != src_i:
+                            moved = cand.pop(src_i)
+                            cand.insert(dst_j, moved)
+                    else:
+                        i = rng.randint(1, len(cand) - 2)
+                        j = min(len(cand) - 1, i + rng.randint(1, 3))
+                        cand[i], cand[j] = cand[j], cand[i]
+
                 cand_state, cand_steps, cand_obj = self._replay_decisions(initial_state, cand, profile, target_level)
                 # Reject if candidate introduces any prereq/minLevel violations, leaves start zone on step 1, or lowers end level
                 pv, mv = self.simulator.validate_steps(cand_steps, initial_state.level)
@@ -613,6 +771,19 @@ class BeamAnnealingOptimizer(HubClusterLookaheadStrategy):
                         best_steps = cand_steps
                         best_obj = cand_obj
                 temp *= 0.94
+
+        # Guarantee beam_optimizer never underperforms HubClusterLookaheadStrategy on the same objective
+        la_state, la_steps, _ = HubClusterLookaheadStrategy.build_route(
+            self, initial_state, profile, target_level=target_level
+        )
+        la_pv, la_mv = self.simulator.validate_steps(la_steps, initial_state.level)
+        if la_pv == 0 and la_mv == 0:
+            la_obj = self._global_route_objective(initial_state.level, la_state, la_steps, profile)
+            if (la_state.level > best_state.level) or (
+                la_state.level == best_state.level and la_obj > best_obj
+            ):
+                best_state = la_state
+                best_steps = la_steps
 
         metrics = self.simulator.summarize_metrics(self.name, profile, initial_state.level, best_state, best_steps)
         return best_state, best_steps, metrics

@@ -349,6 +349,7 @@ class DatasetValidator:
 
         # Verify trace-verified Wetlands prerequisite chains & Lv 24 opening quest integrity
         expected_prereqs = {
+            98223: [98221],
             98230: [474, 98223],
             465: [464, 98221],
             98072: [471],
@@ -364,7 +365,7 @@ class DatasetValidator:
             elif sorted(q.get("prereqIds", [])) != sorted(exp_pre):
                 self._err(f"Quest {qid} ({q['name']}) prereqIds={q.get('prereqIds')}, expected {exp_pre}")
 
-        wetlands_lv24_openers = (276, 279, 294, 305, 455, 463, 464, 469, 470, 484, 95647, 98197, 98221, 98223, 98246, 98282)
+        wetlands_lv24_openers = (276, 279, 294, 305, 455, 463, 464, 469, 470, 484, 95647, 98197, 98221, 98246, 98282)
         for qid in wetlands_lv24_openers:
             q = quests.get(qid)
             if not q:
@@ -404,8 +405,8 @@ class DatasetValidator:
             if not tq or not tq.get("isLevelingQuest") or tq["starterCoords"] is None or tq["starterCoords"]["zoneId"] != 1519:
                 self._err(f"Deeprun Tram quest {tram_qid} missing Stormwind (1519) starterCoords")
         q92464 = quests.get(92464)
-        if not q92464 or q92464["factionMask"] != 1:
-            self._err(f"Skyborne Alliance starter 92464 expected factionMask=1, got {q92464 and q92464['factionMask']}")
+        if not q92464 or q92464["factionMask"] != 3:
+            self._err(f"Skyborne shared starter 92464 expected factionMask=3, got {q92464 and q92464['factionMask']}")
 
         # Verify Leatherworking (165) & Skinning (393) profession quests are included cleanly,
         # while Blacksmithing/Alchemy/Tailoring/Engineering/Herbalism stay excluded.
@@ -435,17 +436,17 @@ class DatasetValidator:
             if not nbq or nbq["skinningScore"] != 0 or nbq["beastTargetCount"] != 0 or nbq["beastTypes"]:
                 self._err(f"Non-skinnable quest {non_beast_qid} ({nbq['name'] if nbq else '?'}) has non-zero skinningScore={nbq['skinningScore'] if nbq else None}")
 
-        # Verify Forever 1.60.1 / QuestieDB 1.1.0 audited Wetlands & Lv 20-33 levels and elite flags
+        # Verify Forever 1.60.1 / QuestieDB 1.1.20 audited Wetlands & Lv 20-33 levels and elite flags
         expected_levels_and_group = {
             464: (23, 28, False),     # War Banners (Alliance Wetlands)
-            303: (25, 30, True),      # The Dark Iron War (QuestieDB 1.1.0 minLevel=25, elite)
+            303: (22, 30, True),      # The Dark Iron War (QuestieDB 1.1.20 minLevel=22, elite)
             378: (25, 27, True),      # The Fury Runs Deep (Stockade minLevel=25)
             1132: (18, 20, False),    # Fiora Longears (Wetlands -> Theramore breadcrumb)
-            87491: (27, 32, True),    # Spark of Freedom (QuestieDB 1.1.0 level 32, elite)
-            88756: (27, 32, True),    # Bring Back a Bang (QuestieDB 1.1.0 level 32, elite)
-            98027: (25, 29, False),   # Gleaming Crescent Necklace (minLevel=25, level=29)
-            98155: (27, 31, False),   # Pristine Pesterhide Pelts (minLevel=27, level=31)
-            98156: (27, 31, False),   # Packaged Pristine Pelts (QuestieDB 1.1.0 27/31)
+            87491: (25, 30, True),    # Spark of Freedom (QuestieDB 1.1.20 25/30, elite)
+            88756: (25, 31, True),    # Bring Back a Bang (QuestieDB 1.1.20 25/31, elite)
+            98027: (22, 26, False),   # Gleaming Crescent Necklace (QuestieDB 1.1.20 22/26)
+            98155: (24, 29, False),   # Pristine Pesterhide Pelts (QuestieDB 1.1.20 24/29)
+            98156: (24, 29, False),   # Packaged Pristine Pelts (QuestieDB 1.1.20 24/29)
             115: (18, 23, True),      # Shadow Magic (elite)
             169: (15, 26, True),      # WANTED: Gath'Ilzogg (elite)
             271: (15, 20, True),      # Vyrin's Revenge (elite)

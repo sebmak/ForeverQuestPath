@@ -240,8 +240,6 @@ FOREVER_QUEST_LEVEL_OVERRIDES: dict[int, int] = {
     96138: 28,  # Merrick's Bow (Duskwood, ForeverChanges level 28 from 18)
     96139: 22,  # The Valor Family (Duskwood, ForeverChanges level 22 from 18)
     97282: 11,  # Stormy Potential (Durotar, ForeverChanges level 11 from 7)
-    98027: 29,  # Gleaming Crescent Necklace (Ashenvale, ForeverChanges level 29 from 25)
-    98155: 31,  # Pristine Pesterhide Pelts (Thousand Needles, ForeverChanges level 31 from 27; matches 98156)
     99052: 12,  # Threat from Below (Durotar, ForeverChanges level 12 elite from 10)
     99152: 10,  # As Above, So Below (Tirisfal Glades, ForeverChanges level 10 from 7)
     99153: 10,  # The One That Got Away (Tirisfal Glades, ForeverChanges level 10 from 7)
@@ -293,9 +291,10 @@ NON_LEVELING_ZERO_XP_QIDS = {
     97447,                         # An Earnest Proposition leftover (404 on Forever)
     98372, 99267,                  # An Unfortunate End (lost torch replacement)
     98462,                         # Shroud of the Winter Wilds duplicate stub (404 on Forever)
-    98896, 98897, 98898, 98901, 98910, 98913,  # Darkspear Islands Clash PvP/war-effort events
+    98895, 98896, 98897, 98898, 98901, 98903, 98910, 98913,  # Darkspear Islands Clash PvP/BG events
     99145,                         # A Winter Veil Gift (Seasonal)
-    *range(99191, 99201),          # Capital city Cloth Donation rep turn-ins (0 XP)
+    *range(99191, 99210),          # Capital city Cloth Donations & Journeyman Riding (0 XP)
+    100360, 100361, 100362, 100363,  # Shipment / Craftsman's Writ deliveries (0 XP, min=1/lvl=60)
     # Level 1-23 / cross-faction non-leveling, mount swap, seasonal gift, & broken stubs:
     785,                           # A Strategic Alliance (deprecated FLB-only stub, no coords)
     909,                           # Baron Aquanis (deprecated FLB-only Horde duplicate, no coords)
@@ -317,9 +316,12 @@ SUBZONE_OVERRIDES: dict[int, int] = {
     1517: 1337,   # Uldaman subzone -> Uldaman
     1717: 491,    # Razorfen Kraul subzone -> Razorfen Kraul
     2657: 16651,  # Valley of Bones -> Shen'dralas
+    16554: 1216,  # Blackmaw Hold (FLB/QuestieDB v1.1.7+ -> canonical 1216)
     16560: 36,    # City of Dalaran outdoor / Kirin Tor subzone -> Alterac Mountains
     16562: 267,   # Hillsbrad Dalaran subzone -> Hillsbrad Foothills
     16606: 14,    # Darkspear Islands -> Durotar
+    16620: 2079,  # Alcaz Prison (FLB/QuestieDB v1.1.7+ -> canonical 2079)
+    16667: 16985, # The Shaper's Terrace (FLB/QuestieDB v1.1.7+ -> canonical 16985)
     16675: 16651, # Magram Front -> Shen'dralas
     16676: 16651, # Outcast Hideaway -> Shen'dralas
     16677: 16651, # Bristleback Retreat -> Shen'dralas
@@ -418,12 +420,14 @@ FLIGHT_NODE_TO_ZONE: dict[int, int] = {
     85: 139,    # Northpass Tower, Eastern Plaguelands
     86: 139,    # Eastwall Tower, Eastern Plaguelands
     87: 139,    # Crown Guard Tower, Eastern Plaguelands
+    559: 616,   # Summit of Eternity, Mount Hyjal
+    3242: 616,  # Tainted Foothills, Mount Hyjal
 }
 
 FLIGHT_NODE_FACTIONS: dict[int, str] = {
     **{nid: "Alliance" for nid in (2, 4, 5, 6, 7, 8, 12, 14, 16, 19, 26, 27, 28, 31, 32, 33, 37, 39, 41, 43, 45, 49, 52, 62, 64, 65, 66, 67, 71, 73, 74, 3276)},
     **{nid: "Horde" for nid in (10, 11, 13, 17, 18, 20, 21, 22, 23, 25, 29, 30, 38, 40, 42, 44, 48, 53, 55, 56, 58, 61, 63, 68, 69, 70, 72, 75, 76, 77, 3203)},
-    **{nid: "Both" for nid in (79, 80, 84, 85, 86, 87)},
+    **{nid: "Both" for nid in (79, 80, 84, 85, 86, 87, 559, 3242)},
 }
 
 # Verified zone hubs for world zones & capital cities lacking an Alliance flight master.
@@ -741,10 +745,26 @@ BAD_NAME_PATTERNS = re.compile(
 )
 
 
+def _parse_toc_version(toc_path: Path) -> tuple[int, ...]:
+    """Parses a ## Version: X.Y.Z line from a QuestieDB TOC file into an integer tuple."""
+    if not toc_path.exists():
+        return (0,)
+    for line in toc_path.read_text(encoding="utf-8", errors="ignore").splitlines()[:35]:
+        if line.startswith("## Version:"):
+            raw = line.split(":", 1)[1].strip().lstrip("vV")
+            nums = [int(p) for p in re.findall(r"\d+", raw)]
+            return tuple(nums) if nums else (0,)
+    return (0,)
+
+
 def _sync_addon_questiedb_levels(qdb: QuestieDBData) -> int:
-    """Overlays updated non-empty min/quest levels from the live installed QuestieDB 1.1.0+ addon."""
+    """Overlays updated non-empty min/quest levels only when the installed addon is strictly newer than vendored QuestieDB."""
     addon_qdb_dir = ADDONS_ROOT / "QuestieDB"
     if QUESTIEDB_DIR == addon_qdb_dir or not (addon_qdb_dir / "QuestieDB_Forever.toc").exists():
+        return 0
+    vendor_ver = _parse_toc_version(QUESTIEDB_DIR / "QuestieDB_Forever.toc")
+    addon_ver = _parse_toc_version(addon_qdb_dir / "QuestieDB_Forever.toc")
+    if addon_ver <= vendor_ver:
         return 0
     addon_qdb = QuestieDBReader(addon_qdb_dir).load()
     updated = 0
@@ -764,16 +784,18 @@ def _sync_addon_questiedb_levels(qdb: QuestieDBData) -> int:
 
 
 # Rules for ForeverDatasetBuilder: merges vendored QuestieDB Forever (with trace-verified
-# quest relations and live QuestieDB 1.1.0+ level sync), ForeverChanges elite/level overrides,
-# ForeverLevelingBiS, OpenMap (69 non-BG flights + boats/zeppelins/airships),
-# QuestieQuestBlacklist, and cached Wowhead Forever NPC creature types across all 10 races
-# and 9 classes cleanly without defaulting missing mid/high-level minLevel to 1, promoting
-# optional breadcrumbs into hard prereqs, leaking deprecated FLB-only/seasonal/mount quests,
-# or leaking cross-faction/cross-race/cross-class prerequisites; allows Leatherworking
-# (165/-182) & Skinning (393) quests while excluding other crafting skills; computes
-# classScores (9 classes), rogueScore (== classScores["ROGUE"]), skinningScore,
-# beastTargetCount/beastTypes, and lwRewards; enforces [0..100] coords across all Lv 1-60
-# isLevelingQuest routes, symmetric acyclic DAG prerequisites, and canonical zones.
+# quest relations, version-guarded local addon level sync, and faction-safe Alliance/Horde
+# dynamic corrections), ForeverChanges elite/level overrides, ForeverLevelingBiS (resolving
+# updated custom dungeon zoneIds 16620/16554/16667), OpenMap (71 non-BG flights incl. Mount
+# Hyjal + boats/zeppelins/airships), QuestieQuestBlacklist, and cached Wowhead Forever NPC
+# creature types across all 10 races and 9 classes cleanly without defaulting missing
+# mid/high-level minLevel to 1, promoting optional breadcrumbs into hard prereqs, leaking
+# deprecated FLB-only/seasonal/mount quests, leaking single-faction FLB reqRace onto shared
+# Neutral (side=3) quests, or leaking cross-faction/cross-race/cross-class prerequisites;
+# allows Leatherworking (165/-182) & Skinning (393) quests while excluding
+# other crafting skills; computes classScores (9 classes), rogueScore (== classScores["ROGUE"]),
+# skinningScore, beastTargetCount/beastTypes, and lwRewards; enforces [0..100] coords across
+# all Lv 1-60 isLevelingQuest routes, symmetric acyclic DAG prerequisites, and canonical zones.
 class ForeverDatasetBuilder:
     """Extracts, normalizes, and writes WoW Forever JSON datasets and schema documentation."""
 
@@ -853,7 +875,8 @@ class ForeverDatasetBuilder:
             self.dungeon_by_slug[d["dungeonId"]] = d
 
         for flb_d in self.flb_dungeons:
-            dzid = int(flb_d["zoneId"])
+            raw_dzid = int(flb_d["zoneId"])
+            dzid = self._resolve_raw_zone(raw_dzid) or raw_dzid
             for qentry in flb_d.get("quests") or []:
                 if isinstance(qentry, dict) and isinstance(qentry.get("id"), int):
                     if dzid in self.dungeon_by_zone:
@@ -1395,14 +1418,51 @@ class ForeverDatasetBuilder:
     def _merge_quest(self, qid: int) -> dict[str, Any]:
         """Builds the initial normalized quest record from QuestieDB + dynamic Alliance fixes + FLB."""
         base_q = dict(self.qdb.quests.get(qid) or {})
-        fix_q = self.qdb.alliance_fixes.get(qid)
+        a_fix = self.qdb.alliance_fixes.get(qid)
+        h_fix = self.qdb.horde_fixes.get(qid)
         flb_q = self.flb_quests.get(qid)
         prov: list[str] = []
         if base_q:
             prov.append("QuestieDB")
-        if fix_q:
-            base_q.update(fix_q)
+
+        # Determine base faction hint before applying dynamic faction-specific fixes
+        pre_flb_side = flb_q.get("side") if flb_q else None
+        pre_race_raw = base_q.get(6)
+        if pre_race_raw is None and flb_q and flb_q.get("reqRace"):
+            flb_rr = int(flb_q["reqRace"])
+            flb_rr_single_faction = bool(flb_rr & ALL_ALLIANCE_RACE_MASK) != bool(flb_rr & ALL_HORDE_RACE_MASK)
+            if not (pre_flb_side == 3 and flb_rr_single_faction):
+                pre_race_raw = flb_rr
+        pre_race = int(pre_race_raw) if isinstance(pre_race_raw, int) else 0
+        is_alliance_only = (pre_flb_side == 1) or (
+            pre_race != 0 and bool(pre_race & ALL_ALLIANCE_RACE_MASK) and not bool(pre_race & ALL_HORDE_RACE_MASK)
+        )
+        is_horde_only = (pre_flb_side == 2) or (
+            pre_race != 0 and bool(pre_race & ALL_HORDE_RACE_MASK) and not bool(pre_race & ALL_ALLIANCE_RACE_MASK)
+        )
+
+        if a_fix and h_fix:
+            if is_alliance_only:
+                base_q.update(a_fix)
+                prov.append("QuestieDB-AllianceFix")
+            elif is_horde_only:
+                base_q.update(h_fix)
+                prov.append("QuestieDB-HordeFix")
+            else:
+                # Neutral quest split differently per faction: skip conflicting faction keys
+                conflicting_keys = {2, 3, 8, 13, 17, 22}
+                safe_overlay = {
+                    k: v for k, v in a_fix.items() if k not in conflicting_keys and h_fix.get(k) == v
+                }
+                if safe_overlay:
+                    base_q.update(safe_overlay)
+                    prov.append("QuestieDB-SharedFix")
+        elif a_fix and not is_horde_only:
+            base_q.update(a_fix)
             prov.append("QuestieDB-AllianceFix")
+        elif h_fix and not is_alliance_only:
+            base_q.update(h_fix)
+            prov.append("QuestieDB-HordeFix")
         if flb_q:
             prov.append("ForeverLevelingBiS")
         if qid in self.qdb.xp_db:
@@ -1600,7 +1660,10 @@ class ForeverDatasetBuilder:
         flb_side = flb_q.get("side") if flb_q else None
         races = base_q.get(6)
         if races is None and flb_q and flb_q.get("reqRace"):
-            races = int(flb_q["reqRace"])
+            flb_rr = int(flb_q["reqRace"])
+            flb_rr_single_faction = bool(flb_rr & ALL_ALLIANCE_RACE_MASK) != bool(flb_rr & ALL_HORDE_RACE_MASK)
+            if not (flb_side == 3 and flb_rr_single_faction):
+                races = flb_rr
         race_mask = int(races) if isinstance(races, int) else 0
 
         classes = base_q.get(7)

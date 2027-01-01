@@ -285,8 +285,8 @@ class TestForeverQuestData(unittest.TestCase):
             304: ("A Grim Task", 11, 26, 34),
             464: ("War Banners", 11, 23, 28),
             474: ("Defeat Nek'rosh", 11, 23, 32),
-            # QuestieDB_Forever enforces minLevel=28 (vs Era ForeverLevelingBiS reqLevel=26)
-            631: ("The Thandol Span", 11, 28, 31),
+            # QuestieDB v1.1.20 lowered Q631 minLevel to 26 (matching ForeverLevelingBiS reqLevel=26)
+            631: ("The Thandol Span", 11, 26, 31),
             95646: ("Horrors in the Highland", None, 24, 31),
             95647: ("Lost in the Thicket Things", None, 24, 31),
             98824: ("Prehistoric Prism", None, 24, 31),
@@ -400,12 +400,12 @@ class TestForeverQuestData(unittest.TestCase):
         self.assertEqual(int(q98230["zoneId"]), 11)
         self.assertEqual(sorted(q98230.get("prereqIds", [])), [474, 98223])
 
-        # Verify restored Wetlands/Excavation Site prerequisite chains from QuestieDB 1.1.0
+        # Verify restored Wetlands/Excavation Site prerequisite chains from QuestieDB 1.1.20
         expected_wetlands_prereqs = {
             465: [464, 98221],
             98072: [471],
+            98223: [98221],
             98240: [98072],
-            98245: [98240],
             98291: [98245, 98246],
             98297: [98291],
             95646: [275],
@@ -425,7 +425,7 @@ class TestForeverQuestData(unittest.TestCase):
             279: ("Claws from the Deep", 20, 22),
             469: ("Daily Delivery", 18, 21),
             470: ("Digging Through the Ooze", 19, 24),
-            305: ("In Search of The Excavation Team", 21, 24),
+            305: ("In Search of the Excavation Team", 21, 24),
             98197: ("Spoils of War", 18, 22),
             98282: ("Alchemical Hazards", 20, 22),
             294: ("Ormer's Revenge", 22, 24),
@@ -433,7 +433,6 @@ class TestForeverQuestData(unittest.TestCase):
             276: ("Tramping Paws", 20, 21),
             464: ("War Banners", 23, 28),
             98221: ("From the Ashes", 23, 28),
-            98223: ("Old Habits", 23, 31),
             98246: ("Trying Times", 21, 29),
         }
         for qid, (expected_name, min_lvl, q_lvl) in lv24_wetlands_openers.items():
@@ -480,16 +479,16 @@ class TestForeverQuestData(unittest.TestCase):
         )
 
         # 5. Audited Lv 20-33 Wetlands/Stormwind level & group fixes (#67: quest 464 War Banners +
-        #    QuestieDB 1.1.0 / foreverchanges.pro overrides and elite flags)
+        #    QuestieDB 1.1.20 / foreverchanges.pro overrides and elite flags)
         self.assertFalse(bool(self.quests[464].get("isGroup", False)), "Quest 464 (War Banners) is solo, not group")
         audited_levels = {
-            303: (25, 30, True),    # The Dark Iron War
+            303: (22, 30, True),    # The Dark Iron War
             378: (25, 27, True),    # The Fury Runs Deep
-            98027: (25, 29, False), # Gleaming Crescent Necklace
-            98155: (27, 31, False), # Pristine Pesterhide Pelts
-            98156: (27, 31, False), # Packaged Pristine Pelts
-            87491: (27, 32, True),  # Spark of Freedom
-            88756: (27, 32, True),  # Bring Back a Bang
+            98027: (22, 26, False), # Gleaming Crescent Necklace
+            98155: (24, 29, False), # Pristine Pesterhide Pelts
+            98156: (24, 29, False), # Packaged Pristine Pelts
+            87491: (25, 30, True),  # Spark of Freedom
+            88756: (25, 31, True),  # Bring Back a Bang
         }
         for qid, (min_lvl, q_lvl, exp_group) in audited_levels.items():
             q = self.quests[qid]

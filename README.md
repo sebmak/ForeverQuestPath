@@ -9,7 +9,7 @@
 ## Features
 
 - **1–60 Multi-Faction Routing:** Supports Alliance, Horde, and Skyborne races/classes across all 1–60 zones and leveling dungeons.
-- **5 Scoring Profiles:** `xp_speed`, `class_bis`, `balanced`, `dungeon_focus`, and `skinning_lw` with adjustable 5-axis weights.
+- **5 Scoring Profiles:** `balanced`, `fast_xp`, `dungeon_focus`, `treasure_bags`, and `skinning_lw` with adjustable 5-axis weights.
 - **Terrain & Gate-Aware Navigation:** Precomputed CSR navigation grid with bidirectional Dijkstra pathfinding across terrain barriers, tunnels, hubs, and flight paths.
 - **Proactive Chain & Turn-In Optimization:** Expands full quest chains ahead of completion (`[Chain X/Y]`), prioritizes nearby ready turn-ins (`[Ready Turn-In]`), and defers distant turn-ins until aligned.
 - **Optimal-Path Available Quest Suggestions:** Continuously discovers eligible unaccepted quests (including unrouted side quests, behind-gap route quests, and quests along your hub/walking corridor) whose pickup, objectives, and turn-in fit the active zone route, surfacing hub and corridor pickups before sending you out to distant objectives.
