@@ -2,7 +2,7 @@
 ## Title: Forever Quest Path
 ## Notes: Optimal 1-60 quest routing, terrain-aware pathfinding, dungeon unlock tracking, 12-profession prioritization, leveling stats, and reward balancing for all races and classes on WoW Forever.
 ## Author: sebmak
-## Version: 1.7.0
+## Version: 1.8.0
 ## Category: Quests
 ## X-Category: Quests
 ## Website: https://github.com/sebmak/ForeverQuestPath

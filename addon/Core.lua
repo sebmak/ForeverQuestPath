@@ -38,7 +38,7 @@ end
 addonName = addonName or "ForeverQuestPath"
 
 ns.name = addonName
-ns.version = "1.7.0"
+ns.version = "1.8.0"
 ns.PREFIX = "|cff33d9ffForeverQuestPath|r: "
 ns.ICON_TEXTURE = "Interface\\AddOns\\ForeverQuestPath\\Media\\Icon"
 ns.ICON_ROUND_TEXTURE = "Interface\\AddOns\\ForeverQuestPath\\Media\\IconRound"

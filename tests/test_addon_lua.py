@@ -3547,7 +3547,7 @@ Mock.FireEvent("ADDON_LOADED", addonName)
 Mock.FireEvent("PLAYER_LOGIN")
 Mock.FireEvent("PLAYER_ENTERING_WORLD", true, false)
 
-assert(ns.version == "1.7.0", "Expected ns.version == 1.7.0, got " .. tostring(ns.version))
+assert(ns.version == "1.8.0", "Expected ns.version == 1.8.0, got " .. tostring(ns.version))
 assert(type(ns.QuestInfo) == "table", "Expected ns.QuestInfo module to be loaded")
 
 ns.HUD.SetShown(true)
@@ -4965,7 +4965,7 @@ print("ANTI_SHUFFLING_STABILITY_OK")
         toc_text = TOC_PATH.read_text(encoding="utf-8")
         for header in (
             "## Interface: 16001",
-            "## Version: 1.7.0",
+            "## Version: 1.8.0",
             "## Category: Quests",
             "## X-Category: Quests",
             "## Website: https://github.com/sebmak/ForeverQuestPath",
@@ -5014,8 +5014,8 @@ print("ANTI_SHUFFLING_STABILITY_OK")
             packager = mod.AddonReleasePackager(output_dir=Path(tmp_dir))
             version, zip_path, sha_path, release_json_path, sha256_hex = packager.build_archive()
 
-            self.assertEqual(version, "1.7.0")
-            self.assertEqual(zip_path.name, "ForeverQuestPath-v1.7.0-forever.zip")
+            self.assertEqual(version, "1.8.0")
+            self.assertEqual(zip_path.name, "ForeverQuestPath-v1.8.0-forever.zip")
             self.assertTrue(zip_path.is_file())
             self.assertTrue(sha_path.is_file())
             self.assertTrue(release_json_path.is_file())
@@ -5036,8 +5036,8 @@ print("ANTI_SHUFFLING_STABILITY_OK")
             self.assertEqual(len(release_meta.get("releases", [])), 1)
             rel_entry = release_meta["releases"][0]
             self.assertIs(rel_entry["nolib"], False)
-            self.assertEqual(rel_entry["version"], "v1.7.0")
-            self.assertEqual(rel_entry["filename"], "ForeverQuestPath-v1.7.0-forever.zip")
+            self.assertEqual(rel_entry["version"], "v1.8.0")
+            self.assertEqual(rel_entry["filename"], "ForeverQuestPath-v1.8.0-forever.zip")
             self.assertEqual(rel_entry["metadata"], [{"flavor": "forever", "interface": 16001}])
 
         lua_script = f"""
